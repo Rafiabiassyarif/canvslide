@@ -1086,7 +1086,7 @@
       }
     }
     function modelChecks(list, enabled) {
-      if (!list.length) return '<p class="hint" style="margin:0">Belum ada model. Klik "Ambil model dari key".</p>';
+      if (!list.length) return '<p class="hint" style="margin:0">Belum ada model. Simpan API key, lalu klik "Ambil model dari key".</p>';
       const on = new Set(enabled);
       return list.map((m) => `<label class="ai-mchk"><input type="checkbox" value="${esc(m)}" ${on.has(m) ? 'checked' : ''}><span class="mono">${esc(m)}</span></label>`).join('');
     }
@@ -1115,7 +1115,11 @@
       ai = d;
       $('#aiMkFp').textContent = d.masterKey?.fingerprint || '—';
       $('#aiMkAt').textContent = d.masterKey?.updatedAt ? new Date(d.masterKey.updatedAt).toLocaleString('id-ID') : '—';
-      $('#aiList').innerHTML = d.providers.map((p) => {
+      const pick = `<label class="field ai-pick"><span class="label">Penyedia aktif</span>
+        <select class="input" data-provider aria-label="Penyedia AI aktif">${d.providers
+          .map((p) => `<option value="${esc(p.id)}" ${p.id === d.active ? 'selected' : ''}>${esc(p.label)}${p.auth.connected ? ' · tersambung' : ''}</option>`)
+          .join('')}</select></label>`;
+      $('#aiList').innerHTML = pick + d.providers.filter((p) => p.id === d.active).map((p) => {
         const on = p.id === d.active;
         const a = p.auth;
         const status = a.connected ? `<span class="ok">${esc(VIA[a.via] || a.via)} ${esc(a.hint || '')}</span>` : '<span class="no">belum tersambung</span>';
@@ -1149,6 +1153,23 @@
           </div>
         </article>`;
       }).join('');
+      showKeys();
+    }
+    // Key yang tersimpan langsung ditampilkan (teks biasa) tanpa klik "Lihat key".
+    async function showKeys() {
+      for (const card of $('#aiList').querySelectorAll('.ai-p')) {
+        const p = ai.providers.find((x) => x.id === card.dataset.id);
+        if (!p?.auth.connected) continue;
+        try {
+          const r = await api.admin.aiRevealKey(p.id);
+          const inp = card.querySelector('[data-key]');
+          const b = card.querySelector('[data-act="reveal"]');
+          if (!inp || inp.value || !r.apiKey) continue;
+          inp.value = r.apiKey;
+          inp.type = 'text';
+          if (b) b.textContent = 'Sembunyikan';
+        } catch {}
+      }
     }
     async function loadSettingsStatus() {
       const s = await api.admin.settings();
@@ -1240,6 +1261,11 @@
       for (const l of f.closest('.ai-p').querySelectorAll('.ai-mchk')) l.classList.toggle('hidden', !!q && !l.textContent.toLowerCase().includes(q));
     });
     $('#aiList').addEventListener('change', (e) => {
+      const prov = e.target.closest('[data-provider]');
+      if (prov) {
+        const p = ai.providers.find((x) => x.id === prov.value);
+        return aiDo(() => api.admin.aiActive(prov.value), `Penyedia aktif: ${p?.label || prov.value}${p?.auth.connected ? '' : ' · isi API key-nya'}`);
+      }
       const sel = e.target.closest('[data-model]');
       if (!sel) return;
       const id = sel.closest('.ai-p').dataset.id;

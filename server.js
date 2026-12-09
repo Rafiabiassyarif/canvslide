@@ -460,6 +460,13 @@ app.post(
     res.json(await aiView(req));
   }),
 );
+app.post(
+  '/api/admin/ai/active',
+  wrap(async (req, res) => {
+    await aiConfig.setActive(String(req.body?.id || ''));
+    res.json(await aiView(req));
+  }),
+);
 app.put(
   '/api/admin/ai/providers/:id/key',
   wrap(async (req, res) => {

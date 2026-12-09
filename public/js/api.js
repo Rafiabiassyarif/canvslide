@@ -62,6 +62,7 @@ export const api = {
     settings: () => req('GET', '/api/admin/settings').then((r) => r.json()),
     saveSettings: (body) => req('POST', '/api/admin/settings', body).then((r) => r.json()),
     ai: () => req('GET', '/api/admin/ai').then((r) => r.json()),
+    aiActive: (id) => req('POST', '/api/admin/ai/active', { id }).then((r) => r.json()),
     aiSave: (body) => req('POST', '/api/admin/ai/providers', body).then((r) => r.json()),
     aiKey: (id, apiKey) => req('PUT', `/api/admin/ai/providers/${encodeURIComponent(id)}/key`, { apiKey }).then((r) => r.json()),
     aiClearKey: (id) => req('DELETE', `/api/admin/ai/providers/${encodeURIComponent(id)}/key`).then((r) => r.json()),
