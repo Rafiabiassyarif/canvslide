@@ -1,6 +1,6 @@
 # Deploy CanvSlide ke VPS
 
-Target: VPS Ubuntu 22.04/24.04 (1 vCPU, 1 GB RAM cukup), domain `canvslide.aisemut.id`.
+Target: VPS Ubuntu 22.04/24.04 (1 vCPU, 1 GB RAM cukup), domain `canvslide.aisemut.org`.
 CanvSlide menyimpan data sebagai file JSON di `data/`, jadi **butuh disk permanen dan satu instance saja**.
 Hosting serverless (Vercel, Netlify Functions, dsb.) tidak cocok.
 
@@ -62,7 +62,7 @@ Cek: `curl -I http://127.0.0.1:5178` → harus `200`.
 
 ```nginx
 server {
-    server_name canvslide.aisemut.id;
+    server_name canvslide.aisemut.org;
 
     # Upload gambar referensi dikirim sebagai JSON sampai 12 MB.
     client_max_body_size 15m;
@@ -81,7 +81,7 @@ server {
 ```bash
 sudo ln -s /etc/nginx/sites-available/canvslide /etc/nginx/sites-enabled/
 sudo nginx -t && sudo systemctl reload nginx
-sudo certbot --nginx -d canvslide.aisemut.id
+sudo certbot --nginx -d canvslide.aisemut.org
 ```
 
 Firewall: buka hanya 22, 80, 443 (`sudo ufw allow OpenSSH && sudo ufw allow 'Nginx Full' && sudo ufw enable`).
@@ -89,10 +89,10 @@ Port 5178 jangan dibuka ke publik.
 
 ## 5. Setelah live
 
-1. Buka `https://canvslide.aisemut.id/register` → akun pertama otomatis jadi **admin**. Pakai password kuat.
+1. Buka `https://canvslide.aisemut.org/register` → akun pertama otomatis jadi **admin**. Pakai password kuat.
 2. `/admin` → Pengaturan: isi API key AI (kalau tidak di `.env`), lalu **tutup pendaftaran** kalau belum mau publik.
 3. Canva (opsional): di Canva Developer Portal tambahkan Redirect URL
-   `https://canvslide.aisemut.id/canva/callback`.
+   `https://canvslide.aisemut.org/canva/callback`.
 4. Email reset (opsional): isi `GOOGLE_*` dan `EMAIL_FROM` di `.env`, lalu `pm2 restart canvslide`.
 
 ## 6. Backup

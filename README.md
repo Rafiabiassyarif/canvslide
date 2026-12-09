@@ -1,7 +1,7 @@
 # CanvSlide
 
 Generator **theme skill** dari referensi desain (screenshot slide, post, poster) atau dari brief, plus galeri tema.
-Target domain: canvslide.aisemut.id.
+Target domain: canvslide.aisemut.org.
 
 ## Jalankan
 
