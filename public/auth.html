@@ -327,7 +327,7 @@
         $('#submit').disabled = false;
         // Token captcha hanya sekali pakai.
         captchaToken = '';
-        if (captchaId !== null) window.turnstile?.reset(captchaId);
+        if (captchaId !== null) captchaApi?.reset(captchaId);
       }
     });
 
@@ -352,27 +352,32 @@
       $('#err').classList.remove('hidden');
     }
     $('#gBtn').href = `/auth/google?next=${encodeURIComponent(next)}`;
-    function setupCaptcha(siteKey) {
+    let captchaApi = null;
+    function setupCaptcha(siteKey, provider) {
       const box = $('#captcha');
-      window.onTurnstileLoad = () => {
+      const google = provider === 'recaptcha';
+      window.onCaptchaLoad = () => {
+        captchaApi = google ? window.grecaptcha : window.turnstile;
         box.classList.remove('hidden');
-        captchaId = window.turnstile.render(box, {
+        captchaId = captchaApi.render(box, {
           sitekey: siteKey,
           theme: 'light',
-          language: 'id',
+          ...(google ? {} : { language: 'id' }),
           callback: (t) => { captchaToken = t; },
           'expired-callback': () => { captchaToken = ''; },
           'error-callback': () => { captchaToken = ''; },
         });
       };
       const sc = document.createElement('script');
-      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+      sc.src = google
+        ? 'https://www.google.com/recaptcha/api.js?render=explicit&hl=id&onload=onCaptchaLoad'
+        : 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onCaptchaLoad';
       sc.async = true;
       document.head.append(sc);
     }
     api.me().then((r) => {
       if (r.googleLogin) ['#gOr', '#gBtn'].forEach((q) => $(q).classList.remove('hidden'));
-      if (r.captchaSiteKey) setupCaptcha(r.captchaSiteKey);
+      if (r.captchaSiteKey) setupCaptcha(r.captchaSiteKey, r.captchaProvider);
       allowRegister = r.allowRegister !== false;
       if (!allowRegister) {
         $('#tabRegister').remove();

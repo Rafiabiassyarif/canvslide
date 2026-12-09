@@ -14,7 +14,7 @@ import { previewDocument } from './public/js/preview.js';
 import { buildPptx } from './lib/pptx.js';
 import * as canva from './lib/canva.js';
 import * as google from './lib/google-login.js';
-import { captchaSiteKey, checkCaptcha } from './lib/captcha.js';
+import { captchaProvider, captchaSiteKey, checkCaptcha } from './lib/captcha.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(DIR, 'public');
@@ -140,6 +140,7 @@ app.get(
         allowRegister: await canRegister(),
         googleLogin: google.googleLoginReady(),
         captchaSiteKey: captchaSiteKey(),
+        captchaProvider: captchaProvider(),
       });
     res.json({ user: auth.publicUser(req.user), quota: await auth.quotaFor(req.user), allowRegister: await canRegister() });
   }),
