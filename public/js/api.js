@@ -53,6 +53,7 @@ export const api = {
   admin: {
     stats: () => req('GET', '/api/admin/stats').then((r) => r.json()),
     users: () => req('GET', '/api/admin/users').then((r) => r.json()),
+    addUser: (body) => req('POST', '/api/admin/users', body).then((r) => r.json()),
     setRole: (id, role) => req('PATCH', `/api/admin/users/${encodeURIComponent(id)}`, { role }).then((r) => r.json()),
     updateUser: (id, body) => req('PATCH', `/api/admin/users/${encodeURIComponent(id)}`, body).then((r) => r.json()),
     removeUser: (id) => req('DELETE', `/api/admin/users/${encodeURIComponent(id)}`).then((r) => r.json()),

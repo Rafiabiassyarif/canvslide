@@ -97,6 +97,8 @@
     .ad-bar .chip em { font: 600 11px var(--mono); font-style: normal; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(17, 17, 17, .08); }
     .ad-bar .chip[aria-pressed='true'] em { background: rgba(255, 255, 255, .2); }
     .ad-bar .count { margin-left: auto; padding-right: 10px; font: 600 12.5px var(--mono); color: var(--soft); }
+    .ad-bar .u-add { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; font-size: 14px; }
+    .ad-bar .u-add svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
 
     /* Kartu pengguna */
     .u-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
@@ -434,6 +436,7 @@
               <button class="chip" aria-pressed="false" data-f="off">Disuspend<em></em></button>
             </div>
             <span class="count" id="uCount"></span>
+            <button class="btn btn-dark u-add" type="button" id="uAdd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Tambah pengguna</button>
           </div>
           <div class="u-grid" id="uBody"><div class="ad-empty">Memuat…</div></div>
         </div>
@@ -594,6 +597,30 @@
       <div class="ue-acts">
         <button class="btn" type="button" data-close>Batal</button>
         <button class="btn btn-dark" type="submit" id="ueSave">Simpan perubahan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ue" id="uaDlg" aria-labelledby="uaTitle">
+    <form id="uaForm" method="dialog" novalidate>
+      <div class="ue-head">
+        <h2 id="uaTitle">Tambah pengguna</h2>
+        <button class="ue-x" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="ue-2">
+        <label class="field"><span>Nama</span><input class="input" name="name" maxlength="60" required autocomplete="off"></label>
+        <label class="field"><span>Email</span><input class="input" name="email" type="email" maxlength="120" required autocomplete="off"></label>
+      </div>
+      <label class="field"><span>Peran</span>
+        <select class="input" name="role"><option value="user">User</option><option value="admin">Admin</option></select>
+      </label>
+      <label class="field"><span>Password</span>
+        <input class="input" name="password" type="password" minlength="8" required autocomplete="new-password">
+        <span class="hint">Minimal 8 karakter. Berikan ke pengguna lewat jalur aman; dia bisa menggantinya di halaman Akun.</span>
+      </label>
+      <div class="ue-acts">
+        <button class="btn" type="button" data-close>Batal</button>
+        <button class="btn btn-dark" type="submit" id="uaSave">Tambah</button>
       </div>
     </form>
   </dialog>
@@ -806,6 +833,42 @@
         dlg.close();
         toast(`${row.name} diperbarui`);
         react('smileBig', body.suspended ? 'Akunnya disuspend, dia langsung dikeluarkan.' : 'Sip, data user sudah diperbarui!');
+      } catch (err) {
+        toast(err.message, true);
+        react('concerned', 'Hmm, cek lagi isiannya.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    /* Dialog tambah pengguna */
+    const adlg = $('#uaDlg'), af = $('#uaForm');
+    $('#uAdd').addEventListener('click', () => {
+      af.reset();
+      adlg.showModal();
+      af.name.focus();
+    });
+    adlg.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close]') || e.target === adlg) adlg.close();
+    });
+    af.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!af.reportValidity()) return;
+      const btn = $('#uaSave');
+      btn.disabled = true;
+      try {
+        const row = await api.admin.addUser({
+          name: af.name.value.trim(),
+          email: af.email.value.trim(),
+          role: af.role.value,
+          password: af.password.value,
+        });
+        users = [...users, row];
+        $('#sUsers') && ($('#sUsers').textContent = users.length);
+        renderUsers();
+        adlg.close();
+        toast(`${row.name} ditambahkan`);
+        react('smileBig', 'Pengguna baru siap dipakai!');
       } catch (err) {
         toast(err.message, true);
         react('concerned', 'Hmm, cek lagi isiannya.');

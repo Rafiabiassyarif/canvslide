@@ -376,6 +376,17 @@ app.get(
   }),
 );
 
+// Tambah user baru dari panel admin. Balasan = baris user seperti di daftar.
+app.post(
+  '/api/admin/users',
+  wrap(async (req, res) => {
+    const b = req.body || {};
+    const user = await auth.adminCreateUser({ name: b.name, email: b.email, password: String(b.password || ''), role: b.role });
+    const row = (await auth.listUsers()).find((u) => u.id === user.id);
+    res.status(201).json({ ...row, themes: 0, me: false });
+  }),
+);
+
 // Edit user: nama, email, peran, jatah harian, status, password baru, reset pemakaian hari ini.
 // Balasan = baris user lengkap seperti di daftar.
 app.patch(
