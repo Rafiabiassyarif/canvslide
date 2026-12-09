@@ -56,6 +56,11 @@
     #form .input { min-height: 46px; }
     #form .hint { margin-top: -2px; line-height: 1.4; }
     #form .btn { width: 100%; min-height: 50px; margin-top: 4px; }
+    .captcha { min-height: 65px; }
+    .or { display: flex; align-items: center; gap: 12px; color: var(--soft); font-size: 13px; }
+    .or::before, .or::after { content: ''; flex: 1; height: 1.5px; background: currentColor; opacity: .35; }
+    .btn-google { display: inline-flex; align-items: center; justify-content: center; gap: 10px; background: #fff; color: var(--ink); text-decoration: none; }
+    .btn-google svg { width: 20px; height: 20px; flex: none; }
     .switch { width: 100%; max-width: var(--auth-control-width); font-size: 14px; line-height: 1.5; margin: 18px 0 0; color: var(--soft); }
     .switch button { border: 0; background: none; font-weight: 800; color: var(--ink); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
 
@@ -156,7 +161,10 @@
             </span>
             <span class="hint" data-only="register">Minimal 8 karakter.</span>
           </label>
+          <div class="captcha hidden" id="captcha"></div>
           <button class="btn btn-dark btn-lg" id="submit" type="submit">Masuk</button>
+          <div class="or hidden" id="gOr">atau</div>
+          <a class="btn btn-lg btn-google hidden" id="gBtn" href="/auth/google"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="gTxt">Masuk dengan Google</span></a>
         </form>
         <p class="switch" id="switch"></p>
       </section>
@@ -251,6 +259,7 @@
       ti.style.animation = '';
       $('#lead').textContent = t.lead;
       $('#submit').textContent = t.btn;
+      $('#gTxt').textContent = m === 'register' ? 'Daftar dengan Google' : 'Masuk dengan Google';
       $('#switch').innerHTML = allowRegister ? t.sw : '';
       document.title = `${t.doc} — CanvSlide`;
       $('#tabLogin').setAttribute('aria-selected', String(m === 'login'));
@@ -299,6 +308,10 @@
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) return fail('Format email tidak valid.', 'email');
       if (mode === 'register' && body.password.length < 8) return fail('Password minimal 8 karakter.', 'password');
       if (!body.password) return fail('Password wajib diisi.', 'password');
+      if (captchaId !== null) {
+        if (!captchaToken) return fail('Selesaikan captcha dulu.');
+        body.captcha = captchaToken;
+      }
       $('#submit').disabled = true;
       try {
         await (mode === 'register' ? api.register(body) : api.login(body));
@@ -312,6 +325,9 @@
       } catch (err) {
         fail(err.message);
         $('#submit').disabled = false;
+        // Token captcha hanya sekali pakai.
+        captchaToken = '';
+        if (captchaId !== null) window.turnstile?.reset(captchaId);
       }
     });
 
@@ -320,7 +336,43 @@
       $('#err').textContent = 'Akun kamu disuspend admin, jadi kamu dikeluarkan otomatis. Hubungi admin untuk membukanya.';
       $('#err').classList.remove('hidden');
     }
+    // Masuk dengan Google + captcha Turnstile: hanya muncul kalau sudah diatur di server.
+    let captchaId = null;
+    let captchaToken = '';
+    const G_ERR = {
+      cancel: 'Masuk dengan Google dibatalkan.',
+      state: 'Sesi masuk Google kedaluwarsa. Coba lagi.',
+      unverified: 'Email Google kamu belum terverifikasi.',
+      closed: 'Pendaftaran sedang ditutup. Hanya akun yang sudah ada yang bisa masuk.',
+      off: 'Masuk dengan Google belum diaktifkan admin.',
+      fail: 'Gagal masuk dengan Google. Coba lagi.',
+    };
+    if (params.get('gerr')) {
+      $('#err').textContent = G_ERR[params.get('gerr')] || G_ERR.fail;
+      $('#err').classList.remove('hidden');
+    }
+    $('#gBtn').href = `/auth/google?next=${encodeURIComponent(next)}`;
+    function setupCaptcha(siteKey) {
+      const box = $('#captcha');
+      window.onTurnstileLoad = () => {
+        box.classList.remove('hidden');
+        captchaId = window.turnstile.render(box, {
+          sitekey: siteKey,
+          theme: 'light',
+          language: 'id',
+          callback: (t) => { captchaToken = t; },
+          'expired-callback': () => { captchaToken = ''; },
+          'error-callback': () => { captchaToken = ''; },
+        });
+      };
+      const sc = document.createElement('script');
+      sc.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=onTurnstileLoad';
+      sc.async = true;
+      document.head.append(sc);
+    }
     api.me().then((r) => {
+      if (r.googleLogin) ['#gOr', '#gBtn'].forEach((q) => $(q).classList.remove('hidden'));
+      if (r.captchaSiteKey) setupCaptcha(r.captchaSiteKey);
       allowRegister = r.allowRegister !== false;
       if (!allowRegister) {
         $('#tabRegister').remove();

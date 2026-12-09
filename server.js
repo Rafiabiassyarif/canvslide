@@ -13,6 +13,8 @@ import { getSettings, updateSettings } from './lib/settings.js';
 import { previewDocument } from './public/js/preview.js';
 import { buildPptx } from './lib/pptx.js';
 import * as canva from './lib/canva.js';
+import * as google from './lib/google-login.js';
+import { captchaSiteKey, checkCaptcha } from './lib/captcha.js';
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const PUB = path.join(DIR, 'public');
@@ -55,6 +57,7 @@ app.post(
       return res.status(403).json({ error: 'Pendaftaran sedang ditutup.' });
     if (!auth.registerAllowed(req.ip))
       return res.status(429).json({ error: 'Terlalu banyak akun dibuat dari jaringan ini. Coba lagi besok.' });
+    await checkCaptcha(req);
     const { user, first } = await auth.register(req.body || {});
     auth.registerDone(req.ip);
     if (first) await claimUnowned(user.id);
@@ -69,6 +72,7 @@ app.post(
     const key = `${req.ip}|${String(req.body?.email || '').trim().toLowerCase()}`;
     if (!auth.loginAllowed(key))
       return res.status(429).json({ error: 'Terlalu banyak percobaan. Coba lagi 15 menit lagi.' });
+    await checkCaptcha(req);
     let user;
     try {
       user = await auth.login(req.body || {});
@@ -129,7 +133,14 @@ app.post(
 app.get(
   '/api/me',
   wrap(async (req, res) => {
-    if (!req.user) return res.json({ user: null, ended: req.sessionEnded || null, allowRegister: await canRegister() });
+    if (!req.user)
+      return res.json({
+        user: null,
+        ended: req.sessionEnded || null,
+        allowRegister: await canRegister(),
+        googleLogin: google.googleLoginReady(),
+        captchaSiteKey: captchaSiteKey(),
+      });
     res.json({ user: auth.publicUser(req.user), quota: await auth.quotaFor(req.user), allowRegister: await canRegister() });
   }),
 );
@@ -543,6 +554,43 @@ app.get('/canva/connect', (req, res) => {
   if (!canva.canvaReady()) return res.status(503).send('Integrasi Canva belum diatur di server.');
   const back = `${req.protocol}://${req.get('host')}${safeNext(req.query.next)}`;
   res.redirect(canva.authorizeUrl(req.user.id, back));
+});
+
+// Masuk dengan Google. state + tujuan disimpan di cookie singkat untuk cegah CSRF login.
+const GSTATE = 'cs_gstate';
+const gCookie = (req, val, age) =>
+  [`${GSTATE}=${val}`, 'Path=/auth/google', 'HttpOnly', 'SameSite=Lax', `Max-Age=${age}`, ...(req.secure || process.env.COOKIE_SECURE === 'true' ? ['Secure'] : [])].join('; ');
+app.get('/auth/google', (req, res) => {
+  if (!google.googleLoginReady()) return res.redirect('/login?gerr=off');
+  const state = google.newState();
+  res.append('Set-Cookie', gCookie(req, encodeURIComponent(JSON.stringify({ state, next: safeNext(req.query.next) })), 600));
+  res.redirect(google.authorizeUrl(req, state));
+});
+app.get('/auth/google/callback', async (req, res) => {
+  let saved = null;
+  try {
+    saved = JSON.parse(auth.readCookie(req, GSTATE) || 'null');
+  } catch {}
+  res.append('Set-Cookie', gCookie(req, '', 0));
+  const fail = (code) => res.redirect(`/login?gerr=${code}${saved?.next ? `&next=${encodeURIComponent(saved.next)}` : ''}`);
+  const { code, state, error } = req.query;
+  if (error) return fail('cancel');
+  if (!code || !state || !saved?.state || saved.state !== state) return fail('state');
+  try {
+    const g = await google.finishLogin(req, String(code));
+    if (!g.emailVerified) return fail('unverified');
+    const allowCreate = (await canRegister()) && auth.registerAllowed(req.ip);
+    const { user, created, first } = await auth.googleUser(g, { allowCreate });
+    if (auth.isSuspended(user)) return res.redirect('/login?suspended=1');
+    if (created) auth.registerDone(req.ip);
+    if (first) await claimUnowned(user.id);
+    auth.setSessionCookie(req, res, await auth.createSession(user.id));
+    res.redirect(saved.next || '/app');
+  } catch (err) {
+    if (err.status === 403) return fail('closed');
+    console.error('[canvslide] google login', err.message);
+    fail('fail');
+  }
 });
 
 const canvaDone = (ok, msg) => `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
