@@ -35,7 +35,8 @@
       --auth-field-gap: 18px;
       display: grid;
       align-content: center;
-      padding: 48px clamp(24px, 6vw, 84px);
+      /* Atas: ruang untuk logo melayang (top 22px + tinggi 58px) supaya form panjang tidak menimpanya */
+      padding: 108px clamp(24px, 6vw, 84px) 48px;
     }
     .a-form h1 { font-size: clamp(46px, 5.4vw, 84px); line-height: .92; margin: 18px 0 0; }
     .a-form h1 .ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
