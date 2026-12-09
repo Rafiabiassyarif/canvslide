@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CanvSlide — Bikin Theme Skill dari Desainmu</title>
+  <title>CanvSlide</title>
   <meta name="description" content="Upload screenshot desainmu. CanvSlide membaca warna, font, sudut, dan bayangannya, lalu membungkusnya jadi theme skill siap pakai plus panduan Brand Kit.">
   <meta name="theme-color" content="#0c0c0d">
   <link rel="icon" href="/logo.png">
@@ -381,8 +381,10 @@
 
 
     /* ---------- Galeri ---------- */
-    .recent { display: flex; gap: 16px; margin-top: 44px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; }
-    .recent a { flex: 0 0 180px; scroll-snap-align: start; text-decoration: none; color: inherit; display: grid; gap: 10px; }
+    /* Carousel galeri: geser sendiri (JS), bisa digeser manual, berhenti saat disentuh/hover. */
+    .recent { display: flex; gap: 16px; margin-top: 44px; overflow-x: auto; padding: 6px 2px 14px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .recent::-webkit-scrollbar { display: none; }
+    .recent a { flex: 0 0 180px; text-decoration: none; color: inherit; display: grid; gap: 10px; }
     .recent .cs-slide { border-radius: 14px; border: var(--line); transition: transform .35s var(--spring); }
     .recent a:hover .cs-slide { transform: translateY(-6px) rotate(-2deg); }
     .recent b { font-size: 15px; }
@@ -484,7 +486,7 @@
             <span class="ln"><span style="--i:1">jadi <span class="mk">tema</span></span></span>
             <span class="ln"><span style="--i:2">siap pakai.</span></span>
           </h1>
-          <p class="lead">Upload satu screenshot desainmu. CanvSlide membaca warna, font, sudut, dan bayangannya, lalu membungkusnya jadi skill. Tiap slide dan post berikutnya ikut gaya itu.</p>
+          <p class="lead">Upload satu screenshot desainmu, atau ceritakan saja gaya yang kamu mau. CanvSlide menyusun warna, font, sudut, dan bayangannya jadi tema. Unduh sebagai skill, PPTX, atau buka langsung di Canva.</p>
           <div class="hero-act">
             <a class="pbtn blue" href="/app">Coba gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a class="tlink" href="#cara">Lihat cara kerjanya</a>
@@ -545,14 +547,14 @@
     <section class="blk sec" id="cara">
       <div class="wrap">
         <span class="label rv">Cara kerja</span>
-        <h2 class="rv" style="--d:1">Satu gambar, empat langkah.</h2>
-        <p class="sub rv" style="--d:2">Tidak perlu paham kode. Kamu cukup punya satu desain yang kamu suka.</p>
+        <h2 class="rv" style="--d:1">Satu desain, empat langkah.</h2>
+        <p class="sub rv" style="--d:2">Tidak perlu paham kode. Cukup satu desain yang kamu suka, atau deskripsi singkat gayanya.</p>
         <div class="flow rv" style="--d:2" id="flow">
           <ol class="fl-steps">
-            <li><button type="button" class="fl-step" aria-pressed="true"><span class="n">01</span><span class="tx"><b>Upload screenshot</b><span class="d"><span>Ambil tangkapan layar desain favoritmu: poster, slide, atau feed Instagram.</span></span></span><i class="pr"></i></button></li>
+            <li><button type="button" class="fl-step" aria-pressed="true"><span class="n">01</span><span class="tx"><b>Upload atau tulis</b><span class="d"><span>Upload screenshot poster, slide, atau feed favoritmu. Belum punya? Tulis saja gayanya.</span></span></span><i class="pr"></i></button></li>
             <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">02</span><span class="tx"><b>AI membaca gayanya</b><span class="d"><span>Warna, font, sudut, garis, dan bayangan dicatat lengkap.</span></span></span><i class="pr"></i></button></li>
             <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">03</span><span class="tx"><b>Dibungkus jadi skill</b><span class="d"><span>Hasilnya satu zip berisi aturan desain siap pakai.</span></span></span><i class="pr"></i></button></li>
-            <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">04</span><span class="tx"><b>Pasang &amp; pakai</b><span class="d"><span>Unggah zip-nya sebagai skill. Minta konten apa saja, gayanya tetap sama.</span></span></span><i class="pr"></i></button></li>
+            <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">04</span><span class="tx"><b>Unduh &amp; pakai</b><span class="d"><span>Ambil zip skill, file PPTX, atau buka di Canva. Konten berikutnya gayanya tetap sama.</span></span></span><i class="pr"></i></button></li>
           </ol>
           <div class="fl-stage" data-s="0" aria-hidden="true">
             <div class="fl-drop"><div class="bar"><i></i><i></i><i></i><span>Upload desain</span></div><div class="zone"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Tarik gambar ke sini</span></div><div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div class="meta"><b id="flFile">desain.png</b><span class="pg"><i></i></span></div><div class="st"><em class="pct"></em><span class="ok">✓ Siap dibaca</span></div></div></div>
@@ -606,7 +608,7 @@
     <section class="blk cta">
       <div class="wrap">
         <h2 class="rv">Coba dengan satu desainmu.</h2>
-        <p class="rv" style="--d:1">Gratis. Hasilnya bisa kamu edit dulu sebelum diunduh.</p>
+        <p class="rv" style="--d:1">Gratis. Edit dulu hasilnya, lalu unduh zip, PPTX, atau buka di Canva.</p>
         <a class="pbtn dark rv" style="--d:2" href="/app">Mulai sekarang <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         <div class="crowd rv" aria-hidden="true">
           <div class="peep" style="--k:0;--sd:-1s"><img data-who="rina" data-face="smile" src="/peeps/rina-smile.webp" alt=""></div>
@@ -866,8 +868,42 @@
       const recent = list.slice(0, 8).map((d) => ({ ...normalizeTheme(d), id: d.id }));
       if (recent.length < 2) { $('#recentWrap').remove(); return; }
       if (user) $('#recentTitle').textContent = 'Tema terakhirmu.';
-      $('#recent').innerHTML = recent.map((t) => `<a href="/app?id=${encodeURIComponent(t.id)}"><div class="pv"></div><b>${esc(t.name)}</b></a>`).join('');
-      $('#recent').querySelectorAll('.pv').forEach((el, i) => mount(el, slideHtml(recent[i]), recent[i]));
+      // Isi digandakan supaya carousel bisa berputar tanpa ujung; salinan disembunyikan dari pembaca layar.
+      // Selalu geser otomatis (permintaan user), termasuk saat "kurangi animasi" aktif di OS.
+      const loop = [...recent, ...recent];
+      const track = $('#recent');
+      track.innerHTML = loop.map((t, i) => `<a href="/app?id=${encodeURIComponent(t.id)}"${i >= recent.length ? ' aria-hidden="true" tabindex="-1"' : ''}><div class="pv"></div><b>${esc(t.name)}</b></a>`).join('');
+      track.querySelectorAll('.pv').forEach((el, i) => mount(el, slideHtml(loop[i]), loop[i]));
+      {
+        const SPEED = 45; // px per detik
+        let pos = 0, last = 0, idle = 0, seen = true, onCard = false;
+        const half = () => track.scrollWidth / 2;
+        const tick = (now) => {
+          const dt = last ? Math.min(now - last, 100) : 0;
+          last = now;
+          if (seen && !onCard && now > idle) {
+            pos += (SPEED * dt) / 1000;
+            if (pos >= half()) pos -= half();
+            track.scrollLeft = Math.round(pos);
+          }
+          requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        // Digeser manual (jari/trackpad/drag): jeda sebentar, lalu lanjut dari posisi terakhir.
+        const pauseFor = (ms) => { idle = performance.now() + ms; };
+        track.addEventListener('scroll', () => {
+          if (Math.abs(track.scrollLeft - Math.round(pos)) > 2) {
+            pos = track.scrollLeft;
+            if (pos >= half()) { pos -= half(); track.scrollLeft = Math.round(pos); }
+            pauseFor(1500);
+          }
+        }, { passive: true });
+        // Berhenti hanya saat kursor/jari ada di kartu; celah antar kartu dan area lain tidak menghentikan.
+        track.addEventListener('pointerover', (e) => { onCard = !!e.target.closest('#recent > a'); });
+        track.addEventListener('pointerleave', () => { onCard = false; });
+        track.addEventListener('pointerdown', (e) => { if (e.target.closest('#recent > a')) pauseFor(3000); });
+        new IntersectionObserver(([e]) => { seen = e.isIntersecting; }).observe(track);
+      }
     }
     // Navbar landing: pita lime ikut link yang di-hover atau bagian yang sedang dibaca, plus garis progres scroll.
     {
