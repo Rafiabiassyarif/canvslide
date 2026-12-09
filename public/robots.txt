@@ -1,0 +1,13 @@
+User-agent: *
+Allow: /$
+Allow: /login
+Allow: /register
+Disallow: /app
+Disallow: /admin
+Disallow: /account
+Disallow: /my
+Disallow: /gallery
+Disallow: /api/
+Disallow: /canva/
+Disallow: /reset-password
+Disallow: /forgot-password

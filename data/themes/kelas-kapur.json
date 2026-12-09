@@ -1,0 +1,180 @@
+{
+  "id": "kelas-kapur",
+  "name": "Kelas Kapur Biru",
+  "tagline": "Seperti catatan di papan tulis kelas.",
+  "description": "Latar kotak-kotak buku tulis, judul tulisan tangan, dan aksen kuning seperti stabilo. Ramah untuk materi belajar, workshop, dan tutorial langkah demi langkah.",
+  "mood": [
+    "edukatif",
+    "santai",
+    "ramah"
+  ],
+  "colors": {
+    "primary": "#2F6FD6",
+    "secondary": "#9CC3F5",
+    "accent": "#F2C14E",
+    "ink": "#14213D",
+    "bg": "#EEF4FB",
+    "surface": "#FFFFFF",
+    "muted": "#4A5A75"
+  },
+  "fonts": {
+    "display": "Caveat",
+    "body": "Nunito"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 700,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 14,
+    "outline": 3,
+    "shadowX": 4,
+    "shadowY": 4,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "grid",
+    "patternOpacity": 0.22
+  },
+  "decor": [
+    "plus",
+    "squiggle",
+    "star4",
+    "sparkle"
+  ],
+  "motion": {
+    "enter": "pop-bounce",
+    "tagTilt": -4,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "section",
+      "bullets",
+      "image-text",
+      "quote",
+      "closing"
+    ],
+    "titleStyle": "underline",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Workshop · Pertemuan 2",
+      "title": "Foto Produk Pakai HP: dari Nol sampai Siap Jual",
+      "text": "Cahaya, sudut, dan latar sederhana yang bikin produk kelihatan mahal.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Praktik langsung",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "section",
+      "kicker": "",
+      "title": "Bagian 1: cahaya dulu",
+      "text": "Kamera bagus kalah sama cahaya yang pas.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Yang perlu disiapkan",
+      "text": "",
+      "items": [
+        "HP dengan lensa bersih",
+        "Jendela dengan cahaya pagi",
+        "Karton putih sebagai pemantul",
+        "Latar polos: kain atau kertas"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "image-text",
+      "kicker": "",
+      "title": "Contoh susunan sederhana",
+      "text": "Letakkan produk dekat jendela, karton putih di sisi berlawanan, lalu foto sedikit dari atas. Bayangan jadi lembut dan warna lebih jujur.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "quote",
+      "kicker": "",
+      "title": "",
+      "text": "Foto yang jelas menjual lebih cepat daripada foto yang ramai.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "Catatan kelas",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "PR minggu ini",
+      "text": "Foto tiga produkmu dengan cara tadi, lalu bandingkan dengan foto lama.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Kumpulkan tugas"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

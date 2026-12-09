@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Builder — CanvSlide</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+  <link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="shell">
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="/app"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+      <button class="side-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sideBody"><span></span></button>
+    </div>
+    <div class="side-body" id="sideBody">
+      <p class="side-cap">Menu</p>
+      <nav class="side-links" aria-label="Menu utama">
+        <a href="/app" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><span>Builder</span></a>
+        <a href="/my"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tema saya</span></a>
+        <a href="/gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Galeri</span></a>
+        <a href="/admin" data-admin hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></a>
+      </nav>
+      <div class="side-foot"></div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="blk one">
+    <header class="one-top app-head">
+      <div class="blk-in ph">
+        <span class="pill">Builder</span>
+        <h1><span class="ln"><span>Racik tema <span class="mk">kamu.</span></span></span></h1>
+        <p class="lead">Upload desain yang kamu suka, atau tulis brief singkat. AI baca warnanya, kamu tinggal setel.</p>
+      </div>
+      <div class="peep head-peep rise" aria-hidden="true"><img id="headPeep" data-who="dimas" data-face="explaining" src="/peeps/dimas-smile.webp" alt=""></div>
+      <span class="stk head-stk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+    </header>
+    <div class="blk-in one-body builder">
+    <!-- Kolom kiri: input + editor -->
+    <section class="panel-col">
+      <!-- Dua langkah: bikin tema dulu, baru atur detail. Hanya satu kartu tampil sekaligus. -->
+      <nav class="steps" role="tablist" aria-label="Langkah">
+        <button type="button" role="tab" class="step" data-step="make" aria-selected="true"><i>1</i>Buat tema</button>
+        <button type="button" role="tab" class="step" data-step="edit" aria-selected="false" disabled><i>2</i>Atur detail</button>
+        <!-- Khusus layar sempit: preview jadi langkah sendiri, bukan ditumpuk di atas form. -->
+        <button type="button" role="tab" class="step step-pv" data-step="preview" aria-selected="false" disabled><i>3</i>Preview</button>
+      </nav>
+      <div class="card panel" id="makePanel" data-step-body="make">
+        <div class="tabs" role="tablist">
+          <button role="tab" class="tab" data-mode="reference" aria-selected="true">Dari referensi</button>
+          <button role="tab" class="tab" data-mode="prompt" aria-selected="false">Tulis sendiri</button>
+        </div>
+
+        <div class="tab-body" data-for="reference">
+          <label class="drop" id="drop">
+            <input type="file" id="file" accept="image/*,application/pdf,.pdf,.pptx,.potx,.ppsx,.docx,.dotx" hidden>
+            <img id="refImg" alt="" class="hidden">
+            <small id="refLabel" class="ref-label hidden"></small>
+            <span class="ref-acts">
+              <button type="button" class="ref-btn" id="refSwap" title="Ganti file referensi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg>Ganti
+              </button>
+              <button type="button" class="ref-btn del" id="refDel" title="Hapus file referensi">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"/></svg>Hapus
+              </button>
+            </span>
+            <span class="drop-hint" id="dropHint">
+              <b>Tarik file ke sini</b><br>
+              <span class="muted">atau klik untuk pilih · gambar, PDF, PowerPoint (PPTX/POTX), Word (DOCX)</span>
+            </span>
+          </label>
+          <label class="field"><span>Nama tema (opsional)</span><input class="input" id="refName" placeholder="mis. Cuan Ceria"></label>
+          <label class="field"><span>Catatan buat AI (opsional)</span><input class="input" id="refNotes" placeholder="mis. fokus ke warna, abaikan foto produk"></label>
+        </div>
+
+        <div class="tab-body hidden" data-for="prompt">
+          <label class="field"><span>Nama tema</span><input class="input" id="pName" placeholder="mis. Kopi Senja"></label>
+          <div class="field"><span>Mood</span><div class="chips" id="moodChips"></div></div>
+          <div class="row2">
+            <label class="field"><span>Warna utama (opsional)</span>
+              <span class="color-opt"><input type="checkbox" id="pUseColor"><input type="color" id="pColor" value="#E06A22"></span>
+            </label>
+            <label class="field"><span>Untuk konten apa?</span><input class="input" id="pAudience" placeholder="mis. jualan kopi, IG UMKM"></label>
+          </div>
+          <label class="field"><span>Mau dipakai untuk</span><select class="input" id="pKind"></select></label>
+          <label class="field"><span>Deskripsi gaya</span><textarea class="input" id="pDesc" placeholder="mis. hangat, earthy, kayak kedai kopi rumahan, ada sentuhan retro 70an"></textarea></label>
+        </div>
+
+        <div class="gen-row">
+          <label class="field model"><span>Model AI</span><select class="input" id="model"></select></label>
+          <button class="btn btn-primary btn-lg" id="genBtn">Generate tema</button>
+        </div>
+        <p class="muted small" id="genInfo"></p>
+      </div>
+
+      <div class="card panel editor hidden" id="editor" data-step-body="edit" inert>
+        <div class="editor-head">
+          <h2>Atur Token</h2>
+          <span class="muted small" id="editorHint">Generate dulu, atau pakai template dari galeri.</span>
+        </div>
+        <div class="etabs" role="tablist" aria-label="Bagian pengaturan">
+          <button type="button" role="tab" class="etab" data-sec="base" aria-selected="true">Dasar</button>
+          <button type="button" role="tab" class="etab" data-sec="color" aria-selected="false">Warna</button>
+          <button type="button" role="tab" class="etab" data-sec="font" aria-selected="false">Font</button>
+          <button type="button" role="tab" class="etab" data-sec="shape" aria-selected="false">Bentuk</button>
+          <button type="button" role="tab" class="etab" data-sec="bg" aria-selected="false">Latar</button>
+          <button type="button" role="tab" class="etab" data-sec="voice" aria-selected="false">Bahasa</button>
+        </div>
+
+        <div class="esec" data-sec="base">
+
+        <label class="field"><span>Nama</span><input class="input" data-k="name"></label>
+        <label class="field"><span>Tagline</span><input class="input" data-k="tagline"></label>
+
+        <h3 class="sec">Format</h3>
+        <div class="row2">
+          <label class="field"><span>Jenis</span><select class="input" data-k="format.kind" id="fKind"></select></label>
+          <label class="field"><span>Rasio</span><select class="input" data-k="format.ratio" id="fRatio"></select></label>
+          <label class="field"><span>Gaya judul</span><select class="input" data-k="format.titleStyle" id="fTitle"></select></label>
+          <label class="field"><span>Isi halaman</span><select class="input" data-k="format.panel" id="fPanel"></select></label>
+          <label class="field"><span>Rata teks</span>
+            <select class="input" data-k="format.align"><option value="left">Kiri</option><option value="center">Tengah</option></select>
+          </label>
+        </div>
+        <div class="field"><span>Halaman (klik untuk tambah/buang · maks 15 halaman)</span><div class="chips" id="pageChips"></div></div>
+
+        </div>
+
+        <div class="esec hidden" data-sec="color">
+        <h3 class="sec">Warna</h3>
+        <div class="colors" id="colors"></div>
+
+        </div>
+
+        <div class="esec hidden" data-sec="font">
+        <h3 class="sec">Font</h3>
+        <div class="row2">
+          <label class="field"><span>Judul</span><select class="input" data-k="fonts.display" id="fDisplay"></select></label>
+          <label class="field"><span>Isi</span><select class="input" data-k="fonts.body" id="fBody"></select></label>
+        </div>
+        <div class="row2">
+          <label class="field"><span>Huruf judul</span>
+            <select class="input" data-k="typography.titleCase"><option value="normal">Normal</option><option value="upper">KAPITAL</option></select>
+          </label>
+          <label class="field"><span>Tebal judul <output data-o="typography.titleWeight"></output></span>
+            <input type="range" min="400" max="900" step="100" data-k="typography.titleWeight" data-num>
+          </label>
+        </div>
+
+        </div>
+
+        <div class="esec hidden" data-sec="shape">
+        <h3 class="sec">Bentuk</h3>
+        <div class="row2">
+          <label class="field"><span>Sudut <output data-o="shape.radius"></output>px</span><input type="range" min="0" max="48" data-k="shape.radius" data-num></label>
+          <label class="field"><span>Outline <output data-o="shape.outline"></output>px</span><input type="range" min="0" max="8" data-k="shape.outline" data-num></label>
+          <label class="field"><span>Bayangan X <output data-o="shape.shadowX"></output></span><input type="range" min="-16" max="16" data-k="shape.shadowX" data-num></label>
+          <label class="field"><span>Bayangan Y <output data-o="shape.shadowY"></output></span><input type="range" min="-16" max="16" data-k="shape.shadowY" data-num></label>
+          <label class="field"><span>Blur bayangan <output data-o="shape.shadowBlur"></output></span><input type="range" min="0" max="40" data-k="shape.shadowBlur" data-num></label>
+          <label class="field"><span>Miring tag <output data-o="motion.tagTilt"></output>°</span><input type="range" min="-12" max="12" data-k="motion.tagTilt" data-num></label>
+        </div>
+
+        </div>
+
+        <div class="esec hidden" data-sec="bg">
+        <h3 class="sec">Latar & dekorasi</h3>
+        <div class="row2">
+          <label class="field"><span>Pola latar</span><select class="input" data-k="background.pattern" id="fPattern"></select></label>
+          <label class="field"><span>Kepekatan pola <output data-o="background.patternOpacity"></output></span><input type="range" min="0" max="0.6" step="0.02" data-k="background.patternOpacity" data-num></label>
+        </div>
+        <div class="field"><span>Dekorasi</span><div class="chips" id="decorChips"></div></div>
+        <label class="field"><span>Animasi masuk</span><select class="input" data-k="motion.enter" id="fEnter"></select></label>
+
+        </div>
+
+        <div class="esec hidden" data-sec="voice">
+          <h3 class="sec">Aturan, gaya bahasa, do & don't</h3>
+          <label class="field"><span>Deskripsi</span><textarea class="input" data-k="description"></textarea></label>
+          <label class="field"><span>Nada bahasa</span><input class="input" data-k="voice.tone"></label>
+          <label class="field"><span>Contoh frasa (satu per baris)</span><textarea class="input" data-k="voice.samples" data-list></textarea></label>
+          <label class="field"><span>Aturan layout (satu per baris)</span><textarea class="input" data-k="layout_rules" data-list></textarea></label>
+          <label class="field"><span>Lakukan (satu per baris)</span><textarea class="input" data-k="do" data-list></textarea></label>
+          <label class="field"><span>Hindari (satu per baris)</span><textarea class="input" data-k="dont" data-list></textarea></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kolom kanan: preview -->
+    <section class="preview-col">
+      <div class="preview-sticky">
+        <div class="preview-head">
+          <span class="pill" id="pvName">Preview</span>
+          <span class="muted small" id="pvMeta"></span>
+        </div>
+        <div class="stage" id="stage">
+          <div class="stage-empty" id="stageEmpty">
+            <p class="bub empty-bub" id="emptyBub">Tema kamu nanti tampil di sini!</p>
+            <div class="peep empty-peep" aria-hidden="true"><img id="emptyPeep" data-who="rina" data-face="explaining" src="/peeps/rina-smile.webp" alt=""></div>
+            <p class="empty-txt"><b>Preview tema muncul di sini.</b><br><span class="muted">Upload referensi atau tulis brief, lalu Generate.</span></p>
+          </div>
+          <div class="stage-grid hidden" id="stageGrid">
+            <div class="deck" id="pvDeck"></div>
+            <div class="swatch-list" id="pvSwatches"></div>
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn btn-dark" id="saveBtn" disabled>Simpan tema</button>
+          <!-- Layar sempit: tombol lain masuk lembar "Unduh" dari bawah. Layar lebar: tampil biasa. -->
+          <button class="btn act-more-btn" id="moreBtn" type="button" popovertarget="actMore" disabled>Unduh &amp; lainnya</button>
+          <div class="act-more" id="actMore" popover>
+            <p class="act-more-cap">Unduh &amp; lainnya</p>
+            <button class="btn" id="pptxBtn" disabled>Unduh PPTX</button>
+            <button class="btn" id="canvaBtn" disabled title="Unduh PPTX versi Canva lalu buka Canva untuk diupload">Buka di Canva</button>
+            <button class="btn" id="zipBtn" disabled>Unduh skill (.zip)</button>
+            <button class="btn" id="skillBtn" disabled>Lihat SKILL.md</button>
+          </div>
+        </div>
+      </div>
+    </section>
+    </div>
+    </section>
+  </main>
+
+  <dialog class="card modal" id="skillModal">
+    <div class="modal-head"><h3>SKILL.md</h3><button class="btn btn-sm" id="copySkill">Salin</button><button class="btn btn-sm" id="closeSkill" aria-label="Tutup">✕</button></div>
+    <pre id="skillText"></pre>
+  </dialog>
+
+  <div class="loading hidden" id="loading" role="status" aria-live="polite">
+    <div class="loading-card">
+      <div class="peep load-peep" aria-hidden="true"><img data-who="joko" data-face="hectic" src="/peeps/joko-awe.webp" alt=""></div>
+      <div class="ant-dots"><i></i><i></i><i></i></div>
+      <b id="loadingText">AI lagi ngeracik tema…</b>
+      <span class="muted small">Biasanya 5–20 detik</span>
+    </div>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+  <script type="module" src="/js/peeps.js"></script>
+  <script type="module" src="/js/nav.js"></script>
+</body>
+</html>

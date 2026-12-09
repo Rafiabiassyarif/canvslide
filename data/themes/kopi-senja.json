@@ -1,0 +1,294 @@
+{
+  "id": "kopi-senja",
+  "name": "Kopi Senja",
+  "tagline": "Hangat seperti lampu senja di kedai kayu, dengan sentuhan retro 70-an.",
+  "description": "Karakter visual berupa krem hangat, cokelat tua, oranye bakar, dan mustard, dengan judul serif tebal yang membulat dan latar titik-titik halus seperti tekstur kertas tua. Cocok untuk presentasi strategi penjualan, materi pelatihan, dan konten edukatif kedai kopi UMKM yang ingin terasa personal dan tidak kaku.",
+  "mood": [
+    "hangat",
+    "earthy",
+    "retro",
+    "akrab",
+    "santai"
+  ],
+  "colors": {
+    "primary": "#C8552B",
+    "secondary": "#E0A030",
+    "accent": "#2E6B5E",
+    "ink": "#3B2314",
+    "bg": "#F6EBD9",
+    "surface": "#FFF6E8",
+    "muted": "#8A6A55"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "Outfit"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 800,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 20,
+    "outline": 0,
+    "shadowX": 4,
+    "shadowY": 6,
+    "shadowBlur": 12
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.15
+  },
+  "decor": [
+    "circle",
+    "swoosh",
+    "star4"
+  ],
+  "motion": {
+    "enter": "slide-up",
+    "tagTilt": -4,
+    "notes": "Judul naik 24px dengan fade 450ms. Stiker tag miring -4 derajat masuk setelah judul dengan jeda 150ms. Angka pada slide stat dan batang chart tumbuh dari nol dalam 800ms dengan easing ease-out. Transisi antar slide cukup fade 300ms agar terasa tenang."
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "bullets",
+      "section",
+      "two-column",
+      "stat",
+      "chart",
+      "bullets",
+      "image-text",
+      "quote",
+      "closing"
+    ],
+    "titleStyle": "band",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Strategi Penjualan 2027",
+      "title": "Kopi Senja: Rencana Jualan Kedai Kopi UMKM 2027",
+      "text": "Cara menarik, mempertahankan, dan menumbuhkan pelanggan setia",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Edisi 2027",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Kenapa 2027 Penting",
+      "text": "",
+      "items": [
+        "Biaya bahan baku naik, harga jual perlu dihitung ulang",
+        "Pelanggan makin memilih kedai yang punya cerita dan komunitas",
+        "Pesan langsung dan media sosial menjadi kanal penjualan utama",
+        "Pelanggan yang kembali lebih murah dilayani daripada pelanggan baru"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "section",
+      "kicker": "",
+      "title": "Bab 1: Kenali Pelanggan",
+      "text": "Siapa yang datang, kapan mereka datang, dan apa yang membuat mereka kembali.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Dua Target Pelanggan Utama",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Pekerja remote",
+          "text": "Butuh tempat tenang, Wi-Fi stabil, dan kopi cepat saat jam istirahat siang."
+        },
+        {
+          "title": "Mahasiswa dan komunitas",
+          "text": "Mencari tempat nongkrong yang murah, nyaman, dan ramah untuk belajar bersama."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Target Pelanggan Kembali 2027",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "35%",
+      "label": "Pelanggan yang kembali membeli dalam 30 hari setelah kunjungan pertama",
+      "tag": "Target utama",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "chart",
+      "kicker": "",
+      "title": "Target Penjualan per Kuartal 2027 (juta rupiah)",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "values": [
+        45,
+        60,
+        72,
+        95
+      ],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Taktik Utama 2027",
+      "text": "",
+      "items": [
+        "Menu musiman berbahan lokal, diganti setiap kuartal",
+        "Kartu stamp digital, gratis satu minuman setelah pembelian kesepuluh",
+        "Konten harian di Instagram dengan foto suasana sore hari",
+        "Paket langganan kopi mingguan untuk pelanggan rutin"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "image-text",
+      "kicker": "",
+      "title": "Suasana Adalah Penjualan",
+      "text": "Lampu kuning, musik akustik, dan kursi kayu membuat pelanggan betah dan ingin memotret minumannya. Foto itu menjadi promosi gratis yang dibagikan ke teman mereka.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "quote",
+      "kicker": "",
+      "title": "",
+      "text": "Orang tidak datang hanya untuk kopi. Mereka datang karena merasa diterima.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "Prinsip Kopi Senja",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Mulai Dari Senja Ini",
+      "text": "Pilih satu taktik, jalankan selama 30 hari, lalu ukur hasilnya sebelum menambah yang lain.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Susun Rencana",
+        "Lihat Target"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "hangat, akrab, dan langsung ke inti tanpa jargon berlebihan",
+    "language": "Bahasa Indonesia",
+    "samples": [
+      "Senja Ini, Pelanggan Kembali",
+      "Dari Kopi Biasa ke Langganan Setia",
+      "Cerita di Setiap Cangkir"
+    ]
+  },
+  "layout_rules": [
+    "Judul selalu rata kiri di dalam pita warna primary selebar halaman, tinggi pita 18% dari tinggi slide.",
+    "Gunakan kartu surface dengan radius 20px untuk isi; jangan letakkan teks langsung di bg kecuali pada slide cover dan closing.",
+    "Margin luar minimal 64px pada slide 1920px; isi tidak boleh melewati 90% lebar slide.",
+    "Slide bullets maksimal 4 poin dengan ukuran isi 24px; jarak antar poin 16px.",
+    "Slide stat menaruh angka besar di tengah kiri dengan ukuran minimal 180px, dan label di bawahnya dengan lebar maksimal 60% slide.",
+    "Dekorasi (circle, swoosh, star4) hanya di sudut kanan atas atau kanan bawah, maksimal dua elemen per slide, dengan opasitas 25%."
+  ],
+  "do": [
+    "Gunakan Fraunces untuk semua judul dan angka besar, Outfit untuk isi.",
+    "Pakai oranye bakar (primary) sebagai warna aksen utama dan mustard (secondary) hanya untuk highlight kecil seperti tag atau garis bawah.",
+    "Beri jarak minimal satu slide section setiap dua hingga tiga slide isi.",
+    "Tulis angka target dengan satuan dan periode yang jelas, misalnya 'per kuartal' atau 'dalam 30 hari'.",
+    "Pertahankan tekstur titik halus pada latar dengan opasitas 15% agar nuansa retro tetap terasa."
+  ],
+  "dont": [
+    "Jangan memakai lebih dari tiga warna selain bg dan ink dalam satu slide.",
+    "Jangan memakai font di luar Fraunces dan Outfit pada materi ini.",
+    "Jangan menaruh teks cokelat tua di atas oranye bakar; gunakan surface krem sebagai latar teks.",
+    "Jangan memakai bayangan lebih dari 12px blur atau sudut lebih dari 20px pada kartu.",
+    "Jangan membuat chart dengan lebih dari empat batang per slide pada presentasi ini.",
+    "Jangan menggunakan gradasi neon atau warna dingin seperti biru terang dan ungu."
+  ],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "claude-haiku-5-5",
+  "createdAt": "2026-12-02T07:22:55.973Z",
+  "updatedAt": "2026-12-02T07:22:55.973Z",
+  "ownerId": null,
+  "sample": true
+}

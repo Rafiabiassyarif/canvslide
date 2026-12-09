@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profil — CanvSlide</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+  <style>
+    /* ---------- Kepala profil ---------- */
+    .pf-hero { min-height: 320px; }
+    .pf-hero .ph { display: flex; align-items: center; gap: 30px; padding-right: 30%; }
+    .ava {
+      position: relative; flex: none; width: 148px; height: 148px; border-radius: 50%;
+      display: grid; place-items: center; overflow: hidden; cursor: pointer;
+      background: var(--ink); color: var(--lime); font: 600 56px var(--disp);
+      box-shadow: 0 0 0 6px var(--cream), 0 0 0 8px var(--ink), 8px 10px 0 8px var(--ink);
+      animation: popIn .7s .3s var(--spring) both; transition: transform .35s var(--spring);
+    }
+    .ava:hover { transform: rotate(-3deg) scale(1.03); }
+    .ava img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ava .cam {
+      position: absolute; inset: auto 0 0; height: 42%; display: grid; place-items: center;
+      background: linear-gradient(transparent, rgba(0, 0, 0, .72)); color: #fff; opacity: 0; transition: opacity .2s;
+    }
+    .ava .cam svg { width: 24px; height: 24px; margin-top: 10px; }
+    .ava:hover .cam, .ava:focus-visible .cam, .ava.drag .cam { opacity: 1; }
+    .ava.drag { box-shadow: 0 0 0 6px var(--cream), 0 0 0 8px var(--blue), 8px 10px 0 8px var(--blue); }
+    .ava-btns { position: absolute; left: 50%; bottom: -16px; translate: -50% 0; z-index: 3; display: flex; gap: 6px; }
+    .ava-wrap { position: relative; flex: none; }
+    .ava-btns button {
+      display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: 2px solid var(--ink); cursor: pointer;
+      background: var(--lime); color: var(--ink); box-shadow: 2px 3px 0 var(--ink); transition: transform .25s var(--spring);
+    }
+    .ava-btns button:hover { transform: translateY(-2px) rotate(-6deg); }
+    .ava-btns .del { background: #fff; }
+    .ava-btns svg { width: 17px; height: 17px; }
+    .pf-hero h1 { margin-top: 12px; font-size: clamp(40px, 5.4vw, 80px); overflow-wrap: anywhere; }
+    .pf-sub { margin: 10px 0 0; font-size: 17px; font-weight: 600; }
+    .pf-sub:empty { display: none; }
+    .pf-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .chip {
+      display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px;
+      background: rgba(255, 255, 255, .6); border: 1px solid rgba(17, 17, 17, .14); font-size: 13px; font-weight: 600;
+    }
+    .chip svg { width: 14px; height: 14px; }
+    .chip.dark { background: var(--ink); color: var(--lime); border-color: var(--ink); text-transform: uppercase; letter-spacing: .06em; font: 700 11px var(--mono); }
+    .pf-hero .peep { right: 5%; bottom: -40px; width: min(250px, 22%); --rd: .45s; }
+    .pf-hero .bub { right: 22%; top: 14%; --to: 80% 130%; animation: popIn .6s 1.1s var(--spring) both; }
+    .pf-hero .stk { right: 3%; top: 10%; width: 40px; color: var(--blue); }
+    @keyframes popIn { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
+
+    /* ---------- Isi ---------- */
+    .pf { padding-block: 0 30px; display: grid; gap: 16px; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+    .stack { display: grid; gap: 16px; min-width: 0; }
+    .pf .card { padding: 24px; animation: cardIn .6s var(--spring) both; animation-delay: calc(var(--n, 0) * 80ms + .2s); }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.97); } }
+    .pf .card h2 { font-size: 28px; text-transform: uppercase; }
+    .card-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .card-head p { margin: 4px 0 0; font-size: 14px; }
+    .pf form { display: grid; gap: 14px; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .sec { margin: 8px 0 -2px; font: 700 11px var(--mono); letter-spacing: .14em; text-transform: uppercase; color: var(--soft); display: flex; align-items: center; gap: 10px; }
+    .sec::after { content: ''; flex: 1; height: 1px; background: rgba(17, 17, 17, .12); }
+    .pre { position: relative; }
+    .pre > b { position: absolute; left: 14px; top: 50%; translate: 0 -50%; font-weight: 700; color: var(--soft); pointer-events: none; }
+    .pre .input { padding-left: 34px; }
+    .count { justify-self: end; font: 600 12px var(--mono); color: var(--soft); }
+    .count.warn { color: var(--red); }
+    .ro { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .ro div { padding: 11px 14px; border-radius: 14px; background: var(--cream); font-size: 14px; overflow-wrap: anywhere; }
+    .ro small { display: block; font: 700 11px var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin-bottom: 2px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .actions .hint { margin-left: auto; }
+    .dirty-dot { display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--peach); }
+    form.dirty .dirty-dot { display: inline-block; animation: blink 1.4s ease-in-out infinite; }
+    @keyframes blink { 50% { opacity: .3; } }
+
+    /* Tombol simpan: pil hitam dengan bulatan lime, "menyala" saat ada perubahan. */
+    .save-btn {
+      padding: 7px 22px 7px 7px; gap: 12px; background: var(--ink); border-color: var(--ink); color: #fff;
+      box-shadow: 4px 5px 0 var(--lime), 4px 5px 0 2px var(--ink);
+    }
+    .save-btn i {
+      display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+      background: rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .5); transition: background .25s, color .25s, transform .35s var(--spring);
+    }
+    .save-btn i svg { width: 18px; height: 18px; }
+    .save-btn:not(:disabled) i { background: var(--lime); color: var(--ink); }
+    .save-btn:not(:disabled):hover { transform: translate(-2px, -2px); box-shadow: 6px 7px 0 var(--lime), 6px 7px 0 2px var(--ink); }
+    .save-btn:not(:disabled):hover i { transform: rotate(-12deg) scale(1.08); }
+    .save-btn:not(:disabled):active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 var(--lime), 1px 1px 0 2px var(--ink); }
+    .save-btn:disabled { opacity: 1; background: #3a3a3c; border-color: #3a3a3c; color: rgba(255, 255, 255, .6); box-shadow: none; cursor: default; }
+    .save-btn.busy i svg { animation: spin .8s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Batalkan hanya muncul kalau ada yang diedit. */
+    .undo-btn { display: none; background: transparent; }
+    .undo-btn svg { width: 15px; height: 15px; }
+    .undo-btn:hover { background: var(--cream); }
+    form.dirty .undo-btn { display: inline-flex; animation: popIn .4s var(--spring); }
+
+    .q-card { background: var(--ink) !important; color: #fff; border-color: var(--ink) !important; }
+    .q-card .hint { color: rgba(255, 255, 255, .7); }
+    .quota-num { font: 600 56px/1 var(--disp); color: var(--lime); }
+    .bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; margin: 12px 0 10px; }
+    .bar i { display: block; height: 100%; border-radius: 999px; background: var(--lime); transition: width .9s var(--spring); }
+    #usage { white-space: pre-wrap; margin: 0; max-height: 220px; overflow: auto; background: rgba(255, 255, 255, .08); color: #fff; border-radius: 14px; padding: 12px; font: 12px/1.5 var(--mono); }
+    .bye { background: var(--lav) !important; }
+
+    /* ---------- Dialog potong foto ---------- */
+    .crop { border: 0; padding: 0; background: none; max-width: calc(100vw - 24px); }
+    .crop::backdrop { background: rgba(12, 12, 13, .72); backdrop-filter: blur(3px); }
+    .crop .card { padding: 22px; width: 380px; max-width: 100%; display: grid; gap: 14px; animation: popIn .35s var(--spring); }
+    .crop h2 { font-size: 26px; text-transform: uppercase; }
+    .crop-stage {
+      position: relative; width: 100%; aspect-ratio: 1; border-radius: 18px; overflow: hidden; background: #222; cursor: grab; touch-action: none;
+    }
+    .crop-stage:active { cursor: grabbing; }
+    .crop-stage canvas { display: block; width: 100%; height: 100%; }
+    .crop-stage::after { content: ''; position: absolute; inset: 0; pointer-events: none; border-radius: 18px; background: radial-gradient(circle at 50% 50%, transparent 49.5%, rgba(0, 0, 0, .55) 50%); }
+    .zoom { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 700; }
+    .zoom input { flex: 1; accent-color: var(--blue); }
+
+    @media (max-width: 980px), (min-width: 901px) and (max-width: 1240px) {
+      .pf { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px), (min-width: 901px) and (max-width: 1040px) {
+      .pf-hero { min-height: 0; }
+      .pf-hero .ph { flex-direction: column; align-items: flex-start; gap: 26px; padding: 34px 0 170px; }
+      .pf-hero .peep { width: 150px; }
+      .pf-hero .bub { top: auto; bottom: 46px; left: 6%; right: auto; max-width: 165px; font-size: 13px; }
+      .ava { width: 116px; height: 116px; font-size: 44px; }
+      .grid2, .ro { grid-template-columns: 1fr; }
+      .pf .card { padding: 18px; }
+      .actions .hint { margin-left: 0; }
+    }
+  </style>
+</head>
+<body class="shell">
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="/app"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+      <button class="side-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sideBody"><span></span></button>
+    </div>
+    <div class="side-body" id="sideBody">
+      <p class="side-cap">Menu</p>
+      <nav class="side-links" aria-label="Menu utama">
+        <a href="/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><span>Builder</span></a>
+        <a href="/my"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tema saya</span></a>
+        <a href="/gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Galeri</span></a>
+        <a href="/admin" data-admin hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></a>
+      </nav>
+      <div class="side-foot"></div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="blk one">
+    <header class="one-top pf-hero">
+      <div class="blk-in ph">
+        <div class="ava-wrap">
+          <button class="ava" id="ava" type="button" aria-label="Ganti foto profil" title="Klik atau tarik foto ke sini">
+            <span id="avaIni">?</span>
+            <span class="cam" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span>
+          </button>
+          <div class="ava-btns">
+            <button type="button" id="avaUp" title="Unggah foto" aria-label="Unggah foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="M7 9l5-5 5 5"/><path d="M5 20h14"/></svg></button>
+            <button type="button" class="del hidden" id="avaDel" title="Hapus foto" aria-label="Hapus foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16"/><path d="M9 7V4h6v3"/><path d="M6 7l1 13h10l1-13"/></svg></button>
+          </div>
+          <input type="file" id="avaFile" accept="image/png,image/jpeg,image/webp" hidden>
+        </div>
+        <div>
+          <span class="pill">Profil kamu</span>
+          <h1><span class="ln"><span id="hName">—</span></span></h1>
+          <p class="pf-sub" id="hSub"></p>
+          <div class="pf-meta" id="hMeta"></div>
+        </div>
+      </div>
+      <span class="stk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+      <div class="peep rise" aria-hidden="true"><img id="accPeep" data-who="sari" data-face="smileBig" src="/peeps/sari-smileBig.webp" alt=""></div>
+      <p class="bub r off" id="accBub" aria-hidden="true"></p>
+    </header>
+      <div class="blk-in one-body pf">
+        <div class="stack">
+          <section class="card" style="--n:0">
+            <div class="card-head">
+              <div>
+                <h2>Profil profesional</h2>
+                <p class="muted">Tampil di kartu nama kamu. Nomor &amp; bio boleh dikosongkan.</p>
+              </div>
+            </div>
+            <form id="pfForm" novalidate>
+              <div class="form-err hidden" id="pfErr" role="alert"></div>
+              <div class="grid2">
+                <label class="field">
+                  <span>Nama lengkap</span>
+                  <input class="input" name="name" maxlength="60" autocomplete="name" required>
+                </label>
+                <label class="field">
+                  <span>Nomor WhatsApp</span>
+                  <input class="input" name="phone" maxlength="24" inputmode="tel" placeholder="+62 812 3456 7890" autocomplete="tel">
+                </label>
+              </div>
+              <label class="field">
+                <span>Bio singkat</span>
+                <textarea class="input" name="bio" maxlength="280" rows="3" placeholder="Ceritakan usaha atau keahlianmu dalam 1–2 kalimat."></textarea>
+                <span class="count" id="bioCount">0 / 280</span>
+              </label>
+              <p class="sec">Akun</p>
+              <div class="ro">
+                <div><small>Email</small><span id="email">—</span></div>
+                <div><small>Bergabung</small><span id="joined">—</span></div>
+              </div>
+              <div class="actions">
+                <button class="btn save-btn" type="submit" disabled>
+                  <i aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i>
+                  <span>Simpan profil</span>
+                </button>
+                <button class="btn btn-sm undo-btn" type="reset" id="pfReset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+                  Batalkan
+                </button>
+                <span class="hint"><span class="dirty-dot"></span> <span id="dirtyTxt">Semua tersimpan</span></span>
+              </div>
+            </form>
+          </section>
+
+          <section class="card" style="--n:2">
+            <div class="card-head"><h2>Ganti password</h2></div>
+            <form id="pwForm">
+              <div class="form-err hidden" id="pwErr" role="alert"></div>
+              <label class="field">
+                <span>Password lama</span>
+                <input class="input" name="currentPassword" type="password" autocomplete="current-password" required>
+              </label>
+              <div class="grid2">
+                <label class="field">
+                  <span>Password baru</span>
+                  <input class="input" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+                </label>
+                <label class="field">
+                  <span>Ulangi password baru</span>
+                  <input class="input" name="confirm" type="password" autocomplete="new-password" required>
+                </label>
+              </div>
+              <span class="hint">Minimal 8 karakter. Perangkat lain yang sedang login akan dikeluarkan.</span>
+              <div class="actions"><button class="btn btn-primary" type="submit">Ganti password</button></div>
+            </form>
+          </section>
+        </div>
+
+        <div class="stack">
+          <section class="card q-card" style="--n:3">
+            <h2>Jatah generate hari ini</h2>
+            <div class="quota-num" id="qNum">—</div>
+            <div class="bar" id="qBar"><i style="width:0"></i></div>
+            <p class="hint" id="qHint" style="margin:0">Jatah reset tiap hari jam 00.00 WIB.</p>
+            <div id="adminBox" class="hidden" style="margin-top:18px">
+              <h2 style="font-size:20px;margin-bottom:8px">Kuota OpenCode Go</h2>
+              <pre id="usage">Memuat…</pre>
+            </div>
+          </section>
+
+          <section class="card bye" style="--n:4">
+            <h2>Keluar</h2>
+            <p class="muted" style="margin:10px 0 14px">Keluar dari CanvSlide di perangkat ini.</p>
+            <button class="btn btn-dark" id="logoutBtn" type="button">Keluar</button>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="crop" id="crop" aria-labelledby="cropTitle">
+    <form class="card" method="dialog" id="cropForm">
+      <h2 id="cropTitle">Atur foto</h2>
+      <p class="muted" style="margin:-6px 0 0;font-size:14px">Geser foto untuk mengatur posisi, pakai slider untuk zoom.</p>
+      <div class="crop-stage" id="cropStage"><canvas id="cropCv" width="640" height="640"></canvas></div>
+      <label class="zoom"><span>Zoom</span><input type="range" id="cropZoom" min="1" max="3" step="0.01" value="1"></label>
+      <div class="actions">
+        <button class="btn btn-dark" type="submit" value="ok" id="cropOk">Pakai foto ini</button>
+        <button class="btn" type="submit" value="cancel" formnovalidate>Batal</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module">
+    import { api, toast, confirmBox } from '/js/api.js';
+    import { mePromise } from '/js/nav.js';
+    import { WHO, face, jump, say } from '/js/peeps.js';
+
+    const $ = (s) => document.querySelector(s);
+    const FIELDS = ['name', 'phone', 'bio'];
+    const ICON = {
+      pin: '<path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>',
+      cal: '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+      mail: '<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 7l9 6 9-6"/>',
+      wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8 19z"/><path d="M9 9.5c.5 2 2 3.6 4 4.5l1.2-1.2 2 .8-.3 1.8c-3.6.3-7.6-3.6-7.3-7.3l1.8-.3.8 2z"/>',
+      web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.3 3 14.7 0 18M12 3c-3 3.3-3 14.7 0 18"/>',
+      ig: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/>',
+    };
+    const svg = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+    const initials = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
+    const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+
+    let me = null; // user tersimpan terakhir
+    const form = $('#pfForm');
+    const saveBtn = form.querySelector('.save-btn');
+
+    // ---------- tampilan ----------
+    function setAvatar(box, user, ini) {
+      box.querySelector('img')?.remove();
+      if (user.avatar) {
+        const img = new Image();
+        img.alt = '';
+        img.src = user.avatar;
+        box.append(img);
+      }
+      if (ini) ini.textContent = user.avatar ? '' : initials(user.name);
+    }
+
+    function draft() {
+      const d = { ...me };
+      for (const k of FIELDS) d[k] = form[k].value.trim();
+      return d;
+    }
+
+    function renderHero(u) {
+      $('#hName').textContent = u.name || '—';
+      $('#hSub').textContent = u.phone || '';
+      const meta = $('#hMeta');
+      meta.replaceChildren();
+      const chip = (icon, txt, cls = 'chip') => { const c = el('span', cls); c.innerHTML = icon ? svg(icon) : ''; c.append(txt); meta.append(c); };
+      chip('', u.role === 'admin' ? 'Admin' : 'Member', 'chip dark');
+      chip('cal', `Sejak ${new Date(u.createdAt).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' })}`);
+      const ava = $('#ava');
+      setAvatar(ava, u, $('#avaIni'));
+      $('#avaDel').classList.toggle('hidden', !u.avatar);
+    }
+
+    function fillForm(u) {
+      for (const k of FIELDS) form[k].value = u[k] || '';
+      $('#email').textContent = u.email;
+      $('#joined').textContent = new Date(u.createdAt).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      updateLive();
+    }
+
+    function updateLive() {
+      const d = draft();
+      const n = form.bio.value.length;
+      $('#bioCount').textContent = `${n} / 280`;
+      $('#bioCount').classList.toggle('warn', n > 260);
+      const dirty = FIELDS.some((k) => form[k].value.trim() !== (me[k] || ''));
+      form.classList.toggle('dirty', dirty);
+      if (!saveBtn.classList.contains('busy')) saveBtn.disabled = !dirty;
+      $('#dirtyTxt').textContent = dirty ? 'Ada perubahan belum disimpan' : 'Semua tersimpan';
+    }
+
+    function apply(user) {
+      me = user;
+      renderHero(user);
+      fillForm(user);
+      // Kabari sidebar supaya nama & foto di sana ikut berganti.
+      dispatchEvent(new CustomEvent('cs:user', { detail: user }));
+    }
+
+    const react = (f, txt) => { const p = $('#accPeep'); face(p, f); jump(p); say($('#accBub'), txt); };
+
+    function quota(q) {
+      if (!q) return;
+      if (q.limit == null) {
+        $('#qNum').textContent = `${q.used} dipakai`;
+        $('#qBar i').style.width = '0';
+        $('#qHint').textContent = 'Admin: tanpa batas harian.';
+      } else {
+        $('#qNum').textContent = `${q.remaining} / ${q.limit}`;
+        $('#qBar i').style.width = `${q.limit ? (q.remaining / q.limit) * 100 : 0}%`;
+        $('#qHint').textContent = `Sisa ${q.remaining} generate. Reset tiap hari jam 00.00 WIB.`;
+      }
+    }
+
+    // ---------- muat ----------
+    const data = await mePromise;
+    if (!data.user) location.href = '/login?next=/account';
+    apply(data.user);
+    quota(data.quota);
+    {
+      // Tokoh penyambut dipilih dari nama, jadi selalu sama untuk orang yang sama.
+      const peep = $('#accPeep');
+      let h = 0;
+      for (const c of me.name) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      peep.dataset.who = WHO[h % WHO.length];
+      face(peep, 'smileBig');
+      say($('#accBub'), `Hai ${me.name.split(' ')[0]}, lengkapi profilmu yuk!`, 900);
+    }
+
+    if (me.role === 'admin') {
+      $('#adminBox').classList.remove('hidden');
+      api.usage()
+        .then((u) => ($('#usage').textContent = JSON.stringify(u, null, 2)))
+        .catch((err) => ($('#usage').textContent = err.message));
+    }
+
+    // ---------- form profil ----------
+    form.addEventListener('input', updateLive);
+    form.addEventListener('reset', (e) => { e.preventDefault(); fillForm(me); $('#pfErr').classList.add('hidden'); });
+    // Tanpa dialog "Leave site?": perubahan yang belum disimpan dititip di sessionStorage
+    // saat pindah halaman, lalu dikembalikan ke form waktu halaman ini dibuka lagi (tab yang sama).
+    const DRAFT_KEY = 'cs:draft:account';
+    addEventListener('pagehide', () => {
+      try {
+        if (form.classList.contains('dirty')) {
+          sessionStorage.setItem(DRAFT_KEY, JSON.stringify(Object.fromEntries(FIELDS.map((k) => [k, form[k].value]))));
+        } else sessionStorage.removeItem(DRAFT_KEY);
+      } catch {}
+    });
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || 'null');
+      if (saved) {
+        for (const k of FIELDS) if (typeof saved[k] === 'string') form[k].value = saved[k];
+        updateLive();
+        if (form.classList.contains('dirty')) toast('Perubahan yang belum disimpan dikembalikan.');
+      }
+    } catch {}
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const err = $('#pfErr');
+      err.classList.add('hidden');
+      const d = draft();
+      if (!d.name) {
+        err.textContent = 'Nama wajib diisi.';
+        err.classList.remove('hidden');
+        form.name.focus();
+        return react('concerned', 'Namanya jangan kosong ya.');
+      }
+      const btn = saveBtn;
+      const label = btn.querySelector('span');
+      btn.disabled = true;
+      btn.classList.add('busy');
+      label.textContent = 'Menyimpan…';
+      try {
+        const profile = Object.fromEntries(FIELDS.filter((k) => k !== 'name').map((k) => [k, d[k]]));
+        const { user } = await api.updateAccount({ name: d.name, profile });
+        apply(user);
+        toast('Profil disimpan');
+        react('smileBig', 'Mantap, profilmu makin pro!');
+      } catch (e2) {
+        err.textContent = e2.message;
+        err.classList.remove('hidden');
+        react('concerned', 'Eh, ada isian yang perlu dicek.');
+      } finally {
+        btn.classList.remove('busy');
+        label.textContent = 'Simpan profil';
+        updateLive();
+      }
+    });
+
+    // ---------- foto profil ----------
+    const fileIn = $('#avaFile');
+    const dlg = $('#crop');
+    const cv = $('#cropCv');
+    const ctx = cv.getContext('2d');
+    const zoomIn = $('#cropZoom');
+    let img = null;
+    let view = { z: 1, x: 0, y: 0 }; // geser dalam piksel kanvas
+
+    const base = () => cv.width / Math.min(img.width, img.height); // skala "cover"
+    function clamp() {
+      const s = base() * view.z;
+      const mx = Math.max(0, (img.width * s - cv.width) / 2);
+      const my = Math.max(0, (img.height * s - cv.height) / 2);
+      view.x = Math.min(mx, Math.max(-mx, view.x));
+      view.y = Math.min(my, Math.max(-my, view.y));
+    }
+    function draw(target = ctx, size = cv.width) {
+      clamp();
+      const k = size / cv.width;
+      const s = base() * view.z * k;
+      const w = img.width * s;
+      const h = img.height * s;
+      target.fillStyle = '#fff';
+      target.fillRect(0, 0, size, size);
+      target.imageSmoothingQuality = 'high';
+      target.drawImage(img, (size - w) / 2 + view.x * k, (size - h) / 2 + view.y * k, w, h);
+    }
+
+    function pickFile(file) {
+      if (!file) return;
+      if (!/^image\/(png|jpeg|webp)$/.test(file.type)) return toast('Pakai foto PNG, JPG, atau WebP.', true);
+      if (file.size > 15 * 1024 * 1024) return toast('Foto terlalu besar (maks 15 MB).', true);
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        URL.revokeObjectURL(url);
+        img = im;
+        view = { z: 1, x: 0, y: 0 };
+        zoomIn.value = 1;
+        draw();
+        dlg.showModal();
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); toast('Foto tidak bisa dibaca.', true); };
+      im.src = url;
+    }
+
+    $('#ava').addEventListener('click', () => fileIn.click());
+    $('#avaUp').addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', () => { pickFile(fileIn.files[0]); fileIn.value = ''; });
+    const ava = $('#ava');
+    ava.addEventListener('dragover', (e) => { e.preventDefault(); ava.classList.add('drag'); });
+    ava.addEventListener('dragleave', () => ava.classList.remove('drag'));
+    ava.addEventListener('drop', (e) => { e.preventDefault(); ava.classList.remove('drag'); pickFile(e.dataTransfer.files[0]); });
+
+    zoomIn.addEventListener('input', () => { view.z = +zoomIn.value; draw(); });
+    const stage = $('#cropStage');
+    stage.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      zoomIn.value = Math.min(3, Math.max(1, view.z - e.deltaY * 0.0015));
+      view.z = +zoomIn.value;
+      draw();
+    }, { passive: false });
+    let drag = null;
+    stage.addEventListener('pointerdown', (e) => { stage.setPointerCapture(e.pointerId); drag = { x: e.clientX, y: e.clientY, vx: view.x, vy: view.y }; });
+    stage.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      const k = cv.width / stage.clientWidth;
+      view.x = drag.vx + (e.clientX - drag.x) * k;
+      view.y = drag.vy + (e.clientY - drag.y) * k;
+      draw();
+    });
+    stage.addEventListener('pointerup', () => (drag = null));
+    stage.addEventListener('pointercancel', () => (drag = null));
+
+    dlg.addEventListener('close', async () => {
+      if (dlg.returnValue !== 'ok' || !img) return;
+      const out = document.createElement('canvas');
+      out.width = out.height = 512;
+      draw(out.getContext('2d'), 512);
+      let dataUrl = out.toDataURL('image/webp', 0.88);
+      if (!dataUrl.startsWith('data:image/webp')) dataUrl = out.toDataURL('image/jpeg', 0.9);
+      try {
+        const { user } = await api.setAvatar(dataUrl);
+        apply(user);
+        toast('Foto profil diganti');
+        react('awe', 'Wih, fotonya keren!');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    $('#avaDel').addEventListener('click', async () => {
+      if (!(await confirmBox({ title: 'Hapus foto profil?', text: 'Foto diganti inisial nama kamu.' }))) return;
+      try {
+        const { user } = await api.removeAvatar();
+        apply(user);
+        toast('Foto profil dihapus');
+        react('smile', 'Oke, pakai inisial dulu.');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    // ---------- password ----------
+    $('#pwForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const err = $('#pwErr');
+      err.classList.add('hidden');
+      const show = (m) => { err.textContent = m; err.classList.remove('hidden'); react('concerned', 'Eh, cek lagi password-nya.'); };
+      if (f.newPassword.value.length < 8) return show('Password baru minimal 8 karakter.');
+      if (f.newPassword.value !== f.confirm.value) return show('Ulangi password baru belum sama.');
+      try {
+        await api.updateAccount({ currentPassword: f.currentPassword.value, newPassword: f.newPassword.value });
+        f.reset();
+        toast('Password sudah diganti');
+        react('smileBig', 'Sip, akunmu makin aman.');
+      } catch (e2) {
+        show(e2.message);
+      }
+    });
+
+    $('#logoutBtn').addEventListener('click', async () => {
+      await api.logout().catch(() => {});
+      location.href = '/';
+    });
+  </script>
+</body>
+</html>

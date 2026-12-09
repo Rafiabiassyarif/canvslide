@@ -1,0 +1,178 @@
+{
+  "id": "laporan-korporat",
+  "name": "Laporan Rapi Navy",
+  "tagline": "Dokumen resmi yang tetap enak dibaca.",
+  "description": "Navy tua dan emas lembut di atas kertas putih gading, judul serif elegan, isi sans yang jelas. Format A4 untuk laporan bulanan, profil usaha, dan proposal pendanaan.",
+  "mood": [
+    "resmi",
+    "tepercaya",
+    "elegan"
+  ],
+  "colors": {
+    "primary": "#1F3A5F",
+    "secondary": "#C9A227",
+    "accent": "#4F7CAC",
+    "ink": "#18222F",
+    "bg": "#FBFAF6",
+    "surface": "#FFFFFF",
+    "muted": "#5B6573"
+  },
+  "fonts": {
+    "display": "DM Serif Display",
+    "body": "Inter"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 400,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 4,
+    "outline": 1,
+    "shadowX": 0,
+    "shadowY": 2,
+    "shadowBlur": 6
+  },
+  "background": {
+    "pattern": "none",
+    "patternOpacity": 0
+  },
+  "decor": [
+    "circle"
+  ],
+  "motion": {
+    "enter": "fade",
+    "tagTilt": 0,
+    "notes": ""
+  },
+  "format": {
+    "kind": "document",
+    "ratio": "A4",
+    "pages": [
+      "cover",
+      "bullets",
+      "chart",
+      "two-column",
+      "closing"
+    ],
+    "titleStyle": "underline",
+    "align": "left",
+    "panel": "flat"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Laporan bulanan · November 2026",
+      "title": "Kinerja Usaha Konveksi Maju Bersama",
+      "text": "Ringkasan penjualan, biaya produksi, dan rencana bulan depan.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Ringkasan eksekutif",
+      "text": "",
+      "items": [
+        "Penjualan naik 18% dibanding bulan lalu",
+        "Biaya bahan turun setelah ganti pemasok",
+        "Dua pesanan seragam sekolah masuk untuk Januari",
+        "Satu mesin jahit perlu servis besar"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "chart",
+      "kicker": "",
+      "title": "Penjualan 4 bulan terakhir (juta rupiah)",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [
+        "Agu",
+        "Sep",
+        "Okt",
+        "Nov"
+      ],
+      "values": [
+        62,
+        70,
+        74,
+        87
+      ],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Pencapaian dan kendala",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Pencapaian",
+          "text": "Pesanan tepat waktu 96%, keluhan pelanggan turun separuh."
+        },
+        {
+          "title": "Kendala",
+          "text": "Lembur menjelang akhir bulan karena pesanan menumpuk di minggu terakhir."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Rencana Desember",
+      "text": "Atur jadwal produksi mingguan dan tambah satu penjahit lepas.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

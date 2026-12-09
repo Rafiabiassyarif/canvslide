@@ -1,0 +1,215 @@
+{
+  "id": "neo-brutal-oranye",
+  "name": "Neo Brutal Oranye",
+  "tagline": "Garis hitam tebal, bayangan solid, oranye yang berani.",
+  "description": "Gaya neo-brutalism lembut: kartu putih bergaris tebal dengan bayangan hitam tanpa blur, judul bulat tebal, dan stiker miring. Cocok untuk edukasi UMKM, tips bisnis, dan materi pelatihan yang santai.",
+  "mood": [
+    "berani",
+    "ceria",
+    "edukatif"
+  ],
+  "colors": {
+    "primary": "#E06A22",
+    "secondary": "#FFD166",
+    "accent": "#2EC4B6",
+    "ink": "#1A1A1A",
+    "bg": "#F7F7F7",
+    "surface": "#FFFFFF",
+    "muted": "#5C5C5C"
+  },
+  "fonts": {
+    "display": "Lilita One",
+    "body": "Plus Jakarta Sans"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 400,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 22,
+    "outline": 4,
+    "shadowX": 6,
+    "shadowY": 6,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.2
+  },
+  "decor": [
+    "swoosh",
+    "plus",
+    "star4"
+  ],
+  "motion": {
+    "enter": "pop-bounce",
+    "tagTilt": -5,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "bullets",
+      "section",
+      "two-column",
+      "stat",
+      "chart",
+      "closing"
+    ],
+    "titleStyle": "pill",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Kelas UMKM Naik Kelas",
+      "title": "3 Kebiasaan yang Bikin Usaha Boncos",
+      "text": "Kenali kebiasaan kecil yang diam-diam menguras kas, lalu cara gampang memperbaikinya.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Wajib tahu!",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Tanda-tanda kas bocor",
+      "text": "",
+      "items": [
+        "Omzet naik, tapi saldo tidak pernah bertambah",
+        "Uang usaha dan uang pribadi campur jadi satu",
+        "Harga jual ditentukan pakai feeling",
+        "Stok menumpuk tapi tidak laku"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Cek sekarang",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "section",
+      "kicker": "",
+      "title": "Kebiasaan 1: rekening nyampur",
+      "text": "Masalah paling umum yang bikin pemilik usaha bingung uangnya ke mana.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Sebelum vs sesudah dipisah",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Sebelum",
+          "text": "Belanja dapur pakai uang usaha, modal ikut terpakai, laporan tidak jelas."
+        },
+        {
+          "title": "Sesudah",
+          "text": "Satu rekening khusus usaha, gaji pemilik tetap, untung kelihatan tiap bulan."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Hasil setelah 3 bulan",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "2x",
+      "label": "Lebih cepat tahu untung atau rugi tiap bulan",
+      "tag": "Pisahkan rekening!",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "chart",
+      "kicker": "",
+      "title": "Sisa kas per bulan (juta rupiah)",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [
+        "Jan",
+        "Feb",
+        "Mar",
+        "Apr"
+      ],
+      "values": [
+        2,
+        3.5,
+        5,
+        7
+      ],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Yuk, makin cuan!",
+      "text": "Mulai dari satu kebiasaan minggu ini. Simpan materi ini biar tidak lupa.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Simpan",
+        "Bagikan"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

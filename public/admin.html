@@ -1,0 +1,1347 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin — CanvSlide</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+  <style>
+    /* Satu kanvas utuh: kertas krem bertitik, tanpa blok terpisah */
+    .shell .page { min-height: 100dvh; }
+    .ad { min-height: calc(100dvh - 20px); background-color: var(--cream); background-image: radial-gradient(rgba(17, 17, 17, .1) 1px, transparent 1.3px); background-size: 22px 22px; overflow: visible; }
+    .ad > .blk-in { padding-bottom: 28px; }
+    body.shell > .footer { display: none; }
+
+    /* Kepala: sapaan kiri, kru semut kanan yang "mengintip" dari balik papan angka */
+    .ad-top { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 44%); align-items: end; gap: 0 24px; }
+    .ad-hi.ph { position: relative; z-index: 2; padding: 38px 0 34px; }
+    .ad-hi h1 { margin-top: 16px; font-size: clamp(44px, 5.4vw, 84px); }
+    .ad-hi .lead { font-size: 15.5px; }
+    .ad-date { display: inline-flex; align-items: center; gap: 8px; margin-left: 6px; padding: 6px 13px; border-radius: 999px; background: var(--ink); color: var(--lime); font: 600 12px var(--mono); letter-spacing: .03em; vertical-align: middle; }
+    .ad-date::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--lime); animation: blink 1.6s steps(2) infinite; }
+    @keyframes blink { 50% { opacity: .25; } }
+    .ad-crew { position: relative; align-self: stretch; min-height: 250px; }
+    .ad-crew .peep { bottom: -38px; z-index: 1; }
+    .ad-crew .ap1 { left: 4%; width: min(190px, 46%); --rd: .4s; }
+    .ad-crew .ap2 { right: 0; width: min(180px, 44%); --rd: .6s; --sd: -2.5s; }
+    .ad-crew .bub { left: 34%; top: 22px; --to: 30% 130%; animation: popIn .6s 1.2s var(--spring) both; }
+    .ad-crew .stk { left: 4%; top: 30px; width: 40px; color: var(--blue); }
+    .ad-crew .stk.b { left: auto; right: 0; top: 96px; width: 26px; color: var(--peach); animation-direction: reverse; }
+    @keyframes popIn { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(22px) scale(.96); } }
+    @keyframes grow { from { transform: scaleY(0); } }
+    @keyframes barIn { from { width: 0; } }
+    @keyframes pulse { 50% { box-shadow: 0 0 0 7px rgba(25, 164, 99, 0); } }
+    @keyframes headIn { from { opacity: 0; transform: translateX(-14px); } }
+
+    /* Ikon garis dipakai di banyak tempat */
+    .ad-stat .ico svg, .hico svg, .srch svg, .ibtn svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* Angka ringkas: kartu berwarna, angka berputar naik, ikon bergoyang saat hover */
+    /* Papan angka: panel hitam utuh (menutup kaki kru), isinya ubin berwarna */
+    .ad-board { position: relative; z-index: 3; padding: 10px; border-radius: 30px; background: var(--ink); box-shadow: 0 26px 40px -28px rgba(0, 0, 0, .7); animation: cardIn .7s var(--spring) both .1s; }
+    .ad-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+    .ad-stat {
+      position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 2px; min-height: 148px; padding: 18px 20px;
+      border-radius: 22px; background: var(--cream);
+      transition: transform .5s var(--spring);
+      animation: cardIn .7s var(--spring) both; animation-delay: calc(var(--n, 0) * 80ms + .2s);
+    }
+    .ad-stat:hover { transform: translateY(-4px) rotate(-1deg); }
+    .ad-stat:nth-child(even):hover { transform: translateY(-4px) rotate(1deg); }
+    .ad-stat > .ico { position: absolute; top: 14px; right: 14px; width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; background: #fff; border: var(--line); box-shadow: 2px 2px 0 var(--ink); rotate: -6deg; transition: rotate .55s var(--spring), transform .55s var(--spring); }
+    .ad-stat:hover > .ico { rotate: 8deg; transform: scale(1.08); }
+    .ad-stat > .ico svg { width: 19px; height: 19px; }
+    .ad-stat b { margin-top: auto; font: 600 56px/1 var(--disp); letter-spacing: -.01em; font-variant-numeric: tabular-nums; }
+    .ad-stat .lbl { margin: 6px 0 0; font-size: 14px; font-weight: 800; }
+    .ad-stat .sub { font-size: 12.5px; color: var(--soft); }
+    .ad-stat:nth-child(1) { background: var(--lime); }
+    .ad-stat:nth-child(2) { background: var(--lav); }
+    .ad-stat:nth-child(3) { background: var(--blue); color: #fff; }
+    .ad-stat:nth-child(3) b { color: var(--lime); }
+    .ad-stat:nth-child(3) .sub { color: rgba(255, 255, 255, .72); }
+    .ad-stat:nth-child(3) > .ico { color: var(--ink); background: var(--lime); }
+    .ad-stat:nth-child(4) { background: var(--peach); }
+    .ad-stat:nth-child(4) .sub { color: rgba(17, 17, 17, .7); }
+    .spark { position: absolute; right: 18px; bottom: 20px; width: 44%; height: 46px; display: flex; align-items: flex-end; gap: 3px; }
+    .spark i { flex: 1; min-height: 3px; border-radius: 3px; background: rgba(255, 255, 255, .28); transform-origin: bottom; animation: grow .7s var(--spring) both; animation-delay: calc(var(--n) * 35ms + .5s); }
+    .spark i:last-child { background: var(--lime); }
+
+    /* Menu admin di sidebar: angka kecil di kanan (jumlah pengguna/tema) */
+    .side-links a .n { margin-left: auto; font: 600 11.5px var(--mono); font-style: normal; opacity: .55; }
+    .side-links a[aria-current='page'] .n { opacity: .7; }
+
+    /* Kepala tiap bagian: ikon miring berwarna + judul + keterangan */
+    .ad-head { display: flex; align-items: center; gap: 16px; padding: 36px 0 20px; }
+    .ad-head.swap > * { animation: headIn .5s var(--ease) both; }
+    .ad-head.swap > div { animation-delay: .06s; }
+    .hico { flex: none; width: 54px; height: 54px; border-radius: 17px; display: grid; place-items: center; border: var(--line); background: var(--hc, var(--lime)); color: var(--ink); box-shadow: 3px 3px 0 var(--ink); rotate: -5deg; transition: rotate .55s var(--spring); }
+    .ad-head:hover .hico { rotate: 5deg; }
+    .ad-head[data-c='blue'] .hico { color: #fff; }
+    .hico svg { width: 25px; height: 25px; }
+    .ad-head h2 { margin: 0; font: 700 clamp(28px, 3.2vw, 38px)/1 var(--disp); text-transform: uppercase; }
+    .ad-head p { margin: 6px 0 0; color: var(--soft); font-size: 14.5px; }
+
+    .ad-pane { padding: 0 0 36px; animation: paneIn .45s var(--ease) both; }
+    @keyframes paneIn { from { opacity: 0; transform: translateY(10px); } }
+
+    /* Bilah cari + filter */
+    .ad-bar { display: flex; gap: 10px 14px; align-items: center; flex-wrap: wrap; margin-bottom: 18px; padding: 8px; background: var(--white); border: var(--line); border-radius: 26px; box-shadow: var(--shadow-sm); }
+    .srch { position: relative; flex: 0 1 300px; min-width: 200px; }
+    .srch svg { position: absolute; left: 15px; top: 50%; translate: 0 -50%; width: 17px; height: 17px; color: var(--soft); pointer-events: none; }
+    .srch .input { width: 100%; padding-left: 42px; border-radius: 999px; background: var(--cream); border-color: transparent; }
+    .srch .input:focus { background: var(--white); }
+    .ad-bar .chip em { font: 600 11px var(--mono); font-style: normal; margin-left: 4px; padding: 1px 7px; border-radius: 999px; background: rgba(17, 17, 17, .08); }
+    .ad-bar .chip[aria-pressed='true'] em { background: rgba(255, 255, 255, .2); }
+    .ad-bar .count { margin-left: auto; padding-right: 10px; font: 600 12.5px var(--mono); color: var(--soft); }
+
+    /* Kartu pengguna */
+    .u-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+    .u-card {
+      position: relative; display: flex; flex-direction: column; gap: 14px; padding: 18px; min-width: 0;
+      background: var(--white); border: var(--line); border-radius: 24px; box-shadow: var(--shadow-sm);
+      transition: transform .5s var(--spring), box-shadow .3s var(--ease);
+      animation: cardIn .6s var(--spring) both; animation-delay: calc(var(--n, 0) * 55ms);
+    }
+    .u-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .u-card.off { background: repeating-linear-gradient(-45deg, #fff 0 12px, #fff5f2 12px 24px); }
+    .u-top { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .u-ava { flex: none; width: 50px; height: 50px; border-radius: 16px; display: grid; place-items: center; font: 600 19px var(--disp); color: var(--ink); background: var(--c, var(--lime)); border: var(--line); rotate: -4deg; transition: rotate .55s var(--spring), border-radius .45s var(--ease); }
+    .u-card:hover .u-ava { rotate: 4deg; border-radius: 50%; }
+    .u-ava.lime { --c: var(--lime); } .u-ava.lav { --c: var(--lav); } .u-ava.peach { --c: var(--peach); } .u-ava.blue { --c: var(--blue); color: #fff; }
+    .u-ava.sm { width: 30px; height: 30px; border-radius: 10px; font-size: 12.5px; rotate: 0deg; }
+    .u-id { flex: 1; min-width: 0; }
+    .u-id b, .u-id small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .u-id b { font-size: 16.5px; font-weight: 800; }
+    .u-id small { font-size: 13px; color: var(--soft); }
+    .u-role { flex: none; align-self: flex-start; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; padding: 4px 10px; border-radius: 999px; border: var(--line); background: var(--cream); }
+    .u-role.admin { background: var(--ink); color: var(--lime); }
+    .u-why { margin: -2px 0 0; padding: 8px 12px; font-size: 12.5px; font-weight: 600; color: #b3261e; background: #fff1ee; border: 1px solid #f2c3b8; border-radius: 12px; overflow-wrap: anywhere; }
+    .u-quota { padding: 12px 14px; border-radius: 16px; background: var(--cream); }
+    .u-qtop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 13px; font-weight: 700; }
+    .u-qtop small { margin-left: 7px; font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+    .u-qtop b { font: 600 15px var(--mono); white-space: nowrap; }
+    .u-bar { height: 10px; margin-top: 9px; border-radius: 999px; background: rgba(17, 17, 17, .09); overflow: hidden; }
+    .u-bar i { display: block; width: var(--p); height: 100%; border-radius: 999px; background: var(--ink); animation: barIn 1s var(--ease) both .35s; }
+    .u-bar.hot i { background: var(--peach); }
+    .u-bar.inf i { width: 100%; background: repeating-linear-gradient(-45deg, var(--lime) 0 8px, #c5e25a 8px 16px); }
+    .u-meta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 0; }
+    .u-meta div { min-width: 0; padding: 8px 10px; border-radius: 12px; border: 1px dashed rgba(17, 17, 17, .2); }
+    .u-meta dt { font: 600 10px var(--mono); text-transform: uppercase; letter-spacing: .05em; color: var(--soft); }
+    .u-meta dd { margin: 3px 0 0; font: 600 15px var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .u-meta dd.d { font: 700 12.5px var(--jakarta); white-space: normal; overflow-wrap: anywhere; }
+    .u-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(17, 17, 17, .1); }
+    .u-st { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 700; }
+    .u-st::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 0 rgba(25, 164, 99, .45); animation: pulse 2.2s infinite; }
+    .u-st.off { color: #b3261e; }
+    .u-st.off::before { background: #b3261e; animation: none; }
+    .u-st.me::before { background: var(--blue); animation: none; }
+    .u-acts { display: flex; gap: 6px; }
+
+    /* Tombol ikon bulat untuk aksi (Edit, Suspend, Buka suspend, Hapus, unduh) */
+    .ibtn { flex: none; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: var(--line); border-radius: 50%; background: var(--white); color: var(--ink); text-decoration: none; cursor: pointer; transition: transform .35s var(--spring), background-color .2s, color .2s, border-color .2s; -webkit-tap-highlight-color: transparent; }
+    .ibtn svg { width: 17px; height: 17px; }
+    .ibtn:hover { background: var(--lime); transform: translateY(-2px) rotate(-6deg); }
+    .ibtn:active { transform: scale(.9); }
+    .ibtn:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .ibtn.warn { border-color: #b3261e; color: #b3261e; }
+    .ibtn.warn:hover { background: #fff1ee; }
+    .ibtn.danger:hover { background: #b3261e; border-color: #b3261e; color: #fff; }
+    .ibtn.txt { width: auto; padding: 0 12px; border-radius: 999px; font: 600 11px var(--mono); letter-spacing: .04em; }
+    .ibtn.txt:hover { transform: translateY(-2px); }
+    .ibtn:disabled { opacity: .5; cursor: default; transform: none; }
+
+    /* Kartu tema */
+    .t-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 14px; }
+    .t-card {
+      display: flex; flex-direction: column; gap: 12px; padding: 12px; min-width: 0;
+      background: var(--white); border: var(--line); border-radius: 24px; box-shadow: var(--shadow-sm);
+      transition: transform .5s var(--spring), box-shadow .3s var(--ease);
+      animation: cardIn .6s var(--spring) both; animation-delay: calc(var(--n, 0) * 45ms);
+    }
+    .t-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .t-sw { position: relative; display: flex; height: 100px; border-radius: 16px; overflow: hidden; border: var(--line); }
+    .t-sw i { flex: 1; transition: flex .55s var(--spring); }
+    .t-sw i:hover { flex: 2.4; }
+    .t-badge { position: absolute; top: 8px; left: 8px; padding: 3px 10px; border-radius: 999px; border: var(--line); background: var(--lime); font: 600 10.5px var(--mono); text-transform: uppercase; letter-spacing: .05em; animation: popIn .5s var(--spring) both; }
+    .t-body { padding: 0 6px; }
+    .t-body h3 { margin: 0; font-size: 22px; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+    .t-body p { margin: 4px 0 0; font-size: 12.5px; color: var(--soft); }
+    .t-own { display: flex; align-items: center; gap: 9px; min-width: 0; padding: 0 6px; font-size: 13px; }
+    .t-own > span:last-child { min-width: 0; }
+    .t-own b, .t-own small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .t-own small { color: var(--soft); font-size: 12px; }
+    .t-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-top: auto; padding: 10px 6px 4px; border-top: 1px solid rgba(17, 17, 17, .1); }
+    .t-acts { display: flex; gap: 6px; }
+
+    /* Dialog edit pengguna */
+    /* Dialog konfirmasi (pengganti prompt/confirm bawaan browser) */
+    .cf { width: min(420px, calc(100vw - 32px)); padding: 0; border: var(--line); border-radius: 26px; background: #fff; color: var(--ink); box-shadow: 6px 6px 0 var(--ink); overflow: visible; }
+    .cf::backdrop { background: rgba(17, 17, 17, .5); backdrop-filter: blur(3px); }
+    .cf[open] { animation: cfIn .45s var(--spring) both; }
+    @keyframes cfIn { from { opacity: 0; transform: translateY(18px) scale(.94) rotate(-1deg); } }
+    .cf form { display: grid; gap: 16px; padding: 26px 24px 22px; }
+    .cf-ico { width: 62px; height: 62px; margin-top: -58px; border-radius: 20px; display: grid; place-items: center; border: var(--line); background: var(--peach); box-shadow: 3px 3px 0 var(--ink); rotate: -6deg; animation: cfIco .6s .1s var(--spring) both; }
+    @keyframes cfIco { from { transform: scale(.4) rotate(-30deg); opacity: 0; } }
+    .cf-ico svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+    .cf[data-tone='ok'] .cf-ico { background: var(--lime); }
+    .cf[data-tone='danger'] .cf-ico { background: #b3261e; color: #fff; }
+    .cf h2 { margin: 0; font-size: 26px; line-height: 1.05; text-transform: uppercase; overflow-wrap: anywhere; }
+    .cf-who { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 16px; background: var(--cream); min-width: 0; }
+    .cf-who[hidden], .cf .field[hidden] { display: none; }
+    .cf-who > span:last-child { min-width: 0; }
+    .cf-who b, .cf-who small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cf-who small { font-size: 12.5px; color: var(--soft); }
+    .cf-text { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--soft); }
+    .cf-text b { color: var(--ink); }
+    .cf .field textarea { min-height: 84px; resize: vertical; font: inherit; }
+    .cf-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cf-chips button { padding: 5px 11px; border-radius: 999px; border: 1px dashed rgba(17, 17, 17, .35); background: #fff; font: 600 12px var(--jakarta); cursor: pointer; transition: background-color .2s, transform .3s var(--spring); }
+    .cf-chips button:hover { background: var(--lime); border-style: solid; transform: translateY(-2px); }
+    .cf-acts { display: flex; justify-content: flex-end; gap: 8px; padding-top: 4px; }
+    .cf-acts .btn { min-width: 108px; justify-content: center; }
+    .cf[data-tone='danger'] .cf-ok, .cf[data-tone='warn'] .cf-ok { background: #b3261e; border-color: #b3261e; color: #fff; }
+    @media (max-width: 420px) { .cf-acts .btn { flex: 1; min-width: 0; } }
+    @media (prefers-reduced-motion: reduce) { .cf[open], .cf-ico { animation: none; } }
+
+    .ue { width: min(520px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); padding: 0; border: var(--line); border-radius: 24px; background: var(--paper, #fff); color: var(--ink); box-shadow: 6px 6px 0 var(--ink); overflow: auto; }
+    .ue::backdrop { background: rgba(17, 17, 17, .45); backdrop-filter: blur(2px); }
+    .ue[open] { animation: ueIn .4s var(--spring) both; }
+    @keyframes ueIn { from { opacity: 0; transform: translateY(16px) scale(.97); } }
+    .ue form { display: grid; gap: 14px; padding: 22px; }
+    .ue-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .ue-head h2 { font-size: 22px; text-transform: uppercase; line-height: 1.05; }
+    .ue-x { width: 36px; height: 36px; border-radius: 50%; border: var(--line); background: #fff; font-size: 18px; line-height: 1; cursor: pointer; flex: none; }
+    .ue-x:focus-visible { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .ue-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ue-q { display: grid; grid-template-columns: minmax(0, 1fr) 110px; gap: 8px; }
+    .ue-box { display: grid; gap: 10px; padding: 14px; border-radius: 16px; background: rgba(17, 17, 17, .04); }
+    .ue-box h3 { font: 600 11.5px var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--soft); }
+    .ue-check { display: flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+    .ue-acts { display: flex; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .ue-2 { grid-template-columns: 1fr; } }
+    @media (prefers-reduced-motion: reduce) { .ue[open] { animation: none; } }
+
+    /* Saklar */
+    /* Switch: garis ink seperti tombol. Mati = track abu muda, aktif = track lime; knob putih bergaris ink.
+       Knob tanpa border dan dipusatkan dengan top:50% supaya rata di semua skala layar. */
+    .sw { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; font-size: 13.5px; font-weight: 700; line-height: 1.3; user-select: none; position: relative; }
+    .sw input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .sw span { position: relative; flex: none; width: 46px; height: 26px; border-radius: 999px; background: #e7e6e0; box-shadow: inset 0 0 0 1.5px var(--ink); transition: background-color .25s var(--ease); }
+    .sw span::after { content: ''; position: absolute; top: 50%; left: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--white); box-shadow: 0 0 0 1.5px var(--ink); transform: translate(0, -50%); transition: transform .3s var(--ease); }
+    .sw:hover span::after { transform: translate(2px, -50%); }
+    .sw input:checked + span { background: var(--lime); }
+    .sw input:checked + span::after { transform: translate(20px, -50%); }
+    .sw:hover input:checked + span::after { transform: translate(18px, -50%); }
+    .sw input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+    .sw input:disabled + span { opacity: .4; }
+
+    /* Judul kartu dengan ikon kecil */
+    .sec-h { display: flex; align-items: center; gap: 12px; margin: 0 0 4px; font-size: 26px; text-transform: uppercase; }
+    .sec-h .hico { width: 40px; height: 40px; border-radius: 13px; box-shadow: 2px 2px 0 var(--ink); }
+    .sec-h .hico svg { width: 19px; height: 19px; }
+    .oc .sec-h .hico { border-color: var(--lime); box-shadow: 2px 2px 0 var(--lime); }
+
+    /* Pemakaian */
+    .use-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+    .use-grid .card { padding: 22px; border-radius: 24px; box-shadow: var(--shadow-sm); }
+    .use-sum { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .use-sum span { padding: 6px 12px; border-radius: 999px; background: var(--cream); font-size: 12.5px; font-weight: 700; }
+    .use-sum b { font: 600 13px var(--mono); margin: 0 2px; }
+    .chart { display: flex; align-items: flex-end; gap: 6px; height: 210px; margin-top: 18px; padding-top: 24px; border-bottom: var(--line); }
+    .chart div { flex: 1; position: relative; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; cursor: default; }
+    .chart i { display: block; min-height: 3px; border: var(--line); border-bottom: 0; border-radius: 10px 10px 0 0; background: var(--lav); transform-origin: bottom; transition: background-color .2s; animation: grow .8s var(--spring) both; animation-delay: calc(var(--n) * 40ms + .1s); }
+    .chart div:hover i { background: var(--blue); }
+    .chart div.today i { background: var(--lime); }
+    .chart b { position: absolute; left: 50%; translate: -50% 0; font: 600 11px var(--mono); transition: transform .3s var(--spring); }
+    .chart div:hover b { transform: translateY(-3px) scale(1.15); }
+    .chart-x { display: flex; gap: 6px; margin-top: 6px; }
+    .chart-x span { flex: 1; text-align: center; font: 600 10.5px var(--mono); color: var(--soft); }
+    .oc { background: var(--ink) !important; color: #fff; border-color: var(--ink) !important; }
+    .oc .hint, .oc .muted { color: rgba(255, 255, 255, .7); }
+    .oc-row { margin-top: 16px; }
+    .oc-row .top { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; }
+    .oc-row .top b { font: 600 14px var(--mono); color: var(--lime); }
+    .oc-bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); overflow: hidden; margin-top: 8px; }
+    .oc-bar i { display: block; height: 100%; border-radius: 999px; background: var(--lime); transition: width .9s var(--spring); }
+    .oc-bar.hot i { background: var(--peach); }
+    .oc-kv { display: grid; grid-template-columns: minmax(0, 1fr); margin: 16px 0 0; font-size: 13px; }
+    .oc-kv dt { padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .62); }
+    .oc-kv dt:first-child { padding-top: 0; border-top: 0; }
+    .oc-kv dd { margin: 2px 0 10px; font: 600 14px var(--mono); color: var(--lime); overflow-wrap: anywhere; }
+
+
+    /* Pengaturan */
+    .set-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+    .set-grid .card { padding: 22px; border-radius: 24px; box-shadow: var(--shadow-sm); }
+    .set-grid .sec-h { margin-bottom: 18px; }
+    .set-grid form { display: grid; gap: 18px; }
+    .step { display: flex; align-items: center; gap: 8px; }
+    .step .input { flex: 1; min-width: 0; text-align: center; font: 600 18px var(--mono); border-radius: 999px; }
+    .step .ibtn { width: 44px; height: 44px; font-size: 20px; font-weight: 700; }
+    .set-toggle { padding: 14px 16px; border-radius: 16px; background: var(--cream); }
+    .stat-list { display: grid; gap: 10px; margin: 0; }
+    .stat-list div { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; background: var(--cream); transition: transform .4s var(--spring); }
+    .stat-list div:hover { transform: translateX(4px); }
+    .stat-list dt { font-weight: 700; }
+    .stat-list dd { margin: 0; min-width: 0; overflow-wrap: anywhere; text-align: right; }
+    .ok, .no { display: inline-flex; align-items: center; gap: 6px; font: 600 12px var(--mono); padding: 4px 11px; border-radius: 999px; border: var(--line); }
+    .ok::before, .no::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    .ok { background: var(--lime); }
+    .no { background: var(--peach); }
+    .ai-card { grid-column: 1 / -1; }
+    .ai-mk { margin: 0 0 14px; }
+    .ai-mk-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .ai-mk-row .input { flex: 1 1 260px; }
+    #aiMkNewVal { user-select: all; word-break: break-all; }
+    .ai-warn { margin: 0 0 14px; padding: 12px 14px; border-radius: 14px; background: var(--peach); font-size: 13px; }
+    .ai-list { display: grid; gap: 12px; }
+    .ai-p { display: grid; gap: 12px; padding: 16px; border-radius: 18px; background: var(--cream); border: 2px solid transparent; }
+    .ai-p.on { border-color: var(--ink); background: #fff; box-shadow: 3px 3px 0 var(--ink); }
+    .ai-top { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .ai-top h3 { margin: 0; font-size: 16px; }
+    .ai-top .mono { font-size: 12px; opacity: .7; overflow-wrap: anywhere; }
+    .ai-top .grow { flex: 1; }
+    .ai-tag { font: 700 11px var(--mono); padding: 3px 9px; border-radius: 999px; background: var(--ink); color: #fff; }
+    .ai-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .ai-row .input { flex: 1; min-width: 180px; }
+    .ai-row .btn, .ai-top .btn { padding: 9px 14px; font-size: 13px; }
+    .ai-row select.input { flex: 0 1 260px; }
+    .ai-edit { display: grid; gap: 10px; }
+    .ai-mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 6px; max-height: 280px; overflow: auto; padding: 10px; border-radius: 14px; background: #fff; border: 1.5px solid var(--ink); }
+    .ai-mchk { display: flex; gap: 8px; align-items: center; font-size: 13px; cursor: pointer; }
+    .ai-mchk.hidden { display: none; }
+    .ai-add { margin-top: 14px; }
+    .ai-add summary { cursor: pointer; font-weight: 700; padding: 10px 0; }
+    .ai-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .ai-card .field { display: grid; gap: 6px; }
+    @media (max-width: 700px) { .ai-2 { grid-template-columns: 1fr; } }
+
+    /* Gaya "stiker": garis ink + bayangan keras, terangkat saat hover */
+    .ad-bar, .u-card, .t-card, .use-grid .card, .set-grid .card { box-shadow: 4px 4px 0 var(--ink); }
+    .u-card, .t-card { transition: transform .45s var(--spring), box-shadow .3s var(--ease); }
+    .u-card:hover, .t-card:hover { transform: translate(-3px, -3px); box-shadow: 7px 7px 0 var(--ink); }
+    .u-card { gap: 14px; padding: 0 18px 16px; overflow: hidden; }
+    .u-card.c-lime { --c: var(--lime); } .u-card.c-lav { --c: var(--lav); } .u-card.c-peach { --c: var(--peach); } .u-card.c-blue { --c: #b9c7ff; }
+    .u-top { margin: 0 -18px; padding: 16px 18px 14px; background: var(--c, var(--lime)); border-bottom: var(--line); }
+    .u-top .u-ava { background: #fff; color: var(--ink); box-shadow: 2px 2px 0 var(--ink); }
+    .u-top .u-role { background: #fff; }
+    .u-top .u-role.admin { background: var(--ink); }
+    .u-top .u-id small { color: rgba(17, 17, 17, .68); }
+    .u-card.off { background: #fff; }
+    .u-card.off .u-top { background: repeating-linear-gradient(-45deg, #f1efe8 0 10px, #e7e4da 10px 20px); }
+    .u-card.off .u-ava { filter: grayscale(1); }
+    .u-quota { border: 1px dashed rgba(17, 17, 17, .22); background: #fff; }
+    .u-bar { border: var(--line); height: 12px; background: var(--cream); }
+    .u-foot { border-top-style: dashed; }
+    .t-sw { border-radius: 16px; }
+    .ad-head h2 { letter-spacing: .005em; }
+    .ad-head .hico { box-shadow: 3px 3px 0 var(--ink); }
+
+    .ad-empty { grid-column: 1 / -1; padding: 44px 16px; text-align: center; color: var(--soft); background: var(--white); border: 1.5px dashed rgba(17, 17, 17, .25); border-radius: 24px; }
+
+    @media (max-width: 1100px) {
+      .ad-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 1160px) {
+      .use-grid, .set-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px), (min-width: 901px) and (max-width: 1040px) {
+      .ad-top { grid-template-columns: 1fr; }
+      .ad-hi.ph { padding: 28px 0 6px; }
+      .ad-date { margin: 8px 0 0; }
+      .ad-crew { min-height: 200px; }
+      .ad-crew .peep { bottom: -30px; }
+      .ad-crew .ap1 { left: 4%; width: 150px; }
+      .ad-crew .ap2 { right: 4%; width: 142px; }
+      .ad-crew .bub { left: 50%; top: 4px; translate: -50% 0; font-size: 13px; white-space: nowrap; }
+      .ad-crew .stk { top: 70px; }
+      .ad-board { border-radius: 24px; padding: 8px; }
+      .ad-head { padding-top: 28px; }
+      .srch { flex: 1 1 100%; }
+      .ad-bar .count { margin-left: 0; padding: 0 0 4px 8px; }
+    }
+    @media (max-width: 480px) {
+      .ad-stats { gap: 8px; }
+      .ad-stat { min-height: 128px; padding: 14px 16px; }
+      .ad-stat b { font-size: 42px; }
+      .ad-stat > .ico { width: 34px; height: 34px; top: 10px; right: 10px; }
+      .spark { display: none; }
+      .hico { width: 46px; height: 46px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .ad-stat, .u-card, .t-card, .spark i, .chart i, .u-bar i, .ad-head.swap > *, .t-badge { animation: none; }
+      .u-st::before { animation: none; }
+    }
+  </style>
+</head>
+<body class="shell">
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="/admin"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+      <button class="side-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sideBody"><span></span></button>
+    </div>
+    <div class="side-body" id="sideBody">
+      <p class="side-cap">Kelola</p>
+      <nav class="side-links" aria-label="Menu admin">
+        <a href="#users" data-tab="users"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg><span>Pengguna</span></a>
+        <a href="#themes" data-tab="themes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="8" r="1.2"/></svg><span>Tema</span></a>
+        <a href="#usage" data-tab="usage"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Pemakaian &amp; kuota</span></a>
+        <a href="#settings" data-tab="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg><span>Pengaturan</span></a>
+      </nav>
+      <div class="side-foot"></div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="blk ad">
+      <div class="blk-in">
+        <header class="ad-top">
+          <div class="ad-hi ph">
+            <span class="pill">Ruang admin</span><span class="ad-date" id="adDate"></span>
+            <h1><span class="ln"><span>Pegang</span></span><span class="ln"><span style="--d:1">kendali <span class="mk">di sini.</span></span></span></h1>
+            <p class="lead">Atur pengguna, tema, jatah generate, dan pengaturan aplikasi tanpa buka file server.</p>
+          </div>
+          <div class="ad-crew" aria-hidden="true">
+            <span class="stk"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+            <span class="stk b"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+            <div class="peep ap1 rise"><img id="peepA" data-who="dimas" data-face="smile" src="/peeps/dimas-smile.webp" alt=""></div>
+            <div class="peep ap2 rise"><img id="peepB" data-who="joko" data-face="smileBig" src="/peeps/joko-smileBig.webp" alt=""></div>
+            <p class="bub" id="adBub">Semua aman terkendali, bos!</p>
+          </div>
+        </header>
+
+        <div class="ad-board"><div class="ad-stats">
+          <div class="ad-stat" style="--n:0"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.5 3.5 5.2"/></svg></i><b id="sUsers">0</b><p class="lbl">Pengguna</p><span class="sub" id="sUsersSub">akun terdaftar</span></div>
+          <div class="ad-stat" style="--n:1"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 2-.8 2-1.9 0-.6-.3-1-.6-1.4-.3-.4-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9H17a4 4 0 0 0 4-4c0-4.2-4-7.5-9-7.5z"/><circle cx="7.5" cy="11.5" r="1.2"/><circle cx="10.5" cy="7.5" r="1.2"/><circle cx="15.5" cy="8" r="1.2"/></svg></i><b id="sThemes">0</b><p class="lbl">Tema tersimpan</p><span class="sub">dari semua pengguna</span></div>
+          <div class="ad-stat" style="--n:2"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></i><div class="spark" id="sSpark" aria-hidden="true"></div><b id="sToday">0</b><p class="lbl">Generate hari ini</p><span class="sub" id="sTodaySub">14 hari terakhir</span></div>
+          <div class="ad-stat" style="--n:3"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/></svg></i><b id="sSamples">0</b><p class="lbl">Template galeri</p><span class="sub">bisa dipakai semua user</span></div>
+        </div></div>
+
+        <header class="ad-head" id="paneHead"><span class="hico" id="paneIco" aria-hidden="true"></span><div><h2 id="paneTitle">Pengguna</h2><p id="paneDesc"></p></div></header>
+
+        <!-- Pengguna -->
+        <div class="ad-pane" id="pane-users" role="tabpanel">
+          <div class="ad-bar">
+            <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="uq" type="search" placeholder="Cari nama atau email…" aria-label="Cari pengguna"></label>
+            <div class="chips" id="uFilter">
+              <button class="chip" aria-pressed="true" data-f="all">Semua<em></em></button>
+              <button class="chip" aria-pressed="false" data-f="user">User<em></em></button>
+              <button class="chip" aria-pressed="false" data-f="admin">Admin<em></em></button>
+              <button class="chip" aria-pressed="false" data-f="off">Disuspend<em></em></button>
+            </div>
+            <span class="count" id="uCount"></span>
+          </div>
+          <div class="u-grid" id="uBody"><div class="ad-empty">Memuat…</div></div>
+        </div>
+
+        <!-- Tema -->
+        <div class="ad-pane hidden" id="pane-themes" role="tabpanel">
+          <div class="ad-bar">
+            <label class="srch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="input" id="tq" type="search" placeholder="Cari tema atau pemilik…" aria-label="Cari tema"></label>
+            <div class="chips" id="tFilter">
+              <button class="chip" aria-pressed="true" data-f="all">Semua</button>
+              <button class="chip" aria-pressed="false" data-f="sample">Galeri</button>
+              <button class="chip" aria-pressed="false" data-f="user">Milik user</button>
+            </div>
+            <span class="count" id="tCount"></span>
+            <a class="btn btn-sm" href="/gallery">Lihat galeri</a>
+            <a class="btn btn-sm btn-primary" href="/app?galeri=1">+ Tambah template</a>
+          </div>
+          <div class="t-grid" id="tList"></div>
+        </div>
+
+        <!-- Pemakaian -->
+        <div class="ad-pane hidden" id="pane-usage" role="tabpanel">
+          <div class="use-grid">
+            <section class="card">
+              <h2 class="sec-h"><span class="hico" style="--hc:var(--lav)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>Generate 14 hari</h2>
+              <p class="muted" style="margin:0;font-size:14px" id="useSum">Jumlah generate tema per hari (WIB).</p>
+              <div class="use-sum" id="useStats"></div>
+              <div class="chart" id="chart"></div>
+              <div class="chart-x" id="chartX"></div>
+            </section>
+            <section class="card oc">
+              <h2 class="sec-h"><span class="hico" style="--hc:var(--lime)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18a8 8 0 1 1 16 0"/><path d="m12 14 4-5"/><circle cx="12" cy="14" r="1.3"/></svg></span>Kuota OpenCode Go</h2>
+              <p class="hint" style="margin:0" id="ocHint">Memuat…</p>
+              <div id="ocBody"></div>
+            </section>
+          </div>
+        </div>
+
+        <!-- Pengaturan -->
+        <div class="ad-pane hidden" id="pane-settings" role="tabpanel">
+          <div class="set-grid">
+            <section class="card">
+              <h2 class="sec-h"><span class="hico" style="--hc:var(--lime)" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg></span>Aturan aplikasi</h2>
+              <form id="setForm">
+                <div class="field">
+                  <label class="label" for="dailyLimit">Jatah generate per user per hari</label>
+                  <div class="step">
+                    <button class="ibtn" type="button" data-step="-1" aria-label="Kurangi jatah">−</button>
+                    <input class="input" id="dailyLimit" name="dailyLimit" type="number" min="0" max="10000" step="1" required>
+                    <button class="ibtn" type="button" data-step="1" aria-label="Tambah jatah">+</button>
+                  </div>
+                  <span class="hint">Admin tidak dibatasi. Isi 0 untuk menutup generate bagi user biasa.</span>
+                </div>
+                <div class="field">
+                  <label class="label" for="globalLimit">Batas total generate semua user per hari</label>
+                  <input class="input" id="globalLimit" name="globalLimit" type="number" min="0" max="1000000" step="1" required>
+                  <span class="hint">Rem biaya AI. Kalau tercapai, user biasa tidak bisa generate sampai besok. Isi 0 = tanpa batas.</span>
+                </div>
+                <div class="set-toggle">
+                  <label class="sw">
+                    <input type="checkbox" name="allowRegister">
+                    <span aria-hidden="true"></span>
+                    Pendaftaran akun baru dibuka
+                  </label>
+                </div>
+                <button class="btn btn-dark" type="submit">Simpan pengaturan</button>
+              </form>
+            </section>
+            <section class="card">
+              <h2 class="sec-h"><span class="hico" style="--hc:var(--peach)" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/></svg></span>Status layanan</h2>
+              <dl class="stat-list">
+                <div><dt>AI (<span id="stAiName">—</span>)</dt><dd id="stAi">—</dd></div>
+                <div><dt>Email reset password</dt><dd id="stEmail">—</dd></div>
+                <div><dt>Model bawaan</dt><dd class="mono" id="stModel">—</dd></div>
+              </dl>
+              <p class="hint" style="margin:14px 0 0">Password email hanya diatur di file <code>.env</code> server. Key AI diatur di kartu Penyedia AI.</p>
+            </section>
+            <section class="card ai-card">
+              <h2 class="sec-h"><span class="hico" style="--hc:var(--lav)" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/></svg></span>Penyedia AI</h2>
+              <p class="hint" style="margin:-8px 0 14px">API key untuk generate tema. Ganti key di sini; key disimpan terenkripsi di server. Klik "Lihat key" untuk menampilkannya.</p>
+              <details class="ai-add ai-mk" id="aiMk">
+                <summary>Password enkripsi · sidik jari <code id="aiMkFp">—</code></summary>
+                <p class="hint" style="margin:10px 0">Satu password untuk mengenkripsi semua key & token AI. Yang ditampilkan hanya sidik jari (hash), bukan passwordnya. Ganti kapan saja: key tersimpan otomatis dienkripsi ulang, tidak perlu diisi lagi. Terakhir diganti: <span id="aiMkAt">—</span>.</p>
+                <form id="aiMkForm" class="ai-mk-row">
+                  <input class="input" name="password" type="password" minlength="12" autocomplete="new-password" placeholder="Password baru (kosongkan = dibuat acak)">
+                  <button class="btn btn-dark" type="submit">Ganti password</button>
+                </form>
+                <p class="ai-warn hidden" id="aiMkNew">Password acak baru: <code id="aiMkNewVal"></code> — simpan sekarang, tidak akan ditampilkan lagi.</p>
+              </details>
+              <div class="ai-list" id="aiList"></div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="cf" id="cfDlg" aria-labelledby="cfTitle" aria-describedby="cfText">
+    <form method="dialog" id="cfForm">
+      <span class="cf-ico" id="cfIco" aria-hidden="true"></span>
+      <h2 id="cfTitle"></h2>
+      <div class="cf-who" id="cfWho"></div>
+      <p class="cf-text" id="cfText"></p>
+      <div class="field" id="cfInWrap">
+        <label class="label" for="cfIn">Alasan <span class="muted">(opsional, terlihat oleh pengguna)</span></label>
+        <textarea class="input" id="cfIn" maxlength="200" placeholder="Mis. spam generate, akun ganda…"></textarea>
+        <div class="cf-chips" id="cfChips"></div>
+      </div>
+      <div class="cf-acts">
+        <button class="btn" type="button" value="cancel" id="cfNo">Batal</button>
+        <button class="btn btn-dark cf-ok" type="submit" value="ok" id="cfOk"></button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="ue" id="ueDlg" aria-labelledby="ueTitle">
+    <form id="ueForm" method="dialog" novalidate>
+      <div class="ue-head">
+        <h2 id="ueTitle">Edit pengguna</h2>
+        <button class="ue-x" type="button" data-close aria-label="Tutup">&times;</button>
+      </div>
+      <div class="ue-2">
+        <label class="field"><span>Nama</span><input class="input" name="name" maxlength="60" required autocomplete="off"></label>
+        <label class="field"><span>Email</span><input class="input" name="email" type="email" maxlength="120" required autocomplete="off"></label>
+      </div>
+      <label class="field"><span>Peran</span>
+        <select class="input" name="role"><option value="user">User</option><option value="admin">Admin</option></select>
+        <span class="hint" id="ueRoleHint" hidden>Peran akun sendiri tidak bisa diubah.</span>
+      </label>
+      <div class="ue-box">
+        <h3>Jatah generate per hari</h3>
+        <div class="ue-q">
+          <select class="input" name="qmode" aria-label="Jenis jatah">
+            <option value="default">Ikut bawaan</option>
+            <option value="custom">Atur sendiri</option>
+            <option value="unlimited">Tanpa batas</option>
+          </select>
+          <input class="input" name="quota" type="number" min="0" max="10000" step="1" aria-label="Jumlah jatah per hari">
+        </div>
+        <span class="hint" id="ueQuotaHint"></span>
+        <label class="sw"><input type="checkbox" name="resetToday"><span aria-hidden="true"></span>Reset pemakaian hari ini (<b id="ueUsed">0</b> terpakai)</label>
+      </div>
+      <div class="ue-box warn" id="ueSusBox">
+        <h3>Suspend</h3>
+        <label class="sw"><input type="checkbox" name="suspended"><span aria-hidden="true"></span>Suspend akun ini</label>
+        <label class="field" id="ueReasonWrap"><span>Alasan (opsional, ditampilkan saat user mencoba masuk)</span>
+          <input class="input" name="suspendReason" maxlength="200" autocomplete="off" placeholder="mis. Melanggar aturan pemakaian">
+        </label>
+        <span class="hint" id="ueSusHint">User yang disuspend langsung keluar dari semua perangkat dan tidak bisa masuk lagi sampai suspend dibuka.</span>
+      </div>
+      <div class="ue-box">
+        <h3>Password</h3>
+        <label class="field"><span>Password baru (opsional)</span>
+          <input class="input" name="password" type="password" minlength="8" autocomplete="new-password" placeholder="Kosongkan kalau tidak diganti">
+          <span class="hint">Mengganti password akan mengeluarkan user ini dari semua perangkat.</span>
+        </label>
+      </div>
+      <div class="ue-acts">
+        <button class="btn" type="button" data-close>Batal</button>
+        <button class="btn btn-dark" type="submit" id="ueSave">Simpan perubahan</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container"><img src="/logo.png" alt="AI Semut"><span class="muted">CanvSlide · bagian dari AI Semut</span></div>
+  </footer>
+
+  <script type="module">
+    import { api, toast } from '/js/api.js';
+    import { mePromise } from '/js/nav.js';
+    import { esc } from '/js/preview.js';
+    import { face, jump, say } from '/js/peeps.js';
+
+    const $ = (s) => document.querySelector(s);
+    const fmtDate = (d) => (d ? new Date(d).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' }) : '—');
+    const initials = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('') || '?';
+    const react = (f, txt) => { const p = Math.random() < .5 ? $('#peepA') : $('#peepB'); face(p, f); jump(p); say($('#adBub'), txt); };
+
+    $('#adDate').textContent = new Date().toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long' });
+    const me = await mePromise;
+    if (me.user?.role !== 'admin') location.href = '/app';
+
+    let users = [], themes = [], tFilter = 'all', defaultLimit = null;
+    const loaded = {};
+
+    /* ---------- Ringkasan ---------- */
+    let stats;
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Angka berputar naik dari nilai sekarang ke nilai baru.
+    function countTo(el, n) {
+      const from = Number(el.textContent) || 0;
+      if (calm || from === n) return void (el.textContent = n);
+      const t0 = performance.now(), dur = 900;
+      const tick = (t) => {
+        const k = Math.min(1, (t - t0) / dur);
+        el.textContent = Math.round(from + (n - from) * (1 - (1 - k) ** 3));
+        if (k < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+    async function loadStats() {
+      stats = await api.admin.stats();
+      countTo($('#sUsers'), stats.users);
+      countTo($('#sThemes'), stats.themes);
+      countTo($('#sToday'), stats.today);
+      countTo($('#sSamples'), stats.samples);
+      const h = stats.history || [];
+      const max = Math.max(1, ...h.map((d) => d.count));
+      $('#sSpark').innerHTML = h.map((d, i) => `<i style="height:${Math.max(7, (d.count / max) * 100)}%;--n:${i}"></i>`).join('');
+      $('#sTodaySub').textContent = `${h.reduce((a, d) => a + d.count, 0)} dalam 14 hari`;
+    }
+
+    /* ---------- Pengguna ---------- */
+    const svg = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+    const ICON = {
+      edit: svg('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>'),
+      sus: svg('<circle cx="12" cy="12" r="9"/><path d="m5.7 5.7 12.6 12.6"/>'),
+      unsus: svg('<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 7.8-1.2"/>'),
+      del: svg('<path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/>'),
+    };
+    // Warna avatar tetap per orang (dari id/email), supaya mudah dikenali.
+    const AVA = ['lime', 'lav', 'peach', 'blue'];
+    const avaOf = (k) => AVA[[...String(k)].reduce((a, c) => a + c.charCodeAt(0), 0) % AVA.length];
+    let uFilter = 'all';
+    const U_FILTER = { all: () => true, user: (u) => u.role === 'user', admin: (u) => u.role === 'admin', off: (u) => u.suspended };
+    function quotaBar(u) {
+      if (u.limit === null) return '<div class="u-bar inf"><i></i></div>';
+      const p = u.limit ? Math.min(100, (u.today / u.limit) * 100) : 100;
+      return `<div class="u-bar${p >= 80 ? ' hot' : ''}"><i style="--p:${p}%"></i></div>`;
+    }
+    function renderUsers() {
+      const q = $('#uq').value.trim().toLowerCase();
+      $('#uFilter').querySelectorAll('.chip').forEach((c) => (c.querySelector('em').textContent = users.filter(U_FILTER[c.dataset.f]).length));
+      const list = users.filter(U_FILTER[uFilter]).filter((u) => !q || `${u.name} ${u.email}`.toLowerCase().includes(q));
+      $('#uCount').textContent = `${list.length} dari ${users.length}`;
+      const off = users.filter((u) => u.suspended).length;
+      $('#sUsersSub').textContent = off ? `${off} disuspend` : 'semua aktif';
+      $('#uBody').innerHTML = list.length
+        ? list.map((u, i) => `<article class="u-card c-${avaOf(u.id)}${u.suspended ? ' off' : ''}" data-id="${esc(u.id)}" style="--n:${Math.min(i, 12)}">
+            <header class="u-top">
+              <span class="u-ava ${avaOf(u.id)}" aria-hidden="true">${esc(initials(u.name))}</span>
+              <div class="u-id"><b title="${esc(u.name)}">${esc(u.name)}</b><small title="${esc(u.email)}">${esc(u.email)}</small></div>
+              <span class="u-role${u.role === 'admin' ? ' admin' : ''}">${esc(u.role)}</span>
+            </header>
+            ${u.suspended ? `<p class="u-why">Disuspend ${fmtDate(u.suspendedAt)}${u.suspendReason ? ` · ${esc(u.suspendReason)}` : ''}</p>` : ''}
+            <div class="u-quota">
+              <div class="u-qtop"><span>Jatah hari ini<small>${quotaNote(u)}</small></span><b>${u.today} / ${u.limit === null ? '∞' : u.limit}</b></div>
+              ${quotaBar(u)}
+            </div>
+            <dl class="u-meta">
+              <div><dt>60 hari</dt><dd>${u.total}</dd></div>
+              <div><dt>Tema</dt><dd>${u.themes}</dd></div>
+              <div><dt>Bergabung</dt><dd class="d">${fmtDate(u.createdAt)}</dd></div>
+            </dl>
+            <footer class="u-foot">
+              <span class="u-st${u.me ? ' me' : u.suspended ? ' off' : ''}">${u.me ? 'Akun kamu' : u.suspended ? 'Disuspend' : 'Aktif'}</span>
+              <div class="u-acts">
+              <button class="ibtn" data-act="edit" title="Edit" aria-label="Edit ${esc(u.name)}">${ICON.edit}</button>
+              ${u.me ? '' : u.suspended
+                ? `<button class="ibtn" data-act="unsus" title="Buka suspend" aria-label="Buka suspend ${esc(u.name)}">${ICON.unsus}</button>`
+                : `<button class="ibtn warn" data-act="sus" title="Suspend" aria-label="Suspend ${esc(u.name)}">${ICON.sus}</button>`}
+              ${u.me ? '' : `<button class="ibtn danger" data-act="del" title="Hapus" aria-label="Hapus ${esc(u.name)}">${ICON.del}</button>`}
+              </div>
+            </footer>
+          </article>`).join('')
+        : '<div class="ad-empty">Tidak ada pengguna yang cocok.</div>';
+    }
+
+    // Keterangan jatah di bawah angka: asal jatahnya.
+    function quotaNote(u) {
+      if (u.role === 'admin') return 'admin';
+      if (u.quota === 'unlimited' || Number.isInteger(u.quota)) return 'khusus';
+      return 'bawaan';
+    }
+
+    $('#uq').addEventListener('input', renderUsers);
+    $('#uFilter').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      uFilter = b.dataset.f;
+      $('#uFilter').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderUsers();
+    });
+
+    /* Dialog edit pengguna */
+    const dlg = $('#ueDlg'), uf = $('#ueForm');
+    let editing = null;
+    function syncQuota() {
+      const mode = uf.qmode.value;
+      const admin = uf.role.value === 'admin';
+      uf.qmode.disabled = admin;
+      uf.quota.disabled = admin || mode !== 'custom';
+      uf.quota.required = !admin && mode === 'custom';
+      if (mode === 'default') uf.quota.value = defaultLimit ?? '';
+      if (mode === 'unlimited') uf.quota.value = '';
+      $('#ueQuotaHint').textContent = admin
+        ? 'Admin tidak dibatasi.'
+        : mode === 'default'
+          ? `Ikut pengaturan aplikasi: ${defaultLimit ?? '…'} per hari. Berubah kalau bawaan diubah.`
+          : mode === 'unlimited'
+            ? 'User ini boleh generate tanpa batas.'
+            : 'Isi 0 untuk menutup generate bagi user ini.';
+    }
+    uf.qmode.addEventListener('change', () => {
+      syncQuota();
+      if (uf.qmode.value === 'custom') uf.quota.focus();
+    });
+    uf.role.addEventListener('change', syncQuota);
+    function syncSus() {
+      $('#ueReasonWrap').hidden = !uf.suspended.checked;
+    }
+    uf.suspended.addEventListener('change', syncSus);
+    dlg.addEventListener('click', (e) => {
+      if (e.target.closest('[data-close]') || e.target === dlg) dlg.close();
+    });
+
+    function openEdit(u) {
+      editing = u;
+      uf.reset();
+      $('#ueTitle').textContent = `Edit ${u.name}`;
+      uf.name.value = u.name;
+      uf.email.value = u.email;
+      uf.role.value = u.role;
+      uf.role.disabled = u.me;
+      $('#ueRoleHint').hidden = !u.me;
+      uf.qmode.value = u.quota === 'unlimited' ? 'unlimited' : Number.isInteger(u.quota) ? 'custom' : 'default';
+      uf.quota.value = Number.isInteger(u.quota) ? u.quota : defaultLimit ?? '';
+      $('#ueUsed').textContent = u.today;
+      uf.resetToday.disabled = !u.today;
+      uf.suspended.checked = u.suspended;
+      uf.suspendReason.value = u.suspendReason || '';
+      $('#ueSusBox').hidden = u.me;
+      syncSus();
+      syncQuota();
+      dlg.showModal();
+      uf.name.focus();
+    }
+
+    uf.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!uf.reportValidity()) return;
+      const u = editing;
+      const body = {};
+      const name = uf.name.value.trim(), email = uf.email.value.trim();
+      if (name !== u.name) body.name = name;
+      if (email !== u.email) body.email = email;
+      if (!u.me && uf.role.value !== u.role) body.role = uf.role.value;
+      if (uf.role.value !== 'admin') {
+        const mode = uf.qmode.value;
+        const q = mode === 'default' ? null : mode === 'unlimited' ? 'unlimited' : Number(uf.quota.value);
+        if (q !== (u.quota ?? null)) body.quota = q;
+      }
+      if (!u.me) {
+        if (uf.suspended.checked !== u.suspended) body.suspended = uf.suspended.checked;
+        const why = uf.suspendReason.value.trim();
+        if (uf.suspended.checked && why !== (u.suspendReason || '')) body.suspendReason = why;
+      }
+      if (uf.password.value) body.password = uf.password.value;
+      if (uf.resetToday.checked) body.resetToday = true;
+      if (!Object.keys(body).length) {
+        dlg.close();
+        return toast('Tidak ada yang berubah');
+      }
+      const btn = $('#ueSave');
+      btn.disabled = true;
+      try {
+        const row = await saveUser(u.id, body);
+        if (body.name || body.email) loaded.themes = false;
+        dlg.close();
+        toast(`${row.name} diperbarui`);
+        react('smileBig', body.suspended ? 'Akunnya disuspend, dia langsung dikeluarkan.' : 'Sip, data user sudah diperbarui!');
+      } catch (err) {
+        toast(err.message, true);
+        react('concerned', 'Hmm, cek lagi isiannya.');
+      } finally {
+        btn.disabled = false;
+      }
+    });
+
+    async function saveUser(id, body) {
+      const row = await api.admin.updateUser(id, body);
+      users = users.map((x) => (x.id === row.id ? row : x));
+      renderUsers();
+      return row;
+    }
+
+    // Dialog konfirmasi bergaya app. Hasil: null = batal; true = setuju; string = isi alasan (kalau input dipakai).
+    function ask({ tone = 'warn', icon = '', title, who = '', text = '', ok = 'Lanjut', input = false, chips = [] }) {
+      const d = $('#cfDlg');
+      d.dataset.tone = tone;
+      $('#cfIco').innerHTML = icon;
+      $('#cfTitle').textContent = title;
+      $('#cfWho').innerHTML = who;
+      $('#cfWho').hidden = !who;
+      $('#cfText').innerHTML = text;
+      $('#cfInWrap').hidden = !input;
+      $('#cfIn').value = '';
+      $('#cfChips').innerHTML = chips.map((c) => `<button type="button">${esc(c)}</button>`).join('');
+      $('#cfOk').textContent = ok;
+      return new Promise((resolve) => {
+        let done = false;
+        const finish = (v) => {
+          if (done) return;
+          done = true;
+          d.removeEventListener('close', onClose);
+          if (d.open) d.close();
+          resolve(v);
+        };
+        const onClose = () => finish(d.returnValue === 'ok' ? (input ? $('#cfIn').value.trim() : true) : null);
+        d.returnValue = '';
+        d.addEventListener('close', onClose);
+        $('#cfNo').onclick = () => finish(null);
+        $('#cfChips').onclick = (e) => {
+          const c = e.target.closest('button');
+          if (c) $('#cfIn').value = c.textContent;
+        };
+        d.onclick = (e) => {
+          if (e.target === d) finish(null);
+        };
+        d.showModal();
+        (input ? $('#cfIn') : $('#cfNo')).focus();
+      });
+    }
+    const whoHtml = (name, sub, key) =>
+      `<span class="u-ava sm ${avaOf(key)}" aria-hidden="true">${esc(initials(name))}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span>`;
+
+    $('#uBody').addEventListener('click', async (e) => {
+      const ed = e.target.closest('[data-act="edit"]');
+      if (ed) return openEdit(users.find((x) => x.id === ed.closest('[data-id]').dataset.id));
+      const sb = e.target.closest('[data-act="sus"], [data-act="unsus"]');
+      if (sb) {
+        const u = users.find((x) => x.id === sb.closest('[data-id]').dataset.id);
+        const on = sb.dataset.act === 'sus';
+        let body;
+        if (on) {
+          const why = await ask({
+            tone: 'warn', icon: ICON.sus, title: 'Suspend akun ini?', ok: 'Suspend', input: true,
+            who: whoHtml(u.name, u.email, u.id),
+            text: 'Dia <b>langsung keluar dari semua perangkat</b> dan tidak bisa masuk sampai suspend dibuka. Data dan temanya tetap aman.',
+            chips: ['Spam generate', 'Akun ganda', 'Melanggar aturan'],
+          });
+          if (why === null) return;
+          body = { suspended: true, suspendReason: why };
+        } else {
+          const ok = await ask({
+            tone: 'ok', icon: ICON.unsus, title: 'Buka suspend?', ok: 'Buka suspend',
+            who: whoHtml(u.name, u.email, u.id),
+            text: 'Dia bisa masuk dan generate lagi seperti biasa.',
+          });
+          if (!ok) return;
+          body = { suspended: false };
+        }
+        sb.disabled = true;
+        try {
+          await saveUser(u.id, body);
+          toast(on ? `${u.name} disuspend` : `Suspend ${u.name} dibuka`);
+          react(on ? 'concerned' : 'smileBig', on ? 'Disuspend. Dia sudah dikeluarkan otomatis.' : 'Oke, dia bisa masuk lagi.');
+        } catch (err) {
+          sb.disabled = false;
+          toast(err.message, true);
+        }
+        return;
+      }
+      const b = e.target.closest('[data-act="del"]');
+      if (!b) return;
+      const u = users.find((x) => x.id === b.closest('[data-id]').dataset.id);
+      const okDel = await ask({
+        tone: 'danger', icon: ICON.del, title: 'Hapus akun ini?', ok: 'Hapus akun',
+        who: whoHtml(u.name, u.email, u.id),
+        text: `<b>${u.themes} tema</b> miliknya ikut terhapus. Ini <b>tidak bisa dibatalkan</b>.`,
+      });
+      if (!okDel) return;
+      try {
+        const r = await api.admin.removeUser(u.id);
+        users = users.filter((x) => x.id !== u.id);
+        themes = themes.filter((t) => t.owner?.email !== u.email || t.sample);
+        renderUsers();
+        if (loaded.themes) renderThemes();
+        loadStats();
+        toast(`Akun dihapus (${r.themesDeleted} tema ikut terhapus)`);
+        react('concerned', 'Satu akun sudah dihapus.');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    /* ---------- Tema ---------- */
+    function renderThemes() {
+      const q = $('#tq').value.trim().toLowerCase();
+      const list = themes.filter((t) => {
+        if (tFilter === 'sample' && !t.sample) return false;
+        if (tFilter === 'user' && t.sample) return false;
+        return !q || [t.name, t.tagline, t.owner?.name, t.owner?.email].join(' ').toLowerCase().includes(q);
+      });
+      $('#tCount').textContent = `${list.length} dari ${themes.length}`;
+      $('#tList').innerHTML = list.length
+        ? list.map((t, i) => {
+            const id = encodeURIComponent(t.id);
+            const sw = ['primary', 'secondary', 'accent', 'ink', 'bg'].map((k) => `<i style="background:${esc(t.colors[k])}"></i>`).join('');
+            return `<article class="t-card" data-id="${esc(t.id)}" style="--n:${Math.min(i, 14)}">
+              <div class="t-sw" aria-hidden="true">${sw}${t.sample ? '<span class="t-badge">Galeri</span>' : ''}</div>
+              <div class="t-body"><h3>${esc(t.name)}</h3><p>${t.source === 'reference' ? 'dari referensi' : 'dari brief'} · ${fmtDate(t.updatedAt || t.createdAt)}</p></div>
+              <div class="t-own">${t.owner ? `<span class="u-ava sm ${avaOf(t.owner.email)}" aria-hidden="true">${esc(initials(t.owner.name))}</span><span><b>${esc(t.owner.name)}</b><small>${esc(t.owner.email)}</small></span>` : '<span class="muted">tanpa pemilik</span>'}</div>
+              <footer class="t-foot">
+                <label class="sw"><input type="checkbox" data-act="sample"${t.sample ? ' checked' : ''}><span aria-hidden="true"></span>Tampil di galeri</label>
+                <div class="t-acts">
+                  ${t.sample ? `<a class="ibtn txt" href="/app?id=${id}" title="Edit template di builder">Edit</a>` : ''}
+                  ${t.sample || t.mine ? `<a class="ibtn txt" href="/api/themes/${id}/zip" title="Unduh ZIP">ZIP</a><a class="ibtn txt" href="/api/themes/${id}/pptx" title="Unduh PPTX">PPTX</a>` : ''}
+                  <button class="ibtn danger" data-act="del" title="Hapus" aria-label="Hapus ${esc(t.name)}">${ICON.del}</button>
+                </div>
+              </footer>
+            </article>`;
+          }).join('')
+        : '<div class="ad-empty">Tidak ada tema yang cocok.</div>';
+    }
+
+    $('#tq').addEventListener('input', renderThemes);
+    $('#tFilter').addEventListener('click', (e) => {
+      const b = e.target.closest('.chip');
+      if (!b) return;
+      tFilter = b.dataset.f;
+      $('#tFilter').querySelectorAll('.chip').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      renderThemes();
+    });
+    $('#tList').addEventListener('change', async (e) => {
+      const box = e.target.closest('[data-act="sample"]');
+      if (!box) return;
+      const t = themes.find((x) => x.id === box.closest('[data-id]').dataset.id);
+      try {
+        await api.admin.setSample(t.id, box.checked);
+        t.sample = box.checked;
+        const strip = box.closest('[data-id]').querySelector('.t-sw');
+        strip.querySelector('.t-badge')?.remove();
+        if (t.sample) strip.insertAdjacentHTML('beforeend', '<span class="t-badge">Galeri</span>');
+        loadStats();
+        toast(t.sample ? `“${t.name}” masuk galeri template` : `“${t.name}” dikeluarkan dari galeri`);
+        renderThemes();
+        react(t.sample ? 'smileBig' : 'smile', t.sample ? 'Sip, semua user bisa pakai.' : 'Oke, disimpan buat pemiliknya saja.');
+      } catch (err) {
+        box.checked = !box.checked;
+        toast(err.message, true);
+      }
+    });
+    $('#tList').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-act="del"]');
+      if (!b) return;
+      const t = themes.find((x) => x.id === b.closest('[data-id]').dataset.id);
+      const okDel = await ask({
+        tone: 'danger', icon: ICON.del, title: 'Hapus tema ini?', ok: 'Hapus tema',
+        who: t.owner ? whoHtml(t.name, `milik ${t.owner.name}`, t.owner.email) : '',
+        text: `${t.owner ? '' : `Tema <b>${esc(t.name)}</b> akan dihapus. `}Ini <b>tidak bisa dibatalkan</b>.`,
+      });
+      if (!okDel) return;
+      try {
+        await api.admin.removeTheme(t.id);
+        themes = themes.filter((x) => x.id !== t.id);
+        renderThemes();
+        loadStats();
+        toast('Tema dihapus');
+        react('concerned', 'Temanya sudah dibuang.');
+      } catch (err) {
+        toast(err.message, true);
+      }
+    });
+
+    /* ---------- Pemakaian ---------- */
+    function renderChart() {
+      const h = stats.history;
+      const max = Math.max(1, ...h.map((d) => d.count));
+      const total = h.reduce((a, d) => a + d.count, 0);
+      $('#useSum').textContent = `${total} generate dalam 14 hari terakhir (WIB).`;
+      const peak = h.reduce((a, d) => (d.count > a.count ? d : a), h[0] || { count: 0 });
+      const avg = (total / Math.max(1, h.length)).toLocaleString('id-ID', { maximumFractionDigits: 1 });
+      $('#useStats').innerHTML = `<span>Rata-rata<b>${avg}</b>/hari</span><span>Puncak<b>${peak.count}</b></span><span>Hari ini<b>${h.length ? h[h.length - 1].count : 0}</b></span>`;
+      $('#chart').innerHTML = h.map((d, i) => `<div class="${i === h.length - 1 ? 'today' : ''}" title="${d.day}: ${d.count} generate, ${d.users} user">
+          <b style="bottom:calc(${(d.count / max) * 100}% + 4px)">${d.count || ''}</b><i style="height:${(d.count / max) * 100}%;--n:${i}"></i></div>`).join('');
+      $('#chartX').innerHTML = h.map((d, i) => `<span>${i === h.length - 1 ? 'hari ini' : i % 2 ? '' : new Date(d.day).getUTCDate()}</span>`).join('');
+    }
+
+    // Bentuk respons /v1/usage tidak dijamin, jadi baca secara umum:
+    // objek yang punya angka terpakai + batas jadi bar, angka/teks lain jadi baris biasa.
+    const USED = ['used', 'usage', 'spent', 'consumed', 'current'];
+    const LIMIT = ['limit', 'max', 'quota', 'total', 'cap'];
+    const pretty = (k) => k.replace(/[_-]+/g, ' ').replace(/([a-z])([A-Z])/g, '$1 $2').replace(/^./, (c) => c.toUpperCase());
+    const fmtVal = (k, v) => {
+      if (typeof v === 'number') return /cost|usd|dollar|amount|spend|price/i.test(k) ? `$${v.toLocaleString('en-US', { maximumFractionDigits: 2 })}` : v.toLocaleString('id-ID');
+      if (typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v)) return new Date(v).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' });
+      return String(v);
+    };
+    function renderOpenCode(data) {
+      const bars = [], rows = [];
+      const walk = (obj, path) => {
+        if (obj == null || typeof obj !== 'object') return;
+        const keys = Object.keys(obj);
+        const uk = keys.find((k) => USED.includes(k.toLowerCase()) && typeof obj[k] === 'number');
+        const lk = keys.find((k) => LIMIT.includes(k.toLowerCase()) && typeof obj[k] === 'number');
+        if (uk && lk && obj[lk] > 0) bars.push({ label: path || 'Pemakaian', used: obj[uk], limit: obj[lk], k: uk });
+        for (const k of keys) {
+          const v = obj[k];
+          const label = path ? `${path} · ${pretty(k)}` : pretty(k);
+          if (v && typeof v === 'object') walk(v, label);
+          else if (k !== uk && k !== lk && v !== null && v !== '') rows.push([label, fmtVal(k, v)]);
+        }
+      };
+      walk(data, '');
+      $('#ocHint').textContent = bars.length || rows.length ? 'Angka langsung dari akun OpenCode Go.' : 'Respons kosong dari OpenCode.';
+      $('#ocBody').innerHTML =
+        bars.map((b) => {
+          const pct = Math.min(100, (b.used / b.limit) * 100);
+          return `<div class="oc-row"><div class="top"><span>${esc(b.label)}</span><b>${esc(fmtVal(b.k, b.used))} / ${esc(fmtVal(b.k, b.limit))}</b></div>
+            <div class="oc-bar${pct > 80 ? ' hot' : ''}"><i style="width:${pct}%"></i></div></div>`;
+        }).join('') +
+        (rows.length ? `<dl class="oc-kv">${rows.slice(0, 16).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join('')}</dl>` : '');
+    }
+
+    async function loadUsage() {
+      renderChart();
+      try {
+        renderOpenCode(await api.usage());
+      } catch (err) {
+        $('#ocHint').textContent = `Belum bisa membaca kuota: ${err.message}`;
+      }
+    }
+
+    /* ---------- Pengaturan ---------- */
+    const pill = (ok, yes, no) => `<span class="${ok ? 'ok' : 'no'}">${ok ? yes : no}</span>`;
+    async function loadSettings() {
+      const s = await api.admin.settings();
+      const f = $('#setForm');
+      f.dailyLimit.value = s.dailyLimit;
+      f.globalLimit.value = s.globalLimit;
+      f.allowRegister.checked = s.allowRegister;
+      $('#stAi').innerHTML = pill(s.aiReady, 'siap', 'belum diisi');
+      $('#stAiName').textContent = s.aiProvider || '—';
+      $('#stEmail').innerHTML = pill(s.emailReady, 'siap', 'belum diatur');
+      $('#stModel').textContent = s.defaultModel || '—';
+      loadAi();
+    }
+
+    /* ---------- Penyedia AI ---------- */
+    let ai = null;
+    const VIA = { key: 'API key', env: '.env' };
+    const fmtLabel = (f) => (f === 'anthropic' ? 'Anthropic Messages' : 'OpenAI Chat');
+    async function loadAi() {
+      try {
+        renderAi(await api.admin.ai());
+      } catch (err) {
+        $('#aiList').textContent = `Gagal memuat penyedia: ${err.message}`;
+      }
+    }
+    function modelChecks(list, enabled) {
+      if (!list.length) return '<p class="hint" style="margin:0">Belum ada model. Klik "Ambil model dari key".</p>';
+      const on = new Set(enabled);
+      return list.map((m) => `<label class="ai-mchk"><input type="checkbox" value="${esc(m)}" ${on.has(m) ? 'checked' : ''}><span class="mono">${esc(m)}</span></label>`).join('');
+    }
+    async function fetchModels(card, id) {
+      const box = card.querySelector('[data-mlist]');
+      const b = card.querySelector('[data-act="fetchModels"]');
+      const checked = [...box.querySelectorAll('input:checked')].map((i) => i.value);
+      b.disabled = true;
+      b.textContent = 'Mengambil…';
+      try {
+        const r = await api.admin.aiModels(id);
+        const enabled = checked.length ? checked : r.enabled;
+        const all = [...new Set([...enabled.filter((m) => r.available.includes(m)), ...r.available])];
+        box.innerHTML = modelChecks(all, enabled);
+        card.querySelector('[data-mcount]').textContent = `· ${r.available.length} model tersedia di key ini`;
+        const gone = enabled.filter((m) => !r.available.includes(m));
+        if (gone.length) toast(`Tidak ada di key ini: ${gone.join(', ')}`, true);
+      } catch (err) {
+        toast(err.message, true);
+      } finally {
+        b.disabled = false;
+        b.textContent = 'Ambil model dari key';
+      }
+    }
+    function renderAi(d) {
+      ai = d;
+      $('#aiMkFp').textContent = d.masterKey?.fingerprint || '—';
+      $('#aiMkAt').textContent = d.masterKey?.updatedAt ? new Date(d.masterKey.updatedAt).toLocaleString('id-ID') : '—';
+      $('#aiList').innerHTML = d.providers.map((p) => {
+        const on = p.id === d.active;
+        const a = p.auth;
+        const status = a.connected ? `<span class="ok">${esc(VIA[a.via] || a.via)} ${esc(a.hint || '')}</span>` : '<span class="no">belum tersambung</span>';
+        const models = p.models.map((m) => `<option ${m === p.defaultModel ? 'selected' : ''}>${esc(m)}</option>`).join('');
+        return `<article class="ai-p ${on ? 'on' : ''}" data-id="${esc(p.id)}">
+          <div class="ai-top">
+            <h3>${esc(p.label)}</h3>${on ? '<span class="ai-tag">AKTIF</span>' : ''}${status}
+          </div>
+          <div class="ai-top"><span class="mono">${esc(fmtLabel(p.format))} · ${esc(p.baseURL)}</span></div>
+          <div class="ai-row">
+            <input class="input" type="password" autocomplete="new-password" data-lpignore="true" spellcheck="false" data-key placeholder="${a.connected ? 'Ganti API key…' : 'Tempel API key…'}" aria-label="API key ${esc(p.label)}">
+            <button class="btn btn-dark" type="button" data-act="key">Simpan key</button>
+            ${a.connected ? '<button class="btn" type="button" data-act="reveal">Lihat key</button>' : ''}
+            ${a.connected && a.via !== 'env' ? '<button class="btn" type="button" data-act="clear">Hapus key</button>' : ''}
+          </div>
+          <div class="ai-row">
+            <select class="input" data-model aria-label="Model bawaan ${esc(p.label)}">${models}</select>
+            <button class="btn" type="button" data-act="test" ${a.connected ? '' : 'disabled'}>Tes koneksi</button>
+            <button class="btn" type="button" data-act="edit">Pilih model user</button>
+          </div>
+          <div class="ai-edit hidden" data-editbox>
+            <label class="field"><span class="label">Base URL</span><input class="input" data-base value="${esc(p.baseURL)}"></label>
+            <div class="ai-row">
+              <span class="label" style="flex:1">Model yang boleh dipakai user <span class="hint" data-mcount></span></span>
+              <button class="btn" type="button" data-act="fetchModels" ${a.connected ? '' : 'disabled'}>Ambil model dari key</button>
+            </div>
+            <p class="hint" style="margin:0">Centang model yang muncul di builder. Pilih model yang bisa membaca gambar supaya mode referensi jalan.</p>
+            <input class="input" type="search" data-mfilter placeholder="Cari model…" aria-label="Cari model">
+            <div class="ai-mlist" data-mlist>${modelChecks(p.models, p.models)}</div>
+            <div class="ai-row"><button class="btn btn-dark" type="button" data-act="saveEdit">Simpan pilihan</button></div>
+          </div>
+        </article>`;
+      }).join('');
+    }
+    async function loadSettingsStatus() {
+      const s = await api.admin.settings();
+      $('#stAi').innerHTML = pill(s.aiReady, 'siap', 'belum diisi');
+      $('#stAiName').textContent = s.aiProvider || '—';
+      $('#stModel').textContent = s.defaultModel || '—';
+    }
+    async function aiDo(fn, okMsg) {
+      try {
+        renderAi(await fn());
+        if (okMsg) toast(okMsg);
+        loadSettingsStatus();
+        return true;
+      } catch (err) {
+        toast(err.message, true);
+        react('concerned', 'Hmm, ada yang belum pas.');
+        return false;
+      }
+    }
+    $('#aiList').addEventListener('click', async (e) => {
+      const b = e.target.closest('[data-act]');
+      if (!b) return;
+      const card = b.closest('.ai-p');
+      const id = card.dataset.id;
+      const p = ai.providers.find((x) => x.id === id);
+      const act = b.dataset.act;
+      if (act === 'key') {
+        const inp = card.querySelector('[data-key]');
+        if (!inp.value.trim()) return inp.focus();
+        const v = inp.value;
+        inp.value = '';
+        if (!(await aiDo(() => api.admin.aiKey(id, v), 'API key disimpan (terenkripsi)'))) return;
+        const fresh = $(`#aiList .ai-p[data-id="${CSS.escape(id)}"]`);
+        fresh.querySelector('[data-editbox]').classList.remove('hidden');
+        return fetchModels(fresh, id);
+      }
+      if (act === 'reveal') {
+        const inp = card.querySelector('[data-key]');
+        if (inp.type === 'text') {
+          inp.type = 'password';
+          b.textContent = 'Lihat key';
+          return;
+        }
+        try {
+          const r = await api.admin.aiRevealKey(id);
+          if (!inp.value) inp.value = r.apiKey;
+          inp.type = 'text';
+          b.textContent = 'Sembunyikan';
+        } catch (err) {
+          toast(err.message, true);
+        }
+        return;
+      }
+      if (act === 'clear') return aiDo(() => api.admin.aiClearKey(id), 'Key dihapus');
+      if (act === 'edit') {
+        const box = card.querySelector('[data-editbox]');
+        box.classList.toggle('hidden');
+        if (!box.classList.contains('hidden') && p.auth.connected) fetchModels(card, id);
+        return;
+      }
+      if (act === 'fetchModels') return fetchModels(card, id);
+      if (act === 'saveEdit') {
+        const models = [...card.querySelectorAll('[data-mlist] input:checked')].map((i) => i.value);
+        if (!models.length) return toast('Centang minimal satu model.', true);
+        const body = { id, baseURL: card.querySelector('[data-base]').value, models };
+        if (!models.includes(card.querySelector('[data-model]').value)) body.defaultModel = models[0];
+        return aiDo(() => api.admin.aiSave(body), `${models.length} model bisa dipakai user`);
+      }
+      if (act === 'test') {
+        b.disabled = true;
+        b.textContent = 'Mengetes…';
+        try {
+          const r = await api.admin.aiTest(id, card.querySelector('[data-model]').value);
+          toast(`Tersambung · ${r.model} · ${(r.ms / 1000).toFixed(1)} dtk`);
+          react('smileBig', `${p.label} menjawab: ${r.reply || '(kosong)'}`);
+        } catch (err) {
+          toast(err.message, true);
+          react('concerned', 'Koneksi gagal, cek key atau model.');
+        } finally {
+          b.disabled = false;
+          b.textContent = 'Tes koneksi';
+        }
+      }
+    });
+    $('#aiList').addEventListener('input', (e) => {
+      const f = e.target.closest('[data-mfilter]');
+      if (!f) return;
+      const q = f.value.trim().toLowerCase();
+      for (const l of f.closest('.ai-p').querySelectorAll('.ai-mchk')) l.classList.toggle('hidden', !!q && !l.textContent.toLowerCase().includes(q));
+    });
+    $('#aiList').addEventListener('change', (e) => {
+      const sel = e.target.closest('[data-model]');
+      if (!sel) return;
+      const id = sel.closest('.ai-p').dataset.id;
+      aiDo(() => api.admin.aiSave({ id, defaultModel: sel.value }), `Model bawaan: ${sel.value}`);
+    });
+    $('#aiMkForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      const pw = f.password.value.trim();
+      if (!confirm(pw ? 'Ganti password enkripsi dengan yang baru?' : 'Buat password enkripsi acak baru?')) return;
+      let fresh = '';
+      const ok = await aiDo(async () => {
+        const d = await api.admin.aiMasterKey(pw);
+        fresh = d.generated || '';
+        return d;
+      }, 'Password enkripsi diganti, key dienkripsi ulang.');
+      if (!ok) return;
+      f.reset();
+      $('#aiMkNewVal').textContent = fresh;
+      $('#aiMkNew').classList.toggle('hidden', !fresh);
+    });
+    $('#setForm').addEventListener('click', (e) => {
+      const b = e.target.closest('[data-step]');
+      if (!b) return;
+      const inp = $('#setForm').dailyLimit;
+      inp.value = Math.min(10000, Math.max(0, (Number(inp.value) || 0) + Number(b.dataset.step)));
+    });
+    $('#setForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = e.target;
+      try {
+        const s = await api.admin.saveSettings({ dailyLimit: Number(f.dailyLimit.value), globalLimit: Number(f.globalLimit.value), allowRegister: f.allowRegister.checked });
+        f.dailyLimit.value = s.dailyLimit;
+        f.globalLimit.value = s.globalLimit;
+        f.allowRegister.checked = s.allowRegister;
+        toast('Pengaturan disimpan');
+        react('smileBig', `Jatah sekarang ${s.dailyLimit} per hari.`);
+        defaultLimit = s.dailyLimit;
+        if (loaded.users) LOAD.users();
+      } catch (err) {
+        toast(err.message, true);
+        react('concerned', 'Hmm, cek lagi isiannya.');
+      }
+    });
+
+    /* ---------- Tab ---------- */
+    const LOAD = {
+      users: async () => {
+        const [list, set] = await Promise.all([api.admin.users(), api.admin.settings()]);
+        users = list;
+        defaultLimit = set.dailyLimit;
+        renderUsers();
+      },
+      themes: async () => { themes = await api.admin.themes(); renderThemes(); },
+      usage: loadUsage,
+      settings: loadSettings,
+    };
+    const PANE = {
+      users: ['Kelola akun, jatah generate harian, dan status suspend.', 'lime'],
+      themes: ['Semua tema tersimpan. Tambah template galeri, masukkan tema ke galeri, unduh, atau hapus.', 'lav'],
+      usage: ['Generate 14 hari terakhir dan sisa kuota OpenCode Go.', 'peach'],
+      settings: ['Aturan aplikasi, status layanan, dan penyedia AI.', 'blue'],
+    };
+    // Menu admin ada di sidebar; tiap tautan = #tab.
+    async function show(tab) {
+      document.querySelectorAll('.side-links [data-tab]').forEach((a) => {
+        if (a.dataset.tab === tab) {
+          a.setAttribute('aria-current', 'page');
+          const head = $('#paneHead');
+          $('#paneTitle').textContent = a.querySelector('span').textContent;
+          $('#paneDesc').textContent = PANE[tab][0];
+          $('#paneIco').innerHTML = a.querySelector('svg').outerHTML;
+          head.dataset.c = PANE[tab][1];
+          head.style.setProperty('--hc', `var(--${PANE[tab][1]})`);
+          head.classList.remove('swap');
+          void head.offsetWidth;
+          head.classList.add('swap');
+        } else a.removeAttribute('aria-current');
+      });
+      document.querySelectorAll('.ad-pane').forEach((p) => p.classList.toggle('hidden', p.id !== `pane-${tab}`));
+      history.replaceState(null, '', `#${tab}`);
+      if (loaded[tab]) return;
+      loaded[tab] = true;
+      try {
+        await LOAD[tab]();
+      } catch (err) {
+        loaded[tab] = false;
+        toast(err.message, true);
+      }
+    }
+    // Tautan langsung ke /admin#settings dsb. tetap jalan walau halaman sudah terbuka.
+    addEventListener('hashchange', () => {
+      const tab = location.hash.slice(1);
+      if (LOAD[tab]) show(tab);
+    });
+
+    try {
+      await loadStats();
+    } catch (err) {
+      toast(err.message, true);
+    }
+    show(LOAD[location.hash.slice(1)] ? location.hash.slice(1) : 'users');
+  </script>
+</body>
+</html>

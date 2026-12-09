@@ -1,0 +1,146 @@
+{
+  "id": "flash-sale-story",
+  "name": "Flash Sale Merah",
+  "tagline": "Story promo yang teriak minta diklik.",
+  "description": "Merah menyala dengan kuning tegas, judul huruf kapital tinggi, pita penuh, dan bayangan keras. Untuk story/reels promo kilat, diskon, dan pengumuman cepat.",
+  "mood": [
+    "mendesak",
+    "energik",
+    "promo"
+  ],
+  "colors": {
+    "primary": "#E2231A",
+    "secondary": "#FFE14D",
+    "accent": "#111111",
+    "ink": "#111111",
+    "bg": "#FFF8E7",
+    "surface": "#FFFFFF",
+    "muted": "#6E5B4B"
+  },
+  "fonts": {
+    "display": "Bebas Neue",
+    "body": "Montserrat"
+  },
+  "typography": {
+    "titleCase": "upper",
+    "titleWeight": 400,
+    "letterSpacing": 0.02
+  },
+  "shape": {
+    "radius": 6,
+    "outline": 4,
+    "shadowX": 8,
+    "shadowY": 8,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "lines",
+    "patternOpacity": 0.12
+  },
+  "decor": [
+    "star4",
+    "arrow",
+    "sparkle"
+  ],
+  "motion": {
+    "enter": "drop",
+    "tagTilt": -8,
+    "notes": ""
+  },
+  "format": {
+    "kind": "story",
+    "ratio": "9:16",
+    "pages": [
+      "cover",
+      "stat",
+      "bullets",
+      "closing"
+    ],
+    "titleStyle": "band",
+    "align": "center",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Hari ini saja",
+      "title": "Flash Sale 12.12",
+      "text": "Diskon besar untuk semua produk pilihan. Mulai jam 12 siang.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Sampai 50%",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Diskon terbesar",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "50%",
+      "label": "Untuk 100 pembeli pertama",
+      "tag": "Buruan!",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Cara ikut",
+      "text": "",
+      "items": [
+        "Follow akun kami",
+        "Klik link di bio",
+        "Pakai kode SALE1212"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Jangan sampai kehabisan",
+      "text": "Stok terbatas. Promo berakhir pukul 23.59.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Belanja sekarang"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

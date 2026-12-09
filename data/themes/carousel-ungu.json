@@ -1,0 +1,164 @@
+{
+  "id": "carousel-ungu",
+  "name": "Carousel Ungu Lime",
+  "tagline": "Carousel edukasi yang bikin orang geser terus.",
+  "description": "Ungu tua dan hijau lime yang kontras, judul lebar tebal, kartu bergaris dan bayangan pendek. Format 4:5 untuk carousel Instagram berisi tips, langkah, dan data singkat.",
+  "mood": [
+    "segar",
+    "percaya diri",
+    "muda"
+  ],
+  "colors": {
+    "primary": "#5B2EFF",
+    "secondary": "#D4FF4F",
+    "accent": "#FF6B9A",
+    "ink": "#1B1040",
+    "bg": "#F4F0FF",
+    "surface": "#FFFFFF",
+    "muted": "#6C6390"
+  },
+  "fonts": {
+    "display": "Unbounded",
+    "body": "Plus Jakarta Sans"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 800,
+    "letterSpacing": -0.02
+  },
+  "shape": {
+    "radius": 20,
+    "outline": 3,
+    "shadowX": 4,
+    "shadowY": 4,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.14
+  },
+  "decor": [
+    "sparkle",
+    "star4",
+    "arrow"
+  ],
+  "motion": {
+    "enter": "slide-up",
+    "tagTilt": -3,
+    "notes": ""
+  },
+  "format": {
+    "kind": "post",
+    "ratio": "4:5",
+    "pages": [
+      "cover",
+      "bullets",
+      "bullets",
+      "stat",
+      "closing"
+    ],
+    "titleStyle": "pill",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Geser untuk lihat",
+      "title": "5 Cara Caption Jualan Nggak Garing",
+      "text": "Biar orang berhenti scroll dan mulai nanya harga.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Simpan dulu",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Buka dengan masalah",
+      "text": "",
+      "items": [
+        "Tulis keluhan pelanggan di kalimat pertama",
+        "Pakai bahasa mereka, bukan bahasa iklan"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Tunjukkan bukti",
+      "text": "",
+      "items": [
+        "Foto sebelum dan sesudah",
+        "Kutipan testimoni asli"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Hasil uji coba",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "+64%",
+      "label": "Lebih banyak pesan masuk setelah caption diganti",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Mana yang mau kamu coba dulu?",
+      "text": "Tulis nomornya di komentar.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Ikuti untuk tips lain"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

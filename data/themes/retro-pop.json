@@ -1,0 +1,174 @@
+{
+  "id": "retro-pop",
+  "name": "Retro Pop 70-an",
+  "tagline": "Warna hangat, garis meliuk, penuh gaya.",
+  "description": "Mustard, oranye bata, dan teal dengan zig-zag dan bintang, judul membulat ala poster lama. Untuk acara komunitas, bazar, kafe, dan konten yang ingin tampil beda.",
+  "mood": [
+    "retro",
+    "seru",
+    "hangat"
+  ],
+  "colors": {
+    "primary": "#D9622B",
+    "secondary": "#F2B33D",
+    "accent": "#2A7F7A",
+    "ink": "#3A2418",
+    "bg": "#FBEBCF",
+    "surface": "#FFF7E8",
+    "muted": "#8B6A4E"
+  },
+  "fonts": {
+    "display": "Righteous",
+    "body": "Nunito"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 400,
+    "letterSpacing": 0.01
+  },
+  "shape": {
+    "radius": 26,
+    "outline": 3,
+    "shadowX": 5,
+    "shadowY": 5,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.16
+  },
+  "decor": [
+    "squiggle",
+    "star4",
+    "circle",
+    "swoosh"
+  ],
+  "motion": {
+    "enter": "pop-bounce",
+    "tagTilt": 6,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "4:3",
+    "pages": [
+      "cover",
+      "bullets",
+      "two-column",
+      "stat",
+      "closing"
+    ],
+    "titleStyle": "pill",
+    "align": "center",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Akhir pekan ini",
+      "title": "Bazar Kreatif Kampung Kita",
+      "text": "Kuliner, kerajinan, musik akustik, dan lomba anak dalam satu lapangan.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Gratis masuk",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Ada apa saja?",
+      "text": "",
+      "items": [
+        "40 tenant UMKM lokal",
+        "Panggung musik sore",
+        "Lomba mewarnai anak",
+        "Pojok tukar buku"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Jadwal",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Sabtu",
+          "text": "Buka 15.00, musik mulai 17.00, lomba anak 16.00."
+        },
+        {
+          "title": "Minggu",
+          "text": "Buka 08.00, senam pagi, pengumuman lomba 11.00."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Tahun lalu",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "3.200",
+      "label": "Pengunjung datang dalam dua hari",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Sampai ketemu!",
+      "text": "Daftar jadi tenant sebelum kuota habis.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Daftar tenant",
+        "Lihat lokasi"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

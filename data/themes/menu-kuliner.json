@@ -1,0 +1,146 @@
+{
+  "id": "menu-kuliner",
+  "name": "Menu Pedas Kuliner",
+  "tagline": "Story menu yang menggoda selera.",
+  "description": "Merah cabai, kuning kunyit, dan krem hangat dengan huruf bulat tebal dan stiker miring. Untuk story menu harian, promo warung, dan katering.",
+  "mood": [
+    "menggugah selera",
+    "ramai",
+    "akrab"
+  ],
+  "colors": {
+    "primary": "#C8261B",
+    "secondary": "#FFC43D",
+    "accent": "#2D6A4F",
+    "ink": "#2B1A12",
+    "bg": "#FFF3DC",
+    "surface": "#FFFFFF",
+    "muted": "#7A5A44"
+  },
+  "fonts": {
+    "display": "Baloo 2",
+    "body": "Rubik"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 800,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 24,
+    "outline": 3,
+    "shadowX": 0,
+    "shadowY": 6,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.18
+  },
+  "decor": [
+    "star4",
+    "squiggle",
+    "sparkle"
+  ],
+  "motion": {
+    "enter": "pop-bounce",
+    "tagTilt": -6,
+    "notes": ""
+  },
+  "format": {
+    "kind": "story",
+    "ratio": "9:16",
+    "pages": [
+      "cover",
+      "bullets",
+      "stat",
+      "closing"
+    ],
+    "titleStyle": "pill",
+    "align": "center",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Menu hari ini",
+      "title": "Ayam Geprek Sambal Matah",
+      "text": "Ayam renyah, sambal matah segar, nasi hangat. Level pedas bisa pilih.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Best seller",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Pilih level pedasmu",
+      "text": "",
+      "items": [
+        "Level 1: aman buat semua",
+        "Level 3: mulai berkeringat",
+        "Level 5: khusus pemberani"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Paket hemat",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "20rb",
+      "label": "Nasi, ayam geprek, es teh manis",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Pesan antar sekarang",
+      "text": "Buka 10.00–21.00 setiap hari.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Pesan via chat"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Masuk — CanvSlide</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    /* Satu lembar menyambung, sama seperti beranda: tanpa bingkai hitam dan tanpa celah */
+    body { background: var(--cream); }
+    .page { padding: 0; gap: 0; }
+    .page > .auth { animation: none; }
+    .auth { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 0; min-height: 100vh; }
+    .auth > .blk { border-radius: 0; }
+    .a-stage { border-left: var(--line); }
+
+    /* Logo di pojok blok formulir: satu-satunya jalan balik ke beranda */
+    .a-form { position: relative; }
+    .a-brand { position: absolute; top: 22px; left: 22px; height: 58px; display: inline-flex; align-items: center; gap: 12px; padding: 6px 20px 6px 6px; border-radius: 999px; background: var(--cream); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); text-decoration: none; transition: box-shadow .35s, transform .45s var(--spring); }
+    .a-brand img { height: 46px; width: auto; padding: 4px 10px; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink); transition: transform .45s var(--spring); }
+    .a-brand b { font: 800 21px var(--jakarta); letter-spacing: -0.03em; white-space: nowrap; }
+    .a-brand b span { display: inline-block; margin-left: 2px; padding: 0 7px; border-radius: 8px; background: var(--lime); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); rotate: -3deg; transition: rotate .45s var(--spring); }
+    .a-brand:hover { transform: translateY(-1px); }
+    .a-brand:hover img { transform: rotate(-8deg) scale(1.06); }
+    .a-brand:hover b span { rotate: 3deg; }
+    .a-brand:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+    .auth > .blk { animation: blkIn .8s var(--ease) both; }
+    .auth > .blk + .blk { animation-delay: .12s; }
+
+    /* Blok formulir */
+    .a-form {
+      --auth-control-width: 460px;
+      --auth-section-gap: 28px;
+      --auth-field-gap: 18px;
+      display: grid;
+      align-content: center;
+      padding: 48px clamp(24px, 6vw, 84px);
+    }
+    .a-form h1 { font-size: clamp(46px, 5.4vw, 84px); line-height: .92; margin: 18px 0 0; }
+    .a-form h1 .ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.1em; }
+    .a-form h1 .ln > span { display: inline-block; animation: lineUp .9s .15s var(--ease) both; }
+    .a-form .lead { margin: 12px 0 0; color: var(--soft); font-size: 16px; line-height: 1.5; max-width: var(--auth-control-width); }
+    .seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; width: 100%; max-width: var(--auth-control-width); padding: 5px; margin-top: var(--auth-section-gap); border-radius: 999px; background: var(--white); border: var(--line); }
+    .seg::before { content: ''; position: absolute; top: 5px; bottom: 5px; left: 5px; width: calc(50% - 5px); border-radius: 999px; background: var(--ink); transition: transform .45s var(--spring); }
+    .seg.reg::before { transform: translateX(100%); }
+    .seg.one { grid-template-columns: 1fr; }
+    .seg.one::before { width: calc(100% - 10px); }
+    .seg button { position: relative; z-index: 1; border: 0; background: none; padding: 10px; border-radius: 999px; font: 700 14.5px var(--jakarta); color: var(--ink); cursor: pointer; transition: color .3s; }
+    .seg button[aria-selected='true'] { color: #fff; }
+    #form { display: grid; gap: var(--auth-field-gap); width: 100%; max-width: var(--auth-control-width); margin-top: 24px; }
+    #form .field { gap: 8px; }
+    #form .field-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    #form .forgot-link { color: var(--ink); font-size: 12.5px; font-weight: 700; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 3px; }
+    #form .forgot-link:hover { color: var(--blue); }
+    #form .input { min-height: 46px; }
+    #form .hint { margin-top: -2px; line-height: 1.4; }
+    #form .btn { width: 100%; min-height: 50px; margin-top: 4px; }
+    .switch { width: 100%; max-width: var(--auth-control-width); font-size: 14px; line-height: 1.5; margin: 18px 0 0; color: var(--soft); }
+    .switch button { border: 0; background: none; font-weight: 800; color: var(--ink); cursor: pointer; padding: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; }
+
+    /* Panggung karakter */
+    .a-stage { min-height: 560px; transition: background-color .6s var(--ease); }
+    .a-stage .big { position: absolute; left: 8%; right: 8%; top: 8%; font: 600 clamp(54px, 7vw, 120px)/.88 var(--disp); letter-spacing: -0.01em; text-transform: uppercase; }
+    .a-stage .big span { display: block; animation: lineUp .9s var(--ease) both; }
+    .a-stage .big span + span { animation-delay: .1s; }
+    .a-stage .disc { position: absolute; left: 50%; bottom: -26%; width: 84%; aspect-ratio: 1; translate: -50% 0; border-radius: 50%; background: rgba(255, 255, 255, .45); }
+    .a-stage .peep { bottom: -1%; }
+    .a-stage .p1 { left: 5%; width: 44%; z-index: 3; --rd: .35s; }
+    .a-stage .p2 { right: 5%; width: 40%; z-index: 2; --rd: .55s; }
+    /* Balon menempel ke karakter; ekornya selalu menunjuk si pembicara. */
+    .a-stage .b1,
+    .a-stage .b2 { left: 50%; right: auto; bottom: 88%; width: max-content; max-width: 230px; translate: -50% 0; }
+    .a-stage .b1 { animation: popIn .6s 1.1s var(--spring) both; }
+    .a-stage .b2 { --to: 50% 120%; animation: popIn .6s 1.5s var(--spring) both; }
+    .a-stage .b1::after,
+    .a-stage .b2::after { left: 50%; right: auto; translate: -50% 0; }
+    .a-stage .stk.s1 { right: 8%; top: 9%; color: var(--blue); }
+    .a-stage .stk.s2 { left: 46%; bottom: 36%; width: 30px; animation-duration: 6s; animation-direction: reverse; }
+    /* Karakter badan penuh berdiri di lantai, langsung di bawah teks besar.
+       --txt: bawah teks (8% + 2 baris). --ph: tinggi karakter = sisa ruang dikurangi balon,
+       dibatasi lebar panggung supaya dua karakter muat. --feet: garis kaki dari bawah panggung. */
+    .a-stage { container-type: size; --txt: calc(8cqh + clamp(54px, 7vw, 120px) * 1.76);
+      --ph: max(200px, min(calc(86cqh - var(--txt) - 130px), 90cqw));
+      --feet: max(14cqh, calc(100cqh - var(--txt) - 130px - var(--ph))); }
+    .a-stage.lime { --sbg: var(--lime); }
+    .a-stage.lav { --sbg: var(--lav); }
+    .a-stage .floor { position: absolute; left: 0; right: 0; bottom: 0; height: calc(var(--feet) + var(--ph) * .07); z-index: 1;
+      border-top: var(--line); background: color-mix(in srgb, #fff 45%, var(--sbg)); transition: background-color .6s;
+      background-image: repeating-linear-gradient(90deg, transparent 0 calc(12.5% - 2px), rgba(17, 17, 17, .08) calc(12.5% - 2px) 12.5%); }
+    .a-stage .disc { bottom: calc(var(--feet) + var(--ph) * .07 - 42cqw); width: 84%; background: color-mix(in srgb, #fff 30%, var(--sbg)); border: var(--line); transition: background-color .6s; }
+    .a-stage .peep { bottom: var(--feet); width: calc(var(--ph) * .545); }
+    .a-stage .p1 { left: 4%; }
+    .a-stage .p2 { right: 4%; width: calc(var(--ph) * .506); }
+    .a-stage .peep::before { content: ''; position: absolute; left: 12%; right: 12%; bottom: -2.5%; height: 5%; border-radius: 50%; background: rgba(17, 17, 17, .16); z-index: -1; }
+    .a-stage .b1,
+    .a-stage .b2 { bottom: 98%; }
+    .a-stage .stk.s2 { bottom: calc(var(--feet) + var(--ph) * .55); left: 47%; }
+    @keyframes popIn { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
+
+    @media (max-width: 900px) {
+      .auth { grid-template-columns: 1fr; min-height: 100vh; min-height: 100svh; }
+      /* Di HP cukup formnya saja: panggung karakter disembunyikan */
+      .a-stage { display: none !important; }
+      .a-stage { border-left: 0; border-top: var(--line); }
+      .a-stage { min-height: 340px; }
+      .a-stage .big { font-size: 50px; top: 9%; }
+      .a-stage .p1 { width: 40%; }
+      .a-stage .p2 { width: 36%; }
+      .a-stage .b1,
+      .a-stage .b2 { max-width: 150px; padding: 8px 11px; font-size: 12px; }
+      .a-stage .b1 { translate: -40% 0; }
+      .a-stage .b1::after { left: 40%; }
+      .a-stage .b2 { translate: -62% 0; }
+      .a-stage .b2::after { left: 62%; }
+      .a-stage .stk.s1 { top: auto; bottom: 64%; right: 6%; display: none; }
+      .a-form { padding: 84px 22px 40px; }
+      .a-brand { top: 16px; left: 14px; height: 52px; padding-right: 16px; gap: 10px; }
+      .a-brand img { height: 40px; }
+      .a-brand b { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <div class="auth">
+      <section class="blk a-form">
+        <a class="a-brand" href="/" title="Kembali ke beranda"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+        <div><span class="pill" id="pill">Selamat datang</span></div>
+        <h1><span class="ln"><span id="title">Masuk ke CanvSlide.</span></span></h1>
+        <p class="lead" id="lead">Lanjutkan bikin dan atur tema kamu.</p>
+
+        <div class="seg" role="tablist" aria-label="Masuk atau daftar">
+          <button role="tab" id="tabLogin" data-mode="login" aria-selected="true" aria-controls="form">Masuk</button>
+          <button role="tab" id="tabRegister" data-mode="register" aria-selected="false" aria-controls="form">Daftar</button>
+        </div>
+
+        <form id="form" novalidate>
+          <div class="form-err hidden" id="err" role="alert"></div>
+          <label class="field" data-only="register">
+            <span>Nama</span>
+            <input class="input" name="name" autocomplete="name" maxlength="60" placeholder="Nama kamu / nama usaha">
+          </label>
+          <label class="field">
+            <span>Email</span>
+            <input class="input" name="email" type="email" autocomplete="email" required placeholder="kamu@email.com">
+          </label>
+          <label class="field">
+            <span class="field-head">
+              <span>Password</span>
+              <a class="forgot-link" data-only="login" href="/forgot-password">Lupa password?</a>
+            </span>
+            <span class="pw-wrap">
+              <input class="input" name="password" type="password" autocomplete="current-password" required minlength="8" maxlength="200">
+              <button type="button" class="pw-toggle" aria-label="Tampilkan password">Lihat</button>
+            </span>
+            <span class="hint" data-only="register">Minimal 8 karakter.</span>
+          </label>
+          <button class="btn btn-dark btn-lg" id="submit" type="submit">Masuk</button>
+        </form>
+        <p class="switch" id="switch"></p>
+      </section>
+
+      <section class="blk lime a-stage" id="aStage" aria-hidden="true">
+        <div class="big" id="big"><span>Halo</span><span>lagi!</span></div>
+        <div class="disc"></div>
+        <div class="floor"></div>
+        <span class="stk s1"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+        <span class="stk s2"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+        <div class="peep p2 rise" style="--sd:-2s">
+          <img id="p2" data-who="dimas" data-body="full" data-face="smile" src="/peeps/full/dimas-smile.webp" alt="">
+          <p class="bub r b2" id="b2">Semua desainmu kami jaga.</p>
+        </div>
+        <div class="peep p1 rise">
+          <img id="p1" data-who="sari" data-body="full" data-face="smileBig" src="/peeps/full/sari-smileBig.webp" alt="">
+          <p class="bub b1" id="b1">Yuk, lanjut bikin tema lagi!</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { face, jump, say, pick } from '/js/peeps.js';
+
+    const $ = (s) => document.querySelector(s);
+    const form = $('#form');
+    const params = new URLSearchParams(location.search);
+    // Hanya izinkan path internal untuk redirect.
+    const raw = params.get('next') || '';
+    const next = raw.startsWith('/') && !raw.startsWith('//') && !raw.startsWith('/\\') ? raw : '/app';
+    let mode = location.pathname.startsWith('/register') ? 'register' : 'login';
+    let allowRegister = true;
+
+    const TEXT = {
+      login: { pill: 'Selamat datang', title: 'Masuk ke CanvSlide.', lead: 'Lanjutkan bikin dan atur tema kamu.', btn: 'Masuk', doc: 'Masuk', sw: 'Baru di CanvSlide? <button type="button" data-go="register">Buat akun gratis</button>' },
+      register: { pill: 'Akun baru', title: 'Bikin akun gratis.', lead: 'Daftar sekali, simpan semua tema di galerimu sendiri.', btn: 'Buat akun', doc: 'Daftar', sw: 'Sudah punya akun? <button type="button" data-go="login">Masuk di sini</button>' },
+    };
+
+    /* ---------- Karakter di panggung kanan ---------- */
+    const p1 = $('#p1'), p2 = $('#p2'), b1 = $('#b1'), b2 = $('#b2');
+    const CAST = {
+      login: { bg: 'lime', big: ['Halo', 'lagi!'], who: ['sari', 'dimas'], line: 'Yuk, lanjut bikin tema lagi!', line2: 'Semua desainmu kami jaga.' },
+      register: { bg: 'lav', big: ['Ayo', 'mulai!'], who: ['rina', 'joko'], line: 'Gratis kok. Daftar, langsung bikin tema.', line2: 'Cuma butuh semenit, beneran.' },
+    };
+    let castNow = '';
+    function cast(m) {
+      if (castNow === m) return;
+      const first = !castNow;
+      castNow = m;
+      const c = CAST[m];
+      const st = $('#aStage');
+      st.classList.toggle('lime', c.bg === 'lime');
+      st.classList.toggle('lav', c.bg === 'lav');
+      $('#big').innerHTML = c.big.map((w) => `<span>${w}</span>`).join('');
+      p1.dataset.who = c.who[0];
+      p2.dataset.who = c.who[1];
+      face(p1, 'smileBig');
+      face(p2, 'smile');
+      if (first) { b1.textContent = c.line; b2.textContent = c.line2; }
+      else { jump(p1); setTimeout(() => jump(p2), 150); say(b1, c.line); say(b2, c.line2, 250); }
+    }
+    // Ganti ekspresi + isi balon sesuai yang sedang dilakukan pengguna.
+    function mood(f1, t1, f2, t2) {
+      face(p1, f1);
+      jump(p1);
+      if (t1 && b1.textContent !== t1) say(b1, t1);
+      if (f2) face(p2, f2);
+      if (t2 && b2.textContent !== t2) say(b2, t2, 250);
+    }
+    const peekLine = () => mood('awe', 'Eh, kelihatan tuh!', 'awe', 'Psst… tutup lagi!');
+    form.addEventListener('focusin', (e) => {
+      const n = e.target.name;
+      if (n === 'name') mood('explaining', 'Nama usahamu juga boleh.', 'smile', 'Biar galerimu ada namanya.');
+      if (n === 'email') mood('explaining', 'Pakai email yang aktif ya.', 'smile', 'Biar bisa dipulihkan kalau lupa.');
+      if (n === 'password') {
+        if (form.password.type === 'password') mood('eyesClosed', 'Tenang, aku merem. Nggak ngintip!', 'eyesClosed', 'Aku juga merem kok!');
+        else peekLine();
+      }
+    });
+
+    function setMode(m, push) {
+      if (m === 'register' && !allowRegister) m = 'login';
+      mode = m;
+      const t = TEXT[m];
+      $('#pill').textContent = t.pill;
+      const ti = $('#title');
+      ti.textContent = t.title;
+      ti.style.animation = 'none';
+      void ti.offsetWidth;
+      ti.style.animation = '';
+      $('#lead').textContent = t.lead;
+      $('#submit').textContent = t.btn;
+      $('#switch').innerHTML = allowRegister ? t.sw : '';
+      document.title = `${t.doc} — CanvSlide`;
+      $('#tabLogin').setAttribute('aria-selected', String(m === 'login'));
+      $('#tabRegister')?.setAttribute('aria-selected', String(m === 'register'));
+      $('.seg').classList.toggle('reg', m === 'register');
+      form.querySelectorAll('[data-only="register"]').forEach((el) => el.classList.toggle('hidden', m !== 'register'));
+      form.querySelectorAll('[data-only="login"]').forEach((el) => el.classList.toggle('hidden', m !== 'login'));
+      form.password.autocomplete = m === 'register' ? 'new-password' : 'current-password';
+      $('#err').classList.add('hidden');
+      cast(m);
+      if (push) history.replaceState(null, '', `/${m}${location.search}`);
+    }
+
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-mode], [data-go]');
+      if (b) setMode(b.dataset.mode || b.dataset.go, true);
+    });
+
+    $('.pw-toggle').addEventListener('click', (e) => {
+      const show = form.password.type === 'password';
+      form.password.type = show ? 'text' : 'password';
+      e.currentTarget.textContent = show ? 'Tutup' : 'Lihat';
+      e.currentTarget.setAttribute('aria-label', show ? 'Sembunyikan password' : 'Tampilkan password');
+      if (show) peekLine();
+      else mood('eyesClosed', 'Oke, aku merem lagi.', 'eyesClosed', 'Aman, aman.');
+    });
+
+    function fail(msg, field) {
+      $('#err').textContent = msg;
+      $('#err').classList.remove('hidden');
+      face(p1, 'concerned');
+      face(p2, 'hectic');
+      jump(p2);
+      say(b1, pick(['Waduh, ada yang kurang pas.', 'Hmm, coba cek lagi ya.']));
+      say(b2, pick(['Santai, coba sekali lagi.', 'Nggak apa-apa, pelan-pelan.']), 250);
+      if (field) form[field].focus();
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const body = { email: form.email.value.trim(), password: form.password.value };
+      if (mode === 'register') {
+        body.name = form.name.value.trim();
+        if (!body.name) return fail('Nama wajib diisi.', 'name');
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(body.email)) return fail('Format email tidak valid.', 'email');
+      if (mode === 'register' && body.password.length < 8) return fail('Password minimal 8 karakter.', 'password');
+      if (!body.password) return fail('Password wajib diisi.', 'password');
+      $('#submit').disabled = true;
+      try {
+        await (mode === 'register' ? api.register(body) : api.login(body));
+        face(p1, 'smileBig');
+        face(p2, 'smileBig');
+        jump(p1);
+        jump(p2);
+        say(b1, mode === 'register' ? 'Yeay, selamat datang!' : 'Yeay, masuk!');
+        say(b2, 'Ayo ke galeri!', 250);
+        setTimeout(() => { location.href = next; }, 450);
+      } catch (err) {
+        fail(err.message);
+        $('#submit').disabled = false;
+      }
+    });
+
+    setMode(mode);
+    if (params.get('suspended') === '1') {
+      $('#err').textContent = 'Akun kamu disuspend admin, jadi kamu dikeluarkan otomatis. Hubungi admin untuk membukanya.';
+      $('#err').classList.remove('hidden');
+    }
+    api.me().then((r) => {
+      allowRegister = r.allowRegister !== false;
+      if (!allowRegister) {
+        $('#tabRegister').remove();
+        $('.seg').classList.add('one');
+        setMode('login');
+      }
+    }).catch(() => {});
+  </script>
+</body>
+</html>

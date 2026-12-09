@@ -1,0 +1,185 @@
+{
+  "id": "tech-neon",
+  "name": "Malam Neon",
+  "tagline": "Gelap, tajam, dengan aksen hijau neon.",
+  "description": "Latar biru malam dengan teks terang dan aksen hijau neon, font teknikal bersudut, pola grid halus. Untuk produk digital, aplikasi, kelas teknologi, dan konten AI.",
+  "mood": [
+    "futuristik",
+    "teknologi",
+    "tajam"
+  ],
+  "colors": {
+    "primary": "#B6FF3C",
+    "secondary": "#7C5CFF",
+    "accent": "#22D3EE",
+    "ink": "#EAF2FF",
+    "bg": "#0E1022",
+    "surface": "#171A33",
+    "muted": "#9AA3C7"
+  },
+  "fonts": {
+    "display": "Chakra Petch",
+    "body": "Space Grotesk"
+  },
+  "typography": {
+    "titleCase": "upper",
+    "titleWeight": 700,
+    "letterSpacing": 0.03
+  },
+  "shape": {
+    "radius": 10,
+    "outline": 1,
+    "shadowX": 0,
+    "shadowY": 0,
+    "shadowBlur": 24
+  },
+  "background": {
+    "pattern": "grid",
+    "patternOpacity": 0.1
+  },
+  "decor": [
+    "plus",
+    "sparkle",
+    "arrow"
+  ],
+  "motion": {
+    "enter": "zoom",
+    "tagTilt": 0,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "section",
+      "bullets",
+      "chart",
+      "stat",
+      "closing"
+    ],
+    "titleStyle": "plain",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Kelas AI untuk UMKM",
+      "title": "Bikin Konten Seminggu dalam Satu Jam",
+      "text": "Pakai AI untuk ide, caption, gambar, dan jadwal posting.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Praktis",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "section",
+      "kicker": "",
+      "title": "Alur kerja",
+      "text": "Ide, tulis, desain, jadwalkan.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Langkah cepat",
+      "text": "",
+      "items": [
+        "Tulis 7 ide dari pertanyaan pelanggan",
+        "Minta AI bikin draf caption",
+        "Edit pakai gaya bahasamu sendiri",
+        "Jadwalkan sekaligus untuk seminggu"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "chart",
+      "kicker": "",
+      "title": "Waktu kerja per minggu (jam)",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [
+        "Manual",
+        "Dengan AI"
+      ],
+      "values": [
+        9,
+        2
+      ],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Waktu yang dihemat",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "7 jam",
+      "label": "Bisa dipakai untuk melayani pelanggan",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Coba hari ini",
+      "text": "Mulai dari satu ide, satu caption, satu gambar.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Mulai sekarang"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

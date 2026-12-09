@@ -1,0 +1,165 @@
+{
+  "id": "editorial-elegan",
+  "name": "Editorial Elegan",
+  "tagline": "Seperti halaman majalah gaya hidup.",
+  "description": "Hitam, putih tulang, dan aksen emas dengan judul serif kontras tinggi yang rata tengah. Tanpa kartu, banyak ruang. Untuk brand fashion, butik, fotografi, dan katalog premium.",
+  "mood": [
+    "mewah",
+    "tenang",
+    "editorial"
+  ],
+  "colors": {
+    "primary": "#141414",
+    "secondary": "#E9E1D3",
+    "accent": "#B08D57",
+    "ink": "#141414",
+    "bg": "#F8F5EF",
+    "surface": "#FFFFFF",
+    "muted": "#77706A"
+  },
+  "fonts": {
+    "display": "Playfair Display",
+    "body": "Manrope"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 700,
+    "letterSpacing": -0.01
+  },
+  "shape": {
+    "radius": 0,
+    "outline": 0,
+    "shadowX": 0,
+    "shadowY": 0,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "none",
+    "patternOpacity": 0
+  },
+  "decor": [
+    "circle"
+  ],
+  "motion": {
+    "enter": "fade",
+    "tagTilt": 0,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "quote",
+      "image-text",
+      "two-column",
+      "closing"
+    ],
+    "titleStyle": "plain",
+    "align": "center",
+    "panel": "flat"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Koleksi musim hujan",
+      "title": "Tenun dalam Keseharian",
+      "text": "Kain tradisional dengan potongan modern untuk dipakai setiap hari.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "quote",
+      "kicker": "",
+      "title": "",
+      "text": "Setiap helai menyimpan cerita penenunnya.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "Catatan desainer",
+      "buttons": []
+    },
+    {
+      "type": "image-text",
+      "kicker": "",
+      "title": "Dibuat dengan tangan",
+      "text": "Satu kain memerlukan dua sampai tiga minggu di alat tenun kayu. Setiap motif sedikit berbeda, dan justru itu keistimewaannya.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Dua pilihan potongan",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Outer longgar",
+          "text": "Dipadukan dengan kaus polos atau kemeja putih."
+        },
+        {
+          "title": "Rok lipit",
+          "text": "Ringan untuk kerja, tetap rapi untuk acara."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Lihat koleksi lengkap",
+      "text": "Tersedia dalam jumlah terbatas.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Buka katalog"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

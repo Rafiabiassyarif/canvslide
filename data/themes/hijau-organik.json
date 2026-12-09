@@ -1,0 +1,178 @@
+{
+  "id": "hijau-organik",
+  "name": "Hijau Organik",
+  "tagline": "Alami, tenang, dekat dengan alam.",
+  "description": "Hijau sage, krem tanah, dan aksen terakota dengan bentuk blob organik dan sudut membulat besar. Cocok untuk produk herbal, pertanian, skincare alami, dan usaha ramah lingkungan.",
+  "mood": [
+    "alami",
+    "tenang",
+    "segar"
+  ],
+  "colors": {
+    "primary": "#4F7A55",
+    "secondary": "#C8DBB8",
+    "accent": "#C9733F",
+    "ink": "#223326",
+    "bg": "#F3F1E7",
+    "surface": "#FFFDF6",
+    "muted": "#6E7C68"
+  },
+  "fonts": {
+    "display": "Fraunces",
+    "body": "DM Sans"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 700,
+    "letterSpacing": -0.01
+  },
+  "shape": {
+    "radius": 36,
+    "outline": 0,
+    "shadowX": 0,
+    "shadowY": 6,
+    "shadowBlur": 18
+  },
+  "background": {
+    "pattern": "none",
+    "patternOpacity": 0
+  },
+  "decor": [
+    "blob",
+    "circle",
+    "sparkle"
+  ],
+  "motion": {
+    "enter": "slide-up",
+    "tagTilt": -2,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "image-text",
+      "bullets",
+      "stat",
+      "quote",
+      "closing"
+    ],
+    "titleStyle": "plain",
+    "align": "left",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Profil produk",
+      "title": "Teh Rempah Kebun Sendiri",
+      "text": "Dipetik, dijemur, dan dikemas oleh petani lereng gunung.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "100% alami",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "image-text",
+      "kicker": "",
+      "title": "Dari kebun ke cangkir",
+      "text": "Daun dipetik pagi hari, dijemur tanpa mesin, lalu dicampur jahe dan serai dari kebun yang sama.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Manfaat yang dicari pelanggan",
+      "text": "",
+      "items": [
+        "Menghangatkan badan",
+        "Tanpa gula tambahan",
+        "Kemasan bisa dipakai ulang"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Petani yang terlibat",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "40",
+      "label": "Keluarga petani mendapat harga yang adil",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "quote",
+      "kicker": "",
+      "title": "",
+      "text": "Kami menjual hasil kebun, bukan sekadar teh.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "Pendiri",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Rasakan sendiri",
+      "text": "Tersedia paket coba isi 5 rasa.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Pesan paket coba"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

@@ -1,0 +1,162 @@
+{
+  "id": "pastel-bakery",
+  "name": "Pastel Bakery",
+  "tagline": "Manis, lembut, dan bikin lapar.",
+  "description": "Pink pastel dan krem dengan bentuk blob membulat, judul huruf sambung yang manis. Dibuat untuk post feed toko kue, katering, dan jualan makanan rumahan.",
+  "mood": [
+    "manis",
+    "lembut",
+    "feminin"
+  ],
+  "colors": {
+    "primary": "#E86A92",
+    "secondary": "#FFD6E0",
+    "accent": "#7BC8A4",
+    "ink": "#4A2C35",
+    "bg": "#FFF4EE",
+    "surface": "#FFFFFF",
+    "muted": "#9A7480"
+  },
+  "fonts": {
+    "display": "Pacifico",
+    "body": "Quicksand"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 400,
+    "letterSpacing": 0
+  },
+  "shape": {
+    "radius": 32,
+    "outline": 0,
+    "shadowX": 0,
+    "shadowY": 8,
+    "shadowBlur": 20
+  },
+  "background": {
+    "pattern": "dots",
+    "patternOpacity": 0.12
+  },
+  "decor": [
+    "blob",
+    "sparkle",
+    "circle"
+  ],
+  "motion": {
+    "enter": "zoom",
+    "tagTilt": 4,
+    "notes": ""
+  },
+  "format": {
+    "kind": "post",
+    "ratio": "1:1",
+    "pages": [
+      "cover",
+      "bullets",
+      "stat",
+      "quote",
+      "closing"
+    ],
+    "titleStyle": "plain",
+    "align": "center",
+    "panel": "card"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Menu baru minggu ini",
+      "title": "Bolu Pandan Lumer",
+      "text": "Lembut, wangi pandan asli, isi vla yang meleleh di setiap gigitan.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "Pre-order dibuka",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Kenapa harus coba?",
+      "text": "",
+      "items": [
+        "Pandan asli, bukan perisa",
+        "Tanpa pengawet",
+        "Dibuat pagi, dikirim siang"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Harga perkenalan",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "35rb",
+      "label": "Per loyang ukuran 18 cm",
+      "tag": "Hemat 20%",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "quote",
+      "kicker": "",
+      "title": "",
+      "text": "Anak-anak minta tambah terus, sampai loyangnya bersih!",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "Bu Rina, pelanggan setia",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Pesan sekarang",
+      "text": "Kuota terbatas 30 loyang per hari.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Pesan via chat"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

@@ -1,0 +1,24 @@
+node_modules/
+.env
+data/refs/
+data/users.json
+data/sessions.json
+data/usage.json
+data/password-resets.json
+data/*.tmp
+data/avatars/
+# Rahasia & data produksi
+data/ai-secrets.json
+data/ai-providers.json
+data/.ai-master.key
+data/canva-tokens.json
+data/settings.json
+# File lokal, jangan ikut diupload
+AKUN-UJI.local.md
+*.local.md
+_backup/
+_tools/
+
+# Semua file env terisi; template *.example tetap boleh
+.env.*
+!.env*.example

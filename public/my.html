@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tema Saya — CanvSlide</title>
+  <link rel="icon" href="/logo.png">
+  <link rel="stylesheet" href="/css/site.css">
+  <script src="/js/boot.js"></script>
+  <style>
+    /* Kepala galeri */
+    .m-hero { min-height: 330px; }
+    .m-hero .ph { padding-right: 47%; }
+    .m-hero .ph h1 { margin-top: 16px; }
+    .m-hero .peep { bottom: -40px; }
+    .m-hero .gp1 { right: 21%; width: min(240px, 26%); z-index: 2; --rd: .4s; }
+    .m-hero .gp2 { right: 2%; width: min(220px, 23%); z-index: 1; --rd: .6s; --sd: -2.5s; }
+    .m-hero .bub { right: 9%; top: 18%; --to: 70% 130%; animation: popIn .6s 1.2s var(--spring) both; }
+    .m-hero .stk { left: 52%; top: 14%; color: var(--blue); }
+    @keyframes popIn { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
+
+    /* Alat cari + filter */
+    .g-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; padding: 24px 0 0; }
+    .g-tools .input { width: 260px; border-radius: 999px; padding-left: 18px; }
+    .g-tools .btn { margin-left: auto; }
+    .filter .chip { font-size: 13px; }
+
+    /* Kartu tema */
+    .g-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; padding: 22px 0 30px; }
+    .g-card { overflow: hidden; display: flex; flex-direction: column; border-radius: 22px; animation: cardIn .6s var(--spring) both; animation-delay: calc(var(--n, 0) * 60ms); transition: transform .4s var(--spring), box-shadow .3s; }
+    .g-card:hover { transform: translateY(-5px) rotate(-.6deg); box-shadow: 0 22px 40px -18px rgba(0, 0, 0, .35); }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(24px) scale(.96); } }
+    .g-thumb { position: relative; display: block; padding: 16px 16px 0; background: var(--lav); border-bottom: var(--line); text-decoration: none; }
+    .g-card:nth-child(3n + 2) .g-thumb { background: var(--lime); }
+    .g-card:nth-child(3n + 3) .g-thumb { background: var(--cream); }
+    .g-preview { aspect-ratio: 4 / 3; display: grid; place-items: center; padding-bottom: 16px; }
+    .g-preview .cp { border-radius: 8px; box-shadow: 0 0 0 1px var(--ink); transition: transform .5s var(--spring); }
+    .g-card:hover .g-preview .cp { transform: translateY(-4px); }
+    .g-ref { position: absolute; right: 10px; top: 10px; width: 62px; height: 62px; object-fit: cover; border: var(--line); border-radius: 14px; box-shadow: var(--shadow-sm); z-index: 2; background: #fff; rotate: 4deg; }
+    .g-body { padding: 14px 16px 16px; display: grid; gap: 8px; flex: 1; }
+    .g-body h3 { font-size: 24px; text-transform: uppercase; }
+    .g-sw { display: flex; gap: 4px; }
+    .g-sw i { flex: 1; height: 14px; border-radius: 999px; border: 1px solid var(--ink); }
+    .g-meta { font-size: 12.5px; color: var(--soft); display: flex; gap: 6px; flex-wrap: wrap; }
+    .g-meta span { background: var(--cream); border-radius: 999px; padding: 2px 9px; }
+    .g-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 6px; }
+
+    /* Kosong */
+    .g-empty { display: grid; justify-items: center; gap: 12px; text-align: center; padding: 30px 16px 0; margin: 22px 0 30px; border-radius: 22px; background: var(--lime); overflow: hidden; }
+    .g-empty h2 { font-size: 40px; text-transform: uppercase; }
+    .g-empty p { margin: 0; max-width: 30em; }
+    .g-empty .peep { position: relative; width: 210px; margin-top: 8px; }
+
+    /* Jatah + ringkasan */
+    .my-strip { display: grid; grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .my-strip .card { padding: 18px 20px; border-radius: 22px; border: 0; animation: cardIn .6s var(--spring) both; animation-delay: calc(var(--n, 0) * 70ms + .15s); }
+    .my-strip b { display: block; font: 600 46px/1 var(--disp); }
+    .my-strip span { font-size: 13.5px; color: var(--soft); }
+    .my-q { background: var(--blue) !important; color: #fff; }
+    .my-q b { color: var(--lime); }
+    .my-q span { color: rgba(255, 255, 255, .78); }
+    .my-q .bar { height: 12px; border-radius: 999px; background: rgba(255, 255, 255, .2); overflow: hidden; margin: 12px 0 8px; }
+    .my-q .bar i { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--lime); transition: width .9s var(--spring); }
+    .my-strip .card:nth-child(2) { background: var(--lime); }
+    .my-strip .card:nth-child(3) { background: var(--lav); }
+
+    @media (max-width: 760px), (min-width: 901px) and (max-width: 1040px) {
+      .my-strip { grid-template-columns: 1fr 1fr; }
+      .my-q { grid-column: 1 / -1; }
+      .m-hero { min-height: 0; }
+      .m-hero .ph { padding: 34px 0 240px; }
+      .m-hero .gp1 { right: auto; left: 6%; width: 150px; }
+      .m-hero .gp2 { right: 6%; width: 140px; }
+      .m-hero .bub { top: auto; bottom: 175px; right: 6%; font-size: 13px; }
+      .m-hero .stk { display: none; }
+      .g-tools .input { width: 100%; }
+      .g-tools .btn { margin-left: 0; }
+    }
+  </style></head>
+<body class="shell" data-view="mine">
+  <aside class="side">
+    <div class="side-top">
+      <a class="brand" href="/app"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+      <button class="side-toggle" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="sideBody"><span></span></button>
+    </div>
+    <div class="side-body" id="sideBody">
+      <p class="side-cap">Menu</p>
+      <nav class="side-links" aria-label="Menu utama">
+        <a href="/app"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.4 5.6L20 11l-5.6 2.4L12 19l-2.4-5.6L4 11l5.6-2.4z"/></svg><span>Builder</span></a>
+        <a href="/my" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg><span>Tema saya</span></a>
+        <a href="/gallery"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/></svg><span>Galeri</span></a>
+        <a href="/admin" data-admin hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg><span>Admin</span></a>
+      </nav>
+      <div class="side-foot"></div>
+    </div>
+  </aside>
+
+  <main class="page">
+    <section class="blk one">
+    <header class="one-top m-hero">
+      <div class="blk-in ph">
+        <span class="pill">Tema saya</span>
+        <h1><span class="ln"><span>Koleksi</span></span><span class="ln"><span style="--d:1">punya <span class="mk">kamu.</span></span></span></h1>
+        <p class="lead">Hanya tema buatanmu sendiri. Buka lagi, setel ulang, atau unduh jadi skill kapan saja.</p>
+      </div>
+      <span class="stk" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 1c.8 6.2 4.8 10.2 11 11-6.2.8-10.2 4.8-11 11-.8-6.2-4.8-10.2-11-11C7.2 11.2 11.2 7.2 12 1z" fill="currentColor"/></svg></span>
+      <div class="peep gp1 rise" aria-hidden="true"><img data-who="rina" data-face="smile" src="/peeps/rina-smile.webp" alt=""></div>
+      <div class="peep gp2 rise" aria-hidden="true"><img data-who="dimas" data-face="smileBig" src="/peeps/dimas-smileBig.webp" alt=""></div>
+      <p class="bub r" id="myBub" aria-hidden="true">Ini hasil racikanmu!</p>
+    </header>
+      <div class="blk-in one-body">
+        <div class="my-strip board">
+          <div class="card my-q" style="--n:0"><b id="qNum">—</b><div class="bar"><i id="qBar"></i></div><span id="qHint">Jatah generate hari ini</span></div>
+          <div class="card" style="--n:1"><b id="nThemes">—</b><span>Tema buatanmu</span></div>
+          <div class="card" style="--n:2"><b id="nRef">—</b><span>Dari gambar referensi</span></div>
+        </div>
+        <div class="g-tools">
+          <input class="input" id="q" type="search" placeholder="Cari nama, mood, font…">
+          <div class="chips filter" id="filter">
+            <button class="chip" aria-pressed="true" data-f="all">Semua</button>
+            <button class="chip" aria-pressed="false" data-f="reference">Dari referensi</button>
+            <button class="chip" aria-pressed="false" data-f="prompt">Bikin sendiri</button>
+          </div>
+          <a class="btn btn-primary" href="/app"><i class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></i>Bikin tema baru</a>
+        </div>
+        <div class="g-grid" id="grid"></div>
+        <div class="g-empty hidden" id="empty">
+          <h2 id="emptyTitle">Belum ada tema</h2>
+          <p class="muted" id="emptyText">Kamu belum menyimpan tema. Bikin dari screenshot desain atau dari deskripsi.</p>
+          <a class="btn btn-dark btn-lg" href="/app">Bikin tema pertama</a>
+          <div class="peep" aria-hidden="true"><img id="emptyPeep" data-who="sari" data-face="smileBig" src="/peeps/sari-smileBig.webp" alt=""></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container"><img src="/logo.png" alt="AI Semut"><span class="muted">CanvSlide · bagian dari AI Semut</span></div>
+  </footer>
+
+  <script type="module" src="/js/gallery.js"></script>
+  <script type="module">
+    import { api } from '/js/api.js';
+    import { mePromise } from '/js/nav.js';
+
+    const $ = (s) => document.querySelector(s);
+    const me = await mePromise;
+    const q = me.quota;
+    if (q) {
+      if (q.limit == null) {
+        $('#qNum').textContent = `${q.used} dipakai`;
+        $('#qHint').textContent = 'Generate hari ini · admin tanpa batas';
+      } else {
+        $('#qNum').textContent = `${q.remaining} / ${q.limit}`;
+        requestAnimationFrame(() => ($('#qBar').style.width = `${q.limit ? (q.remaining / q.limit) * 100 : 0}%`));
+        $('#qHint').textContent = 'Sisa generate hari ini · reset 00.00 WIB';
+      }
+    }
+    const mine = (await api.list().catch(() => [])).filter((t) => t.mine);
+    $('#nThemes').textContent = mine.length;
+    $('#nRef').textContent = mine.filter((t) => t.source === 'reference').length;
+    if (!mine.length) $('#myBub').textContent = 'Yuk, bikin tema pertamamu!';
+  </script>
+  <script type="module" src="/js/nav.js"></script>
+</body>
+</html>

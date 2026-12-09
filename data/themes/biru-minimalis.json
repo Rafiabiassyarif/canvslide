@@ -1,0 +1,196 @@
+{
+  "id": "biru-minimalis",
+  "name": "Biru Minimalis",
+  "tagline": "Bersih, rapi, tanpa hiasan berlebihan.",
+  "description": "Putih bersih dengan biru tegas, tanpa kartu dan tanpa bayangan. Tipografi grotesk modern dan banyak ruang kosong. Pas untuk proposal, materi kelas, atau pitch singkat.",
+  "mood": [
+    "bersih",
+    "modern",
+    "profesional"
+  ],
+  "colors": {
+    "primary": "#2347D9",
+    "secondary": "#B9C6F5",
+    "accent": "#14213D",
+    "ink": "#0E1E4F",
+    "bg": "#FFFFFF",
+    "surface": "#F2F5FE",
+    "muted": "#5A6785"
+  },
+  "fonts": {
+    "display": "Space Grotesk",
+    "body": "Inter"
+  },
+  "typography": {
+    "titleCase": "normal",
+    "titleWeight": 700,
+    "letterSpacing": -0.02
+  },
+  "shape": {
+    "radius": 0,
+    "outline": 0,
+    "shadowX": 0,
+    "shadowY": 0,
+    "shadowBlur": 0
+  },
+  "background": {
+    "pattern": "none",
+    "patternOpacity": 0
+  },
+  "decor": [
+    "plus",
+    "arrow"
+  ],
+  "motion": {
+    "enter": "fade",
+    "tagTilt": 0,
+    "notes": ""
+  },
+  "format": {
+    "kind": "slides",
+    "ratio": "16:9",
+    "pages": [
+      "cover",
+      "bullets",
+      "two-column",
+      "stat",
+      "chart",
+      "closing"
+    ],
+    "titleStyle": "plain",
+    "align": "left",
+    "panel": "flat"
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "kicker": "Proposal kerja sama · 2027",
+      "title": "Program Reseller untuk Toko Oleh-oleh",
+      "text": "Skema bagi hasil sederhana untuk menambah titik jual tanpa buka cabang baru.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "bullets",
+      "kicker": "",
+      "title": "Masalah yang kami lihat",
+      "text": "",
+      "items": [
+        "Produk bagus, tapi hanya dijual di satu toko",
+        "Biaya buka cabang terlalu besar",
+        "Reseller butuh skema yang jelas dan adil"
+      ],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "two-column",
+      "kicker": "",
+      "title": "Yang kami tawarkan",
+      "text": "",
+      "items": [],
+      "cols": [
+        {
+          "title": "Untuk reseller",
+          "text": "Harga khusus, materi promosi siap pakai, dan stok titip tanpa modal di depan."
+        },
+        {
+          "title": "Untuk kami",
+          "text": "Jangkauan lebih luas, data penjualan per lokasi, dan nama produk makin dikenal."
+        }
+      ],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "stat",
+      "kicker": "",
+      "title": "Target tahun pertama",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "25",
+      "label": "Titik jual baru di tiga kota",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "chart",
+      "kicker": "",
+      "title": "Proyeksi penjualan (ribu unit)",
+      "text": "",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [
+        "Q1",
+        "Q2",
+        "Q3",
+        "Q4"
+      ],
+      "values": [
+        4,
+        7,
+        11,
+        16
+      ],
+      "by": "",
+      "buttons": []
+    },
+    {
+      "type": "closing",
+      "kicker": "",
+      "title": "Mari mulai uji coba",
+      "text": "Tiga bulan pertama tanpa biaya pendaftaran.",
+      "items": [],
+      "cols": [],
+      "value": "",
+      "label": "",
+      "tag": "",
+      "labels": [],
+      "values": [],
+      "by": "",
+      "buttons": [
+        "Hubungi kami"
+      ]
+    }
+  ],
+  "voice": {
+    "tone": "",
+    "language": "Indonesia santai",
+    "samples": []
+  },
+  "layout_rules": [],
+  "do": [],
+  "dont": [],
+  "source": "prompt",
+  "hasRef": false,
+  "model": "",
+  "createdAt": "2026-12-08T04:26:18.530Z",
+  "updatedAt": "2026-12-08T04:26:18.530Z",
+  "ownerId": null,
+  "sample": true
+}

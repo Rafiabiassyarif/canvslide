@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CanvSlide — Bikin Theme Skill dari Desainmu</title>
+  <meta name="description" content="Upload screenshot desainmu. CanvSlide membaca warna, font, sudut, dan bayangannya, lalu membungkusnya jadi theme skill siap pakai plus panduan Brand Kit.">
+  <meta name="theme-color" content="#0c0c0d">
+  <link rel="icon" href="/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/css/site.css">
+  <style>
+    :root {
+      --bk: #0c0c0d; --cream: #f4f3ee; --white: #ffffff; --ink: #111111; --soft: rgba(17, 17, 17, .62);
+      --lime: #dcf47c; --blue: #2350f5; --lav: #cdc6f6; --green: #19a463;
+      --line: 1px solid #111; --r: 22px;
+      --disp: 'Oswald', 'Arial Narrow', sans-serif;
+      --ease: cubic-bezier(.16, 1, .3, 1); --spring: cubic-bezier(.3, 1.5, .5, 1);
+      --acc: #8b4a2b;
+    }
+    body.lp { background: var(--cream); background-image: none; color: var(--ink); font-family: var(--jakarta); }
+    .lp main { padding: 0; display: grid; gap: 0; overflow-x: clip; }
+    .lp ::selection { background: var(--lime); color: var(--ink); }
+    .lp h1, .lp h2, .lp h3 { font-family: var(--disp); font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
+
+    /* Satu lembar krem menyambung dari navbar sampai footer, tanpa bingkai hitam */
+    .blk { position: relative; background: var(--cream); overflow: hidden; }
+    .lp .blk { border-radius: 0; }
+    .wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+
+    /* Intro: kamera mundur di atas latar biru, lalu zoom masuk ke hero */
+    body.lp { animation: bgIn 1.5s .1s cubic-bezier(.7, 0, .2, 1) both; }
+    @keyframes bgIn { 0%, 35% { background-color: var(--blue); } 100% { background-color: var(--cream); } }
+    .lp .nav { animation: navIn .7s 1s var(--ease) both; }
+    @keyframes navIn { from { opacity: 0; transform: translateY(-14px); } }
+    .hero { transform-origin: 50% 30%; animation: camIn 1.5s .1s cubic-bezier(.7, 0, .2, 1) both; }
+    @keyframes camIn { 0%, 30% { transform: scale(.62) translateY(6%); border-radius: 34px; box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .5); } }
+    .ghost { position: fixed; z-index: 0; border-radius: 18px; pointer-events: none; animation: ghostOut 1.5s .1s cubic-bezier(.7, 0, .2, 1) both; }
+    @keyframes ghostOut { 0%, 30% { opacity: 1; transform: none; } 100% { opacity: 0; transform: scale(1.7); } }
+    .lp main { position: relative; z-index: 1; }
+
+    /* Kartu membesar saat masuk layar (efek kamera mendekat) */
+    @supports (animation-timeline: view()) {
+      .zoom { animation: zoomIn linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+      @keyframes zoomIn { from { transform: scale(.9); border-radius: 40px; opacity: .4; } }
+    }
+
+    /* ---------- Nav: dua pulau krem mengambang di atas latar hitam ---------- */
+    .lp .nav { padding: 12px 0; }
+    .lp .nav .container { width: calc(100% - 24px); height: auto; padding: 0; gap: 10px; background: none; border-radius: 0; box-shadow: none; justify-content: space-between; }
+    .lp .brand, .lp .nav-links { height: 58px; border-radius: 999px; background: var(--cream); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); transition: box-shadow .35s, transform .45s var(--spring); }
+    .lp .nav.is-stuck .brand, .lp .nav.is-stuck .nav-links { box-shadow: 0 0 0 1.5px var(--ink), 0 18px 34px -16px rgba(0, 0, 0, .65); }
+    .lp .brand { padding: 6px 20px 6px 6px; gap: 12px; }
+    .lp .brand img { height: 46px; padding: 4px 10px; background: #fff; box-shadow: 0 0 0 1.5px var(--ink); }
+    .lp .brand b { font-size: 21px; white-space: nowrap; }
+    .lp .brand b span { display: inline-block; margin-left: 2px; padding: 0 7px; border-radius: 8px; color: var(--ink); background: var(--lime); box-shadow: 0 0 0 1.5px var(--ink); rotate: -3deg; transition: rotate .45s var(--spring); }
+    .lp .brand:hover b span { rotate: 3deg; }
+    .lp .brand:hover { transform: translateY(-1px); }
+
+    .lp .nav-links { position: relative; padding: 6px; gap: 2px; background: var(--cream); }
+    .lp .nav-links > * { position: relative; z-index: 1; }
+    .lp .nav-links a, .lp .nav-links .nav-out { color: var(--ink); font-size: 15px; padding: 11px 18px; background: none; }
+    .lp .nav-links a:hover, .lp .nav-links .nav-out:hover { color: var(--ink); background: none; }
+    /* pita lime yang meluncur ke link yang di-hover / bagian yang sedang dibaca */
+    .lp .nav-links > .nav-ind { position: absolute; z-index: 0; top: 6px; bottom: 6px; left: 0; width: var(--w, 0); transform: translateX(var(--x, 0)); border-radius: 999px; background: var(--lime); box-shadow: inset 0 0 0 1.5px var(--ink); opacity: 0; pointer-events: none; transition: transform .55s var(--spring), width .55s var(--spring), opacity .25s; }
+    /* progres baca halaman, garis tipis di dasar pulau link */
+    .lp .nav-links::after { content: ''; position: absolute; left: 26px; right: 26px; bottom: -1px; height: 3px; border-radius: 3px; background: var(--blue); transform: scaleX(var(--p, 0)); transform-origin: left; }
+
+    .lp .nav-links .btn { display: inline-flex; align-items: center; gap: 12px; height: 46px; margin-left: 6px; padding: 0 5px 0 20px; border: 0; color: #fff; background: var(--ink); box-shadow: none; font: 700 15px var(--jakarta); }
+    .lp .nav-links .btn:hover { color: #fff; background: var(--ink); box-shadow: 0 10px 20px -12px rgba(0, 0, 0, .7); transform: translateY(-1px); }
+    .lp .nav-cta .arr { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; color: var(--ink); background: var(--lime); rotate: -45deg; transition: rotate .45s var(--spring), scale .45s var(--spring); }
+    .lp .nav-cta .arr svg { width: 18px; height: 18px; }
+    .lp .nav-cta:hover .arr { rotate: 0deg; scale: 1.08; }
+    .lp .nav-links .user-chip { color: var(--ink); background: rgba(17, 17, 17, .06); }
+    .lp .nav-links .user-chip[aria-current='page'] { color: var(--ink); background: var(--lav); box-shadow: inset 0 0 0 1.5px var(--ink); }
+    .lp .user-chip i { background: var(--lav); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+    @media (max-width: 760px) {
+      .lp .nav { padding: 8px 0; }
+      .lp .nav .container { width: calc(100% - 16px); }
+      .lp .brand { height: 52px; padding-right: 16px; gap: 10px; }
+      .lp .brand img { height: 40px; }
+      .lp .brand b { font-size: 18px; }
+      .lp .nav-toggle { width: 52px; height: 52px; background: var(--cream); color: var(--ink); box-shadow: 0 0 0 1.5px var(--ink); }
+      .lp .nav-links { position: absolute; height: auto; padding: 10px; border-radius: 22px; }
+      .lp .nav-links::after, .lp .nav-links > .nav-ind { display: none; }
+      .lp .nav-links a, .lp .nav-links .nav-out { padding: 13px 16px; font-size: 16px; }
+      .lp .nav-links a:hover { background: rgba(17, 17, 17, .06); }
+      .lp .nav-links .btn { height: 54px; margin: 6px 0 0; justify-content: space-between; padding-left: 22px; }
+      .lp .nav-links .btn:hover { background: var(--ink); }
+    }
+
+    /* ---------- Tombol ---------- */
+    .pbtn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 26px; border-radius: 999px; border: 0; text-decoration: none; font: 700 15.5px var(--jakarta); cursor: pointer; transition: transform .25s var(--spring), background .2s; }
+    .pbtn svg { width: 17px; height: 17px; transition: transform .25s var(--ease); }
+    .pbtn:hover { transform: translateY(-2px); }
+    .pbtn:hover svg { transform: translateX(3px); }
+    .pbtn.blue { background: var(--blue); color: #fff; }
+    .pbtn.dark { background: var(--ink); color: #fff; }
+    .pbtn.sm { padding: 11px 18px; font-size: 14px; }
+    .tlink { font-weight: 700; color: var(--ink); text-decoration: underline; text-underline-offset: 5px; text-decoration-thickness: 2px; }
+
+    /* Kartu UI melayang: putih, garis tipis hitam */
+    .ui { position: absolute; z-index: 4; background: var(--white); border: var(--line); border-radius: 14px; padding: 12px 14px; font-size: 13px; box-shadow: 0 18px 30px -22px rgba(0, 0, 0, .45); }
+    .ui.lav { background: var(--lav); }
+    .ui.lime { background: var(--lime); }
+    .ui small { display: block; font-size: 11.5px; color: var(--soft); font-weight: 600; }
+    .ui b { display: block; font-size: 14.5px; font-weight: 800; line-height: 1.2; }
+    .tile { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 11px; background: var(--ink); color: #fff; }
+    .tile svg { width: 20px; height: 20px; }
+    .tile.lime { background: var(--lime); color: var(--ink); border: var(--line); }
+    .row { display: flex; align-items: center; gap: 11px; }
+    .bob { animation: bob 6s ease-in-out infinite; animation-delay: var(--bd, 0s); }
+    @keyframes bob { 50% { translate: 0 -8px; } }
+
+    /* ---------- Hero ---------- */
+    .hero { padding: 56px 0 44px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.02fr); gap: 32px; align-items: center; }
+    .hero h1 { font-size: clamp(56px, 7.2vw, 116px); line-height: .9; margin: 0; font-weight: 600; }
+    /* padding bawah supaya ekor huruf (j, p, g) tidak terpotong overflow; margin negatif menjaga jarak baris */
+    .hero h1 .ln { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
+    .hero h1 .ln > span { display: inline-block; animation: lineUp 1s var(--ease) both; animation-delay: calc(var(--i) * 100ms + 80ms); }
+    @keyframes lineUp { from { transform: translateY(130%); } }
+    .lead { font-size: clamp(16px, 1.4vw, 18px); line-height: 1.6; color: var(--soft); max-width: 30em; margin: 24px 0 0; animation: fadeIn .8s .4s var(--ease) both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } }
+    .hero-act { display: flex; align-items: center; flex-wrap: wrap; gap: 14px 24px; margin-top: 30px; animation: fadeIn .8s .5s var(--ease) both; }
+
+    /* Chip tema berbentuk pil */
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 34px; animation: fadeIn .8s .6s var(--ease) both; }
+    .tchip { position: relative; display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px 8px 8px; border: var(--line); border-radius: 999px; background: var(--white); color: var(--ink); font: 700 13.5px var(--jakarta); cursor: pointer; overflow: hidden; transition: background .25s, color .25s, transform .25s var(--spring); }
+    .tchip:hover { transform: translateY(-2px); }
+    .tchip .dots { display: flex; }
+    .tchip .dots i { width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(0, 0, 0, .35); }
+    .tchip .dots i + i { margin-left: -6px; }
+    .tchip[aria-pressed='true'] { background: var(--ink); color: #fff; }
+    .tchip[aria-pressed='true'] .dots i { border-color: rgba(255, 255, 255, .6); }
+    .tchip .prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--lime); transform: scaleX(0); transform-origin: left; }
+    .tchip[aria-pressed='true'] .prog { animation: prog var(--dur, 5s) linear forwards; }
+    .chips.paused .prog { animation-play-state: paused !important; }
+    @keyframes prog { to { transform: scaleX(1); } }
+
+    /* Panggung visual hero */
+    .stage { position: relative; width: 100%; max-width: 640px; margin-left: auto; aspect-ratio: 1 / 1.02; }
+    .stage .disc { position: absolute; left: 14%; top: 8%; width: 74%; aspect-ratio: 1; border-radius: 50%; background: var(--lav); animation: discIn 1.1s .2s var(--ease) both; }
+    @keyframes discIn { from { transform: scale(.6); opacity: 0; } }
+    .shot { position: absolute; border: var(--line); border-radius: 18px; overflow: hidden; background: #fff; box-shadow: 0 30px 50px -30px rgba(0, 0, 0, .55); }
+    .shot .cs-slide, .shot .cs-post { border-radius: 0; }
+    .shot .wipe { position: absolute; inset: 0; z-index: 3; background: var(--ink); clip-path: inset(0 100% 0 0); }
+    /* s1 = slide presentasi 16:9, s2 = post 1:1 menumpang di sudut kanan bawahnya */
+    .shot.s1 { left: 0; top: 22%; width: 92%; z-index: 2; rotate: -2deg; animation: shotIn 1s .3s var(--spring) both; }
+    .shot.s2 { right: -3%; bottom: -2%; width: 27%; z-index: 3; rotate: 4deg; animation: shotIn 1s .45s var(--spring) both; }
+    @keyframes shotIn { from { opacity: 0; transform: translateY(40px) scale(.92); } }
+    /* ---------- Karakter (Warga Semut aisemut.org, _tools/ants/render.html) ---------- */
+    .peep { position: absolute; transform-origin: 50% 100%; }
+    .peep img { display: block; width: 100%; height: auto; user-select: none; -webkit-user-drag: none; transform-origin: 50% 92%; animation: sway 5.5s ease-in-out infinite; animation-delay: var(--sd, 0s); }
+    @keyframes sway { 0%, 100% { rotate: -2deg; } 50% { rotate: 2.5deg; translate: 0 -2%; } }
+    .peep.jump img { animation: jump .6s var(--spring); }
+    @keyframes jump { 35% { translate: 0 -10%; rotate: -5deg; } }
+    .stage .p-sari { left: -4%; bottom: -1%; width: 38%; z-index: 5; cursor: pointer; animation: riseIn 1s 1.1s var(--spring) both; }
+    .stage .p-dimas { right: 10%; top: -5%; width: 28%; z-index: 1; cursor: pointer; animation: riseIn 1s 1.5s var(--spring) both; }
+    .stage .p-dimas img { animation: peek 8s 3s ease-in-out infinite; }
+    @keyframes riseIn { from { transform: translateY(70%); opacity: 0; } }
+    @keyframes peek { 0%, 100% { translate: 0 0; rotate: 0deg; } 20% { rotate: 7deg; } 40% { rotate: -5deg; } 52%, 60% { translate: 0 42%; rotate: 0deg; } 70% { translate: 0 0; } }
+    /* Balon kata bergaya komik */
+    .bub { position: absolute; z-index: 7; max-width: 210px; padding: 10px 14px; background: #fff; border: 2px solid var(--ink); border-radius: 18px; font: 700 14px/1.3 var(--jakarta); box-shadow: 4px 4px 0 var(--ink); transform-origin: var(--to, 16% 120%); transition: scale .5s var(--spring), opacity .2s; }
+    .bub::after { content: ''; position: absolute; bottom: -9px; left: 24px; width: 14px; height: 14px; background: #fff; border: solid var(--ink); border-width: 0 2px 2px 0; rotate: 45deg; }
+    .bub.off { scale: .2; opacity: 0; }
+    .stage .b-sari { left: 32%; bottom: 9%; --to: -6% 70%; animation: popIn .6s 1.9s var(--spring) both; }
+    .stage .b-sari::after { left: -9px; bottom: 16px; border-width: 0 0 2px 2px; }
+    .stage .b-dimas { right: 34%; top: 4%; --to: 84% 120%; background: var(--lime); }
+    .stage .b-dimas::after { left: auto; right: 30%; background: var(--lime); }
+    /* Stiker bintang berputar */
+    .stk { position: absolute; z-index: 6; width: 54px; color: var(--ink); animation: spin 9s linear infinite; }
+    .stk svg { width: 100%; height: 100%; display: block; }
+    @keyframes spin { to { rotate: 360deg; } }
+    /* Coretan stabilo di judul */
+    .hero h1 .mk { position: relative; z-index: 0; display: inline-block; }
+    .hero h1 .mk::before { content: ''; position: absolute; z-index: -1; left: -.06em; right: -.1em; bottom: .08em; height: .44em; border-radius: 8px; background: var(--lime); rotate: -1.5deg; transform-origin: left; animation: mark .9s 1.4s var(--ease) both; }
+    @keyframes mark { from { transform: scaleX(0); } }
+
+    /* ---------- Kartu "buat siapa" ---------- */
+    .ppl { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 54px; }
+    .pc { position: relative; height: 440px; border-radius: 20px; overflow: hidden; background: var(--bg); border: var(--line); padding: 24px; cursor: pointer; }
+    .pc.dk { color: #fff; }
+    .pc-k { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 12px var(--jakarta); letter-spacing: .08em; text-transform: uppercase; }
+    .pc.dk .pc-k { background: #fff; color: var(--ink); }
+    .pc h3 { font-size: clamp(28px, 2.4vw, 36px); line-height: 1; margin: 14px 0 0; }
+    .pc p { margin: 10px 0 0; font-size: 14.5px; line-height: 1.5; opacity: .8; }
+    .pc .peep { left: 8%; right: 8%; bottom: -2px; }
+    .pc .peep img { animation-play-state: paused; }
+    .pc.rv .peep { transform: translateY(105%); transition: transform 1s var(--spring); transition-delay: calc(var(--d, 0) * 120ms + 300ms); }
+    .pc.rv.in .peep { transform: none; }
+    .pc:hover .peep img { animation-play-state: running; }
+    .pc .pop-b { position: absolute; z-index: 3; right: 16px; top: 46%; max-width: 70%; font-size: 13px; scale: 0; transition: scale .45s var(--spring); --to: 80% 120%; }
+    .pc .pop-b::after { left: auto; right: 26px; }
+    .pc:hover .pop-b, .pc:focus-visible .pop-b { scale: 1; }
+
+    /* Kerumunan yang mengintip di CTA */
+    .cta { padding-bottom: 0 !important; }
+    .crowd { display: flex; justify-content: center; align-items: flex-end; gap: 0; margin-top: 50px; }
+    .crowd .peep { position: relative; width: min(210px, 24%); margin: 0 -1.5%; cursor: pointer; transform: translateY(100%); transition: transform 1s var(--spring); transition-delay: calc(var(--k) * 110ms + 200ms); }
+    .crowd.in .peep { transform: none; }
+    .crowd .peep:nth-child(2), .crowd .peep:nth-child(3) { width: min(240px, 27%); }
+    @keyframes popIn { from { opacity: 0; transform: scale(.7) rotate(-4deg); } }
+    .pop { animation: repop .5s var(--spring); }
+    @keyframes repop { 0% { transform: scale(.92); } }
+
+
+    /* ---------- Label + judul section ---------- */
+    .sec { padding: 90px 0 96px; }
+    .label { display: table; margin: 0 auto; padding: 8px 16px; border-radius: 999px; background: var(--ink); color: #fff; font: 700 12px var(--jakarta); letter-spacing: .14em; text-transform: uppercase; }
+    .sec h2 { text-align: center; font-size: clamp(40px, 5.6vw, 84px); line-height: .95; margin: 20px auto 0; max-width: 12em; }
+    .sec .sub { text-align: center; margin: 18px auto 0; max-width: 34em; color: var(--soft); font-size: 17px; }
+    .rv { opacity: 0; transform: translateY(26px); transition: opacity .8s var(--ease), transform .9s var(--ease); transition-delay: calc(var(--d, 0) * 90ms); }
+    .rv.in { opacity: 1; transform: none; }
+    .code .l { animation: lineIn .45s var(--ease) both; animation-delay: calc(var(--n, 0) * 22ms); }
+    @keyframes lineIn { from { opacity: 0; transform: translateX(-10px); } }
+    .code .l:hover { background: rgba(255, 255, 255, .05); }
+
+    /* ---------- Cara kerja: satu panggung yang memerankan langkah aktif ----------
+       Tiap elemen panggung punya posisi per langkah (--fx, --fy, --fs, --fr, --fo); data-s di .fl-stage
+       memilih langkahnya, transisi yang memindahkan. Animasi kecil (cursor, scan, isi zip) diulang
+       otomatis karena selector-nya baru cocok saat langkahnya aktif. */
+    .flow { margin-top: 54px; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr); gap: 28px; align-items: center; }
+    .fl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+    .fl-step { position: relative; width: 100%; display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border: var(--line); border-radius: 18px; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer; overflow: hidden; border-color: rgba(17, 17, 17, .18); transition: background-color .4s, border-color .4s, box-shadow .4s var(--ease), transform .4s var(--ease); }
+    .fl-step:hover { border-color: var(--ink); }
+    .fl-step[aria-pressed="true"] { background: var(--white); border-color: var(--ink); box-shadow: 5px 5px 0 var(--ink); transform: translate(-3px, -3px); }
+    .fl-step .n { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; border: var(--line); font: 600 15px var(--disp); transition: background-color .4s; }
+    .fl-step[aria-pressed="true"] .n { background: var(--lime); }
+    .fl-step .tx { display: grid; min-width: 0; padding-top: 2px; }
+    .fl-step b { font: 600 clamp(22px, 2.2vw, 30px)/1.05 var(--disp); }
+    .fl-step .d { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .5s var(--ease); }
+    .fl-step .d > span { overflow: hidden; font-size: 15px; line-height: 1.5; color: var(--soft); }
+    .fl-step[aria-pressed="true"] .d { grid-template-rows: 1fr; }
+    .fl-step[aria-pressed="true"] .d > span { padding-top: 6px; }
+    .fl-step .pr { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: left; }
+    .flow.play .fl-step[aria-pressed="true"] .pr { animation: flFill var(--step, 4200ms) linear both; }
+    .flow.hold .fl-step .pr { animation-play-state: paused; }
+    @keyframes flFill { to { transform: scaleX(1); } }
+    .fl-cta { display: flex; justify-content: center; margin-top: 38px; }
+
+    .fl-stage { position: relative; container-type: inline-size; aspect-ratio: 5 / 4; border: var(--line); border-radius: 24px; overflow: hidden; background: var(--white) radial-gradient(rgba(17, 17, 17, .14) 1px, transparent 1.4px) 0 0 / 18px 18px; }
+    .fl-stage > * { position: absolute; left: var(--fx); top: var(--fy); opacity: var(--fo, 1); transform: translate(-50%, -50%) scale(var(--fs, 1)) rotate(var(--fr, 0deg)); transition: left .9s var(--ease), top .9s var(--ease), opacity .5s var(--ease), transform .9s var(--spring); }
+    .fl-stage .pic .cs-post, .fl-stage .pic .cs-slide { border-radius: 0; }
+
+    /* 01: jendela unggah; kursor membawa gambar masuk, zona menyala, file terunggah lalu "Siap" */
+    @property --pct { syntax: '<integer>'; inherits: false; initial-value: 0; }
+    .fl-drop { --fx: 50%; --fy: 50%; width: 62cqw; height: 55cqw; display: grid; grid-template-rows: 6cqw 36cqw 13cqw; border: var(--line); border-radius: 2.6cqw; background: #fff; box-shadow: 1.2cqw 1.2cqw 0 var(--ink); overflow: hidden; }
+    .fl-stage:not([data-s="0"]) .fl-drop { --fo: 0; --fs: .9; --fy: 54%; }
+    .fl-drop .bar { display: flex; align-items: center; gap: .9cqw; padding: 0 2.2cqw; border-bottom: var(--line); font: 600 1.9cqw var(--mono); color: var(--soft); }
+    .fl-drop .bar i { width: 1.4cqw; height: 1.4cqw; border-radius: 50%; border: 1.5px solid var(--ink); }
+    .fl-drop .bar i:first-child { background: var(--lime); }
+    .fl-drop .bar span { margin-left: auto; }
+    .fl-drop .zone { margin: 1.6cqw 2cqw 0; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 2cqw; border: 2px dashed rgba(17, 17, 17, .3); border-radius: 2cqw; background: rgba(220, 244, 124, .18); font: 600 2.2cqw var(--jakarta); color: var(--soft); }
+    .fl-drop .zone span { display: flex; align-items: center; gap: 1cqw; }
+    .fl-drop .zone svg { width: 2.8cqw; height: 2.8cqw; }
+    [data-s="0"] .fl-drop .zone { animation: flZone 1.6s .45s var(--ease) both; }
+    @keyframes flZone { 40%, 62% { border-color: var(--ink); border-style: solid; background: rgba(220, 244, 124, .65); transform: scale(1.02); } }
+    .fl-drop .file { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1.6cqw; padding: 0 2.4cqw; }
+    .fl-drop .file > svg { width: 4cqw; height: 4cqw; }
+    .fl-drop .meta { display: grid; gap: .8cqw; min-width: 0; }
+    .fl-drop .meta b { font: 600 2cqw var(--mono); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .fl-drop .pg { height: 1.3cqw; border: 1.5px solid var(--ink); border-radius: 2cqw; overflow: hidden; }
+    .fl-drop .pg i { display: block; height: 100%; background: var(--blue); transform: scaleX(0); transform-origin: left; }
+    .fl-drop .st { display: grid; justify-items: end; min-width: 10cqw; }
+    .fl-drop .st > * { grid-area: 1 / 1; }
+    .fl-drop .pct { font: 600 2cqw var(--mono); font-style: normal; }
+    .fl-drop .pct::after { counter-reset: p var(--pct); content: counter(p) '%'; }
+    .fl-drop .ok { padding: .5cqw 1.4cqw; border: 1.5px solid var(--ink); border-radius: 99px; background: var(--lime); font: 700 1.9cqw var(--jakarta); opacity: 0; }
+    [data-s="0"] .fl-drop .pg i { animation: flUp 1.4s 1.3s var(--ease) both; }
+    [data-s="0"] .fl-drop .pct { animation: flPct 1.4s 1.3s var(--ease) both, flOut .2s 2.75s both; }
+    [data-s="0"] .fl-drop .ok { animation: flOk .5s 2.8s var(--spring) both; }
+    @keyframes flOk { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+    @keyframes flUp { to { transform: scaleX(1); } }
+    @keyframes flPct { from { --pct: 0; } to { --pct: 100; } }
+    @keyframes flOut { to { opacity: 0; } }
+    .fl-shot { --fx: 50%; --fy: 47%; --fr: -3deg; width: 28cqw; border: var(--line); border-radius: 1.6cqw; overflow: hidden; background: #fff; box-shadow: 1cqw 1cqw 0 var(--ink); }
+    [data-s="0"] .fl-shot { --fy: 46%; --fs: .74; animation: flDrop 1s .15s var(--ease) both, flLand .45s 1.15s var(--spring); }
+    @keyframes flDrop { from { left: 94%; top: 2%; transform: translate(-50%, -50%) scale(.9) rotate(10deg); } }
+    @keyframes flLand { 40% { transform: translate(-50%, -50%) scale(.8, .68) rotate(-3deg); } }
+    /* kursor memegang sudut gambar, lalu melepas dan pergi */
+    .fl-cur { --fx: 60%; --fy: 56%; width: 5cqw; height: 5cqw; --fo: 0; filter: drop-shadow(.4cqw .4cqw 0 rgba(17, 17, 17, .25)); }
+    [data-s="0"] .fl-cur { animation: flCur 1s .15s var(--ease) both, flCurOut .6s 1.3s var(--ease) forwards; }
+    @keyframes flCur { from { left: 104%; top: 12%; opacity: 1; } to { left: 60%; top: 56%; opacity: 1; } }
+    @keyframes flCurOut { from { left: 60%; top: 56%; opacity: 1; } to { left: 76%; top: 82%; opacity: 0; } }
+
+    [data-s="1"] .fl-shot { --fx: 27%; --fy: 50%; --fr: -4deg; }
+    .fl-shot .scan { position: absolute; left: 0; right: 0; top: 0; height: 22%; background: linear-gradient(transparent, rgba(35, 80, 245, .35)); border-bottom: 2px solid var(--blue); opacity: 0; }
+    [data-s="1"] .fl-shot .scan { animation: flScan 1.6s .4s ease-in-out 2 both; }
+    @keyframes flScan { 0% { top: -22%; opacity: 1; } 100% { top: 100%; opacity: 1; } }
+    .fl-bits { left: 0; top: 0; width: 100%; height: 100%; transform: none; transition: none; pointer-events: none; }
+    .fl-bits > * { position: absolute; left: var(--bx, 27%); top: var(--by, 50%); width: 7.5cqw; height: 7.5cqw; border-radius: 50%; border: var(--line); opacity: 0; transform: translate(-50%, -50%) scale(.3); transition: left .8s var(--ease), top .8s var(--ease), opacity .4s, transform .8s var(--spring), background-color .6s; transition-delay: calc(var(--k) * 70ms); }
+    [data-s="1"] .fl-bits > * { opacity: 1; transform: translate(-50%, -50%); transition-delay: calc(.7s + var(--k) * 90ms); }
+    [data-s="1"] .fl-bits > i { --by: 30%; --bx: calc(56% + var(--k) * 8.4%); }
+    .fl-bits .aa, .fl-bits .shp { display: grid; place-items: center; width: 17cqw; height: 15cqw; border-radius: 2cqw; background: var(--lav); font: 600 7cqw/1 var(--fd, var(--disp)); }
+    [data-s="1"] .fl-bits .aa { --bx: 63%; --by: 62%; transform: translate(-50%, -50%) rotate(-4deg); }
+    .fl-bits .shp { background: #fff; }
+    .fl-bits .shp::after { content: ''; width: 9cqw; height: 7cqw; background: var(--acc); border: var(--k-ol, 2px) solid var(--ink); border-radius: var(--k-r, 10px); box-shadow: var(--k-sh, none); transition: background-color .6s; }
+    [data-s="1"] .fl-bits .shp { --bx: 83%; --by: 62%; transform: translate(-50%, -50%) rotate(4deg); }
+    /* 03: semua masuk ke zip, isinya muncul satu-satu */
+    [data-s="2"] .fl-shot { --fx: 50%; --fy: 46%; --fs: .2; --fo: 0; --fr: 0deg; }
+    [data-s="2"] .fl-bits > * { --bx: 50%; --by: 40%; opacity: 0; transform: translate(-50%, -50%) scale(.2); }
+    .fl-zip { --fx: 50%; --fy: 52%; --fs: .6; --fo: 0; width: 44cqw; border: var(--line); border-radius: 2.4cqw; background: var(--ink); color: #fff; box-shadow: 1.2cqw 1.2cqw 0 var(--lime); overflow: hidden; }
+    [data-s="2"] .fl-zip { --fs: 1; --fo: 1; transition-delay: .35s; }
+    [data-s="3"] .fl-zip { --fx: 21%; --fy: 50%; --fs: .62; --fo: 1; --fr: -4deg; }
+    .fl-zip .hd { display: flex; align-items: center; gap: 1.6cqw; padding: 2.2cqw 2.6cqw; border-bottom: 1px solid rgba(255, 255, 255, .2); font: 600 2.4cqw var(--mono); }
+    .fl-zip .hd b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; background: var(--lime); color: var(--ink); border-radius: 99px; padding: .5cqw 1.6cqw; }
+    .fl-zip .zz { flex: none; width: 2cqw; height: 5cqw; background: repeating-linear-gradient(#fff 0 .5cqw, transparent .5cqw 1cqw); }
+    .fl-zip .ls { padding: 1.4cqw 1.6cqw 2cqw; display: grid; gap: .6cqw; font: 600 2.6cqw var(--mono); }
+    .fl-zip .ls div { display: flex; align-items: center; gap: 1.4cqw; padding: .9cqw 1.2cqw; border-radius: 1.2cqw; }
+    .fl-zip .ls svg { width: 2.8cqw; height: 2.8cqw; flex: none; }
+    [data-s="2"] .fl-zip .ls div { animation: flLine .5s var(--spring) both; animation-delay: calc(.9s + var(--k) * 220ms); }
+    @keyframes flLine { from { opacity: 0; transform: translateX(-3cqw); background: rgba(220, 244, 124, .35); } 60% { background: rgba(220, 244, 124, .35); } }
+    /* 04: zip dipasang, diminta konten baru, jawaban tetap bergaya sama */
+    .fl-chat { --fx: 64%; --fy: 50%; --fo: 0; --fs: .9; width: 52cqw; padding: 2.4cqw; border: var(--line); border-radius: 2.6cqw; background: #fff; box-shadow: 1cqw 1cqw 0 var(--ink); display: grid; gap: 2cqw; }
+    [data-s="3"] .fl-chat { --fo: 1; --fs: 1; transition-delay: .25s; }
+    .fl-chat .q { justify-self: end; max-width: 88%; padding: 1.6cqw 2cqw; border-radius: 2cqw 2cqw .6cqw 2cqw; background: var(--ink); color: #fff; font: 600 2.5cqw/1.35 var(--jakarta); }
+    .fl-chat .a { display: flex; gap: 1.6cqw; align-items: flex-start; }
+    .fl-chat .tile { width: 5cqw; height: 5cqw; border-radius: 1.4cqw; font: 800 2.4cqw var(--jakarta); }
+    .fl-chat .pic { flex: 1; border: var(--line); border-radius: 1.4cqw; overflow: hidden; }
+    [data-s="3"] .fl-chat .q { animation: flPop .5s .6s var(--spring) both; }
+    [data-s="3"] .fl-chat .a { animation: flPop .6s 1.4s var(--spring) both; }
+    @keyframes flPop { from { opacity: 0; transform: translateY(2cqw) scale(.9); } }
+    [data-s="3"] .fl-shot, [data-s="3"] .fl-bits > * { --fo: 0; opacity: 0; }
+
+    /* ---------- Marquee ---------- */
+    .mq { padding: 30px 0; display: grid; gap: 12px; }
+    .mq-row { display: flex; width: max-content; gap: 12px; animation: slide 38s linear infinite; }
+    .mq-row.rev { animation-direction: reverse; animation-duration: 44s; }
+    .mq:hover .mq-row { animation-play-state: paused; }
+    @keyframes slide { to { transform: translateX(calc(-50% - 6px)); } }
+    .mq-row span { flex: none; display: inline-flex; align-items: center; gap: 12px; height: 78px; padding: 0 32px; border: var(--line); border-radius: 999px; background: var(--white); font: 600 clamp(26px, 3vw, 40px) var(--disp); white-space: nowrap; }
+    .mq-row span.hl { background: var(--lime); }
+    .mq-row span.lv { background: var(--lav); }
+    .mq-row span.sw { padding: 0 10px; gap: 0; }
+    .mq-row span.sw i { width: 58px; height: 58px; border-radius: 50%; border: var(--line); }
+    .mq-row span.sw i + i { margin-left: -14px; }
+
+    /* ---------- Isi zip: zip terbuka di atas, isinya terbang keluar dan menunjuk ke contoh slide ----------
+       .open = isi sudah keluar; dilepas sebentar saat tema berganti supaya isinya masuk lagi lalu keluar baru. */
+    .unz { position: relative; margin-top: 50px; container-type: inline-size; aspect-ratio: 16 / 9; border: var(--line); border-radius: 24px; overflow: hidden; color: var(--k-ink); background: var(--k-bg) radial-gradient(color-mix(in srgb, var(--k-ink) 16%, transparent) 1px, transparent 1.4px) 0 0 / 20px 20px; transition: background-color .6s, color .6s; }
+    .unz > * { position: absolute; left: var(--ux); top: var(--uy); transform: translate(-50%, -50%) scale(var(--us, 1)) rotate(var(--ut, 0deg)); }
+    .uz-zip { --ux: 50%; --uy: 9%; z-index: 3; display: flex; align-items: center; gap: 1cqw; padding: .7cqw 1.4cqw .7cqw .8cqw; border: var(--line); border-radius: 99px; background: var(--lime); color: var(--ink); box-shadow: .4cqw .4cqw 0 var(--ink); font: 700 max(11px, 1.25cqw) var(--mono); white-space: nowrap; }
+    .uz-zip .zz { position: relative; width: 6cqw; height: 2.2cqw; border-radius: 99px; background: var(--ink); overflow: hidden; }
+    .uz-zip .zz::before { content: ''; position: absolute; inset: .55cqw .5cqw; background: repeating-linear-gradient(90deg, #fff 0 .35cqw, transparent .35cqw .7cqw); opacity: .8; }
+    .uz-zip .zz::after { content: ''; position: absolute; top: .3cqw; left: .3cqw; width: 1.6cqw; height: 1.6cqw; border-radius: 50%; background: var(--lime); border: 2px solid #fff; transition: left .5s var(--ease); }
+    .unz.in.open .uz-zip .zz::after { left: calc(100% - 1.9cqw); }
+    /* isi: posisi akhir per elemen; saat tertutup semua mengecil ke titik zip */
+    .uz-prev, .uz-f { --us: .15; opacity: 0; left: 50%; top: 9%; transition: left .4s var(--ease), top .4s var(--ease), opacity .3s, transform .4s var(--ease); }
+    .unz.in.open .uz-prev, .unz.in.open .uz-f { --us: 1; opacity: 1; left: var(--ux); top: var(--uy); transition: left .9s var(--ease), top .9s var(--ease), opacity .4s, transform .9s var(--spring); transition-delay: calc(.45s + var(--k, 0) * 120ms); }
+    .uz-prev { --ux: 50%; --uy: 56%; --k: 0; width: 44%; z-index: 1; }
+    .uz-prev .ps { border: var(--line); border-radius: 1.2cqw; overflow: hidden; box-shadow: .8cqw .8cqw 0 var(--ink); }
+    .uz-prev .cs-slide { border-radius: 0; }
+    .uz-prev em, .uz-f em { display: block; margin-bottom: .7cqw; font: 600 max(10px, 1.05cqw) var(--mono); font-style: normal; opacity: .65; }
+    .uz-f { width: 22%; z-index: 2; }
+    .uz-f .bd { padding: 1.4cqw 1.6cqw 1.6cqw; border: var(--k-ol) solid var(--k-ink); border-radius: var(--k-r); background: var(--k-surface); box-shadow: var(--k-sh); transition: background-color .6s, border-color .6s, box-shadow .6s; }
+    .unz.in.open .uz-f .bd { animation: uzBob 5s calc(var(--k) * -1.3s) ease-in-out infinite; }
+    @keyframes uzBob { 50% { transform: translateY(-.6cqw) rotate(var(--bob, .6deg)); } }
+    .uz-f.f1 { --ux: 14%; --uy: 30%; --ut: -3deg; --k: 1; }
+    .uz-f.f2 { --ux: 14%; --uy: 75%; --ut: 2deg; --k: 2; --bob: -.6deg; }
+    .uz-f.f3 { --ux: 86%; --uy: 30%; --ut: 3deg; --k: 3; --bob: -.6deg; }
+    .uz-f.f4 { --ux: 86%; --uy: 75%; --ut: -2deg; --k: 4; }
+    .uz-f .dots { display: flex; }
+    .uz-f .dots i { flex: 1; aspect-ratio: 1; margin-right: -.6cqw; border-radius: 50%; border: 2px solid var(--k-ink); transition: background-color .6s, transform .3s var(--spring); }
+    .uz-f .dots i:hover { transform: translateY(-.5cqw); }
+    .uz-f .hex { margin-top: 1cqw; font: 600 max(10px, 1.05cqw)/1.5 var(--mono); }
+    .uz-f .aa { display: flex; align-items: center; gap: 1.4cqw; }
+    .uz-f .aa b { font: 600 4.6cqw/.9 var(--k-fd); }
+    .uz-f .aa i { width: 4.4cqw; height: 3.4cqw; border-radius: var(--k-r); background: var(--k-primary); border: var(--k-ol) solid var(--k-ink); box-shadow: var(--k-sh); transition: all .6s var(--spring); }
+    .uz-f .tone { font: 600 max(12px, 1.5cqw)/1.25 var(--k-fd); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .uz-f .lock { display: flex; align-items: center; gap: 1cqw; font: 600 max(12px, 1.7cqw)/1.1 var(--k-fd); }
+    .uz-f .lock i { flex: none; width: 3.2cqw; height: 3.2cqw; border-radius: 50%; background: var(--k-primary); border: var(--k-ol) solid var(--k-ink); transition: background-color .6s; }
+    /* garis penunjuk: digambar setelah isinya mendarat */
+    .uz-lines { left: 0; top: 0; width: 100%; height: 100%; transform: none; z-index: 0; pointer-events: none; overflow: visible; }
+    .uz-lines path { fill: none; stroke: var(--k-ink); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; vector-effect: non-scaling-stroke; opacity: .55; transition: stroke-dashoffset .2s, opacity .3s, stroke .3s; }
+    .uz-lines circle { fill: var(--k-ink); opacity: 0; transition: opacity .2s; }
+    .unz.in.open .uz-lines path { stroke-dashoffset: 0; transition: stroke-dashoffset .7s var(--ease), opacity .3s, stroke .3s; transition-delay: calc(1.2s + var(--k) * 120ms); }
+    .unz.in.open .uz-lines circle { opacity: 1; transition-delay: calc(1.7s + var(--k) * 120ms); }
+    .unz:has(.f1:hover) .l1, .unz:has(.f2:hover) .l2, .unz:has(.f3:hover) .l3, .unz:has(.f4:hover) .l4 { stroke: var(--k-primary); opacity: 1; }
+
+
+    /* ---------- Galeri ---------- */
+    .recent { display: flex; gap: 16px; margin-top: 44px; overflow-x: auto; padding: 6px 2px 14px; scroll-snap-type: x mandatory; }
+    .recent a { flex: 0 0 180px; scroll-snap-align: start; text-decoration: none; color: inherit; display: grid; gap: 10px; }
+    .recent .cs-slide { border-radius: 14px; border: var(--line); transition: transform .35s var(--spring); }
+    .recent a:hover .cs-slide { transform: translateY(-6px) rotate(-2deg); }
+    .recent b { font-size: 15px; }
+
+    /* ---------- CTA + footer ---------- */
+    .cta { background: var(--lime); padding: 90px 0; text-align: center; }
+    .cta h2 { font-size: clamp(48px, 8vw, 128px); line-height: .9; margin: 0 auto; max-width: 9em; }
+    .cta p { margin: 20px auto 30px; max-width: 30em; font-size: 17px; color: var(--soft); }
+    .foot { margin: 0; padding: 26px 0; border-top: 1px solid rgba(17, 17, 17, .12); }
+    .foot .wrap { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; font-size: 14px; color: var(--soft); }
+    .foot .wrap > span { display: flex; align-items: center; gap: 12px; }
+    .foot img { height: 30px; }
+    .foot a { color: inherit; }
+
+    @media (max-width: 1000px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 40px; }
+      .stage { margin: 0 auto; }
+      .flow { grid-template-columns: 1fr; }
+      .fl-stage { order: -1; }
+      .ppl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      :root { --r: 18px; }
+      .wrap { width: calc(100% - 32px); }
+      .hero { padding: 34px 0 30px; }
+      .ui { padding: 9px 10px; border-radius: 11px; }
+      .ui b { font-size: 12.5px; } .ui small { font-size: 10.5px; }
+      .tile { width: 32px; height: 32px; border-radius: 9px; } .tile svg { width: 16px; height: 16px; }
+      .bub { max-width: 150px; padding: 7px 10px; font-size: 11.5px; border-radius: 14px; box-shadow: 3px 3px 0 var(--ink); }
+      .stk { width: 36px; }
+      .ppl { gap: 8px; } .pc { height: 330px; padding: 16px; } .pc p { font-size: 13px; } .pc .pop-b { display: none; }
+      .pc h3 { font-size: 24px; }
+      .sec { padding: 64px 0 70px; }
+      .flow { margin-top: 36px; gap: 18px; }
+      .fl-stage { aspect-ratio: 1 / 1; border-radius: 18px; }
+      .fl-step { padding: 14px 16px; gap: 12px; }
+      .fl-step .n { width: 32px; height: 32px; font-size: 13px; }
+      .fl-step .d > span { font-size: 14px; }
+      .mq-row span { height: 60px; padding: 0 22px; } .mq-row span.sw i { width: 42px; height: 42px; }
+      .code, .prevbox { height: 400px; }
+      .prevbox { grid-template-columns: 1fr; }
+      .cta { padding: 64px 0; }
+    }
+    @media (max-width: 760px) {
+      .unz { aspect-ratio: auto; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 18px 14px; border-radius: 18px; }
+      .unz > * { position: relative; left: auto; top: auto; transform: none; }
+      .uz-zip { justify-self: center; grid-column: 1 / -1; font-size: 12px; padding: 6px 12px 6px 7px; gap: 8px; }
+      .uz-zip .zz { width: 40px; height: 16px; }
+      .uz-zip .zz::after { width: 11px; height: 11px; top: 2px; left: 2px; }
+      .unz.in.open .uz-zip .zz::after { left: calc(100% - 14px); }
+      .uz-prev { grid-column: 1 / -1; width: auto; }
+      .uz-f { width: auto; }
+      .uz-prev, .uz-f, .unz.in.open .uz-prev, .unz.in.open .uz-f { left: auto; top: auto; transform: translateY(-14px) scale(var(--us)); }
+      .unz.in.open .uz-prev, .unz.in.open .uz-f { transform: none; }
+      .uz-f .bd { padding: 12px; }
+      .uz-f .aa b { font-size: 36px; }
+      .uz-f .aa i { width: 34px; height: 26px; }
+      .uz-f .lock i { width: 22px; height: 22px; }
+      .uz-f .dots i { margin-right: -4px; }
+      .uz-lines { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .rv { opacity: 1; transform: none; }
+      .ghosts { display: none; }
+      .peep img { animation: none !important; }
+      .pc.rv .peep, .crowd .peep { transform: none; }
+    }
+  </style>
+</head>
+<body class="lp">
+  <div class="ghosts" id="ghosts" aria-hidden="true">
+    <i class="ghost" style="left:-6%;top:6%;width:19%;height:42%;background:var(--lime)"></i>
+    <i class="ghost" style="left:-6%;top:52%;width:19%;height:40%;background:var(--cream)"></i>
+    <i class="ghost" style="right:-6%;top:4%;width:19%;height:30%;background:var(--lav)"></i>
+    <i class="ghost" style="right:-6%;top:38%;width:19%;height:56%;background:#111"></i>
+    <i class="ghost" style="left:20%;top:88%;width:28%;height:30%;background:var(--lav)"></i>
+    <i class="ghost" style="left:52%;top:88%;width:28%;height:30%;background:var(--lime)"></i>
+  </div>
+  <header class="nav">
+    <div class="container">
+      <a class="brand" href="/"><img src="/logo.png" alt="AI Semut"><b>Canv<span>Slide</span></b></a>
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#cara">Cara kerja</a>
+        <a href="#isi">Hasilnya</a>
+        <a href="/gallery" data-user hidden>Galeri</a>
+        <a class="btn btn-primary btn-sm nav-cta" href="/app"><span>Mulai</span><i class="arr" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="blk hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>
+            <span class="ln"><span style="--i:0">Desainmu</span></span>
+            <span class="ln"><span style="--i:1">jadi <span class="mk">tema</span></span></span>
+            <span class="ln"><span style="--i:2">siap pakai.</span></span>
+          </h1>
+          <p class="lead">Upload satu screenshot desainmu. CanvSlide membaca warna, font, sudut, dan bayangannya, lalu membungkusnya jadi skill. Tiap slide dan post berikutnya ikut gaya itu.</p>
+          <div class="hero-act">
+            <a class="pbtn blue" href="/app">Coba gratis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a class="tlink" href="#cara">Lihat cara kerjanya</a>
+          </div>
+          <div class="chips" id="chips" role="group" aria-label="Pilih contoh tema"></div>
+        </div>
+
+        <div class="stage" aria-hidden="true">
+          <div class="disc"></div>
+          <div class="shot s1"><div id="artSlide"></div><div class="wipe"></div></div>
+          <div class="shot s2"><div id="artPost"></div><div class="wipe"></div></div>
+          <div class="peep p-dimas"><img id="pDimas" data-who="dimas" data-face="concerned" src="/peeps/dimas-concerned.webp" alt=""></div>
+          <div class="peep p-sari" style="--sd:-1.5s"><img id="pSari" data-who="sari" data-face="concerned" src="/peeps/sari-concerned.webp" alt=""></div>
+          <div class="bub b-sari" id="bSari">Postinganku warnanya beda-beda terus…</div>
+          <div class="bub b-dimas off" id="bDimas"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk sec" id="siapa">
+      <div class="wrap">
+        <span class="label rv">Buat siapa</span>
+        <h2 class="rv" style="--d:1">Buat yang jualan, bukan desainer.</h2>
+        <p class="sub rv" style="--d:2">Satu tema dipakai berulang. Semua postinganmu kelihatan datang dari toko yang sama.</p>
+        <div class="ppl">
+          <article class="pc rv" style="--bg:var(--lime)" tabindex="0">
+            <span class="pc-k">Jualan kue</span>
+            <h3>Menu, promo, story.</h3>
+            <p>Semuanya pakai warna dan font yang sama.</p>
+            <div class="bub pop-b">Feed-ku jadi kompak!</div>
+            <div class="peep"><img data-who="sari" data-face="smile" src="/peeps/sari-smile.webp" alt=""></div>
+          </article>
+          <article class="pc dk rv" style="--bg:var(--blue);--d:1" tabindex="0">
+            <span class="pc-k">Kedai kopi</span>
+            <h3>Promo harian, cepat.</h3>
+            <p>Tinggal ganti teks, gayanya sudah jadi.</p>
+            <div class="bub pop-b">Lima menit beres.</div>
+            <div class="peep"><img data-who="dimas" data-face="smile" src="/peeps/dimas-smile.webp" alt=""></div>
+          </article>
+          <article class="pc rv" style="--bg:var(--lav);--d:2" tabindex="0">
+            <span class="pc-k">Desainer lepas</span>
+            <h3>Satu tema per klien.</h3>
+            <p>Serahkan zip-nya, klien bisa bikin sendiri.</p>
+            <div class="bub pop-b">Revisi jadi jarang.</div>
+            <div class="peep"><img data-who="rina" data-face="smile" src="/peeps/rina-smile.webp" alt=""></div>
+          </article>
+          <article class="pc rv" style="--bg:#ff8a5b;--d:3" tabindex="0">
+            <span class="pc-k">Toko batik</span>
+            <h3>Katalog yang rapi.</h3>
+            <p>Harga dan koleksi tampil seragam.</p>
+            <div class="bub pop-b">Kelihatan lebih mahal.</div>
+            <div class="peep"><img data-who="joko" data-face="smile" src="/peeps/joko-smile.webp" alt=""></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk sec" id="cara">
+      <div class="wrap">
+        <span class="label rv">Cara kerja</span>
+        <h2 class="rv" style="--d:1">Satu gambar, empat langkah.</h2>
+        <p class="sub rv" style="--d:2">Tidak perlu paham kode. Kamu cukup punya satu desain yang kamu suka.</p>
+        <div class="flow rv" style="--d:2" id="flow">
+          <ol class="fl-steps">
+            <li><button type="button" class="fl-step" aria-pressed="true"><span class="n">01</span><span class="tx"><b>Upload screenshot</b><span class="d"><span>Ambil tangkapan layar desain favoritmu: poster, slide, atau feed Instagram.</span></span></span><i class="pr"></i></button></li>
+            <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">02</span><span class="tx"><b>AI membaca gayanya</b><span class="d"><span>Warna, font, sudut, garis, dan bayangan dicatat lengkap.</span></span></span><i class="pr"></i></button></li>
+            <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">03</span><span class="tx"><b>Dibungkus jadi skill</b><span class="d"><span>Hasilnya satu zip berisi aturan desain siap pakai.</span></span></span><i class="pr"></i></button></li>
+            <li><button type="button" class="fl-step" aria-pressed="false"><span class="n">04</span><span class="tx"><b>Pasang &amp; pakai</b><span class="d"><span>Unggah zip-nya sebagai skill. Minta konten apa saja, gayanya tetap sama.</span></span></span><i class="pr"></i></button></li>
+          </ol>
+          <div class="fl-stage" data-s="0" aria-hidden="true">
+            <div class="fl-drop"><div class="bar"><i></i><i></i><i></i><span>Upload desain</span></div><div class="zone"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></svg>Tarik gambar ke sini</span></div><div class="file"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg><div class="meta"><b id="flFile">desain.png</b><span class="pg"><i></i></span></div><div class="st"><em class="pct"></em><span class="ok">✓ Siap dibaca</span></div></div></div>
+            <div class="fl-shot"><div class="pic" id="flShot"></div><i class="scan"></i></div>
+            <svg class="fl-cur" viewBox="0 0 24 24"><path d="M5 3l14 8-6 1.6L10 19z" fill="#fff" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/></svg>
+            <div class="fl-bits" id="flSw"><i style="--k:0"></i><i style="--k:1"></i><i style="--k:2"></i><i style="--k:3"></i><i style="--k:4"></i><b class="aa" style="--k:5" id="flAa">Aa</b><b class="shp" style="--k:6"></b></div>
+            <div class="fl-zip"><div class="hd"><span class="zz"></span><b id="flZip"></b></div><div class="ls"><div style="--k:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>SKILL.md</div><div style="--k:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>theme.json</div><div style="--k:2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>tokens.css</div><div style="--k:3"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>BRAND-KIT.md</div></div></div>
+            <div class="fl-chat"><div class="q" id="flAsk"></div><div class="a"><span class="tile">✦</span><div class="pic" id="flOut"></div></div></div>
+          </div>
+        </div>
+        <div class="fl-cta rv" style="--d:3"><a class="pbtn dark" href="/app">Coba dengan desainmu</a></div>
+      </div>
+    </section>
+
+    <section class="blk mq" aria-label="Yang dibaca dari desainmu">
+      <div class="mq-row" id="mq1"></div>
+      <div class="mq-row rev" id="mq2"></div>
+    </section>
+
+    <section class="blk sec" id="isi">
+      <div class="wrap">
+        <span class="label rv">Yang kamu unduh</span>
+        <h2 class="rv" style="--d:1">Satu zip, satu gaya.</h2>
+        <p class="sub rv" style="--d:2">Begini isi zip yang kamu dapat untuk tema yang aktif di atas. Ganti temanya, isinya ikut berubah.</p>
+        <div class="unz rv" style="--d:2" id="kit">
+          <svg class="uz-lines" viewBox="0 0 1600 900" preserveAspectRatio="none" aria-hidden="true">
+            <path class="l0" style="--k:0" pathLength="1" d="M800 120 L800 296"/>
+            <path class="l1" style="--k:1" pathLength="1" d="M400 270 C450 270 420 380 470 380"/><circle style="--k:1" cx="470" cy="380" r="7"/>
+            <path class="l2" style="--k:2" pathLength="1" d="M400 675 C450 675 420 600 470 600"/><circle style="--k:2" cx="470" cy="600" r="7"/>
+            <path class="l3" style="--k:3" pathLength="1" d="M1200 270 C1150 270 1180 380 1130 380"/><circle style="--k:3" cx="1130" cy="380" r="7"/>
+            <path class="l4" style="--k:4" pathLength="1" d="M1200 675 C1150 675 1180 600 1130 600"/><circle style="--k:4" cx="1130" cy="600" r="7"/>
+          </svg>
+          <div class="uz-zip"><span class="zz"></span><b id="kitZip"></b></div>
+          <div class="uz-prev"><em>preview.html</em><div class="ps"></div></div>
+          <div class="uz-f f1"><em>theme.json</em><div class="bd"><div class="dots" id="gStrip"></div><div class="hex" id="gHex"></div></div></div>
+          <div class="uz-f f2"><em>tokens.css</em><div class="bd"><div class="aa"><b>Aa</b><i></i></div><div class="hex" id="gType"></div></div></div>
+          <div class="uz-f f3"><em>SKILL.md</em><div class="bd"><div class="tone" id="gTone"></div></div></div>
+          <div class="uz-f f4"><em>BRAND-KIT.md</em><div class="bd"><div class="lock"><i></i><span id="gName"></span></div><div class="hex" id="gFonts"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="blk sec" id="recentWrap">
+      <div class="wrap">
+        <span class="label rv">Galeri</span>
+        <h2 class="rv" id="recentTitle" style="--d:1">Tema yang sudah jadi.</h2>
+        <div class="recent" id="recent"></div>
+      </div>
+    </section>
+
+    <section class="blk cta">
+      <div class="wrap">
+        <h2 class="rv">Coba dengan satu desainmu.</h2>
+        <p class="rv" style="--d:1">Gratis. Hasilnya bisa kamu edit dulu sebelum diunduh.</p>
+        <a class="pbtn dark rv" style="--d:2" href="/app">Mulai sekarang <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <div class="crowd rv" aria-hidden="true">
+          <div class="peep" style="--k:0;--sd:-1s"><img data-who="rina" data-face="smile" src="/peeps/rina-smile.webp" alt=""></div>
+          <div class="peep" style="--k:1;--sd:-3s"><img data-who="sari" data-face="smileBig" src="/peeps/sari-smileBig.webp" alt=""></div>
+          <div class="peep" style="--k:2;--sd:-2s"><img data-who="joko" data-face="smileBig" src="/peeps/joko-smileBig.webp" alt=""></div>
+          <div class="peep" style="--k:3;--sd:-4s"><img data-who="dimas" data-face="smile" src="/peeps/dimas-smile.webp" alt=""></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="blk foot">
+    <div class="wrap">
+      <span><img src="/logo.png" alt="AI Semut">CanvSlide, bagian dari AI Semut</span>
+      <span>canvslide.aisemut.id</span>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { PREVIEW_CSS, slideHtml, postHtml, esc } from '/js/preview.js';
+    import { normalizeTheme, slugify } from '/js/theme.js';
+    import { applyVars, loadFonts } from '/js/api.js';
+    import { mePromise } from '/js/nav.js';
+
+    const $ = (s) => document.querySelector(s);
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const st = document.createElement('style');
+    st.textContent = PREVIEW_CSS;
+    document.head.append(st);
+
+    const DEMO = [
+      { id: 'kopi-senja', name: 'Kopi Senja', tagline: 'Hangat, earthy, sedikit retro.', mood: ['hangat', 'retro'], colors: { primary: '#8B4A2B', secondary: '#E9C46A', accent: '#2A9D8F', ink: '#2B1D14', bg: '#F4EBDD', surface: '#FFF9F0', muted: '#7A6656' }, fonts: { display: 'Fraunces', body: 'DM Sans' }, shape: { radius: 10, outline: 2, shadowX: 4, shadowY: 4, shadowBlur: 0 }, background: { pattern: 'lines', patternOpacity: 0.08 }, decor: ['squiggle', 'circle'], motion: { tagTilt: 3 }, voice: { tone: 'ramah dan pelan, seperti barista langganan', samples: ['Racikan Pagi Ini', 'BARU!', 'Seduh pelan, nikmati.'] } },
+      { id: 'mint-fresh', name: 'Mint Fresh', tagline: 'Bersih, ringan, modern.', mood: ['bersih', 'modern'], colors: { primary: '#0F9F8F', secondary: '#C7F9E5', accent: '#F472B6', ink: '#0F2F2C', bg: '#F0FDF9', surface: '#FFFFFF', muted: '#5B7470' }, fonts: { display: 'Outfit', body: 'Manrope' }, shape: { radius: 28, outline: 0, shadowX: 0, shadowY: 10, shadowBlur: 24 }, background: { pattern: 'none' }, decor: ['blob', 'sparkle'], motion: { tagTilt: -2 }, voice: { tone: 'lembut, meyakinkan, tanpa istilah ribet', samples: ['Skincare Rutin', 'BEST SELLER', 'Kulit sehat tiap hari.'] } },
+      { id: 'pasar-malam', name: 'Pasar Malam', tagline: 'Ramai, berani, penuh energi.', mood: ['ramai', 'berani'], colors: { primary: '#7C3AED', secondary: '#FDE047', accent: '#F43F5E', ink: '#1E1033', bg: '#FFF7E6', surface: '#FFFFFF', muted: '#6B5B7B' }, fonts: { display: 'Bricolage Grotesque', body: 'Inter' }, shape: { radius: 16, outline: 3, shadowX: 6, shadowY: 6, shadowBlur: 0 }, background: { pattern: 'dots', patternOpacity: 0.12 }, decor: ['star4', 'plus'], motion: { tagTilt: -4 }, voice: { tone: 'heboh, akrab, banyak seruan', samples: ['DISKON GILA!', 'Serba 10 Ribu', 'Buruan, stok terbatas!'] } },
+      { id: 'batik-biru', name: 'Batik Biru', tagline: 'Rapi, tenang, sedikit klasik.', mood: ['klasik', 'tenang'], colors: { primary: '#1D3F8F', secondary: '#F2D7A6', accent: '#C2410C', ink: '#14213D', bg: '#F7F3EA', surface: '#FFFFFF', muted: '#5D6478' }, fonts: { display: 'Playfair Display', body: 'Lato' }, shape: { radius: 4, outline: 1, shadowX: 0, shadowY: 6, shadowBlur: 0 }, background: { pattern: 'grid', patternOpacity: 0.06 }, decor: ['circle', 'plus'], motion: { tagTilt: 0 }, voice: { tone: 'sopan dan tertata, cocok untuk produk premium', samples: ['Koleksi Tulis', 'EDISI TERBATAS', 'Dibuat tangan, satu per satu.'] } },
+    ];
+    const DUR = 5000;
+    let themes = [];
+    let cur = -1;
+    let timer;
+
+    const mount = (el, html, t) => { el.innerHTML = html; applyVars(el, t); };
+
+    /* Tirai: tutup, ganti isi, buka. */
+    function wipe(cover, swap, delay = 0) {
+      if (calm) { swap(); return; }
+      const opt = { duration: 340, easing: 'cubic-bezier(.7,0,.3,1)', fill: 'forwards', delay };
+      cover.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0 0 0)' }], opt).onfinish = () => {
+        swap();
+        cover.animate([{ clipPath: 'inset(0 0 0 0)' }, { clipPath: 'inset(0 0 0 100%)' }], { ...opt, delay: 60, duration: 420 });
+      };
+    }
+    const paint = (box, list) => [...box.children].forEach((sw, k) => { sw.style.backgroundColor = list[k] || '#888'; });
+
+    function setTheme(i, first = false) {
+      i = (i + themes.length) % themes.length;
+      if (i === cur && !first) return schedule();
+      cur = i;
+      const t = themes[i];
+      const c = t.colors;
+      document.body.style.setProperty('--acc', c.primary);
+
+      const slide = () => mount($('#artSlide'), slideHtml(t, { wide: true }), t);
+      const post = () => mount($('#artPost'), postHtml(t), t);
+      if (first) { slide(); post(); } else {
+        wipe(document.querySelector('.shot.s1 .wipe'), slide);
+        wipe(document.querySelector('.shot.s2 .wipe'), post, 120);
+      }
+      mount($('#flShot'), postHtml(t), t);
+      mount($('#flOut'), slideHtml(t, { wide: true }), t);
+      react(t, first);
+
+      const five = [c.primary, c.secondary, c.accent, c.ink, c.bg];
+      $('#flSw').querySelectorAll('i').forEach((sw, k) => { sw.style.backgroundColor = five[k]; });
+      $('#flAa').style.setProperty('--fd', `'${t.fonts.display}', serif`);
+      const sh = t.shape;
+      $('#flSw').style.cssText = `--k-r:${Math.min(sh.radius, 28) / 4}cqw;--k-ol:${Math.max(sh.outline, 1)}px;--k-sh:${sh.shadowX / 5}cqw ${sh.shadowY / 5}cqw ${sh.shadowBlur / 5}cqw ${c.ink}${sh.shadowBlur ? '44' : ''}`;
+      $('#flZip').textContent = `${t.id || slugify(t.name)}-theme.zip`;
+      $('#flFile').textContent = `${t.id || slugify(t.name)}.png`;
+      $('#flAsk').textContent = `Bikinin slide promo, pakai tema ${t.name} ya`;
+
+      document.querySelectorAll('.tchip').forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
+      renderKit(!first);
+      schedule();
+    }
+
+    /* ---------- Karakter: ganti ekspresi, kedip, lompat ---------- */
+    // Hanya pose tegak: cute, explaining, hectic memiringkan kepala dan menyembunyikan satu lengan.
+    const FACES = ['concerned', 'smileBig', 'awe', 'eyesClosed', 'smile'];
+    ['sari', 'dimas', 'rina', 'joko'].forEach((w) => FACES.forEach((f) => { new Image().src = `/peeps/${w}-${f}.webp`; }));
+    const src = (img, f) => `/peeps/${img.dataset.who}-${f}.webp`;
+    const face = (img, f) => { img.dataset.face = f; img.src = src(img, f); };
+    const jump = (img) => { const p = img.parentElement; p.classList.remove('jump'); void p.offsetWidth; p.classList.add('jump'); };
+    const say = (el, txt, delay = 0) => {
+      el.classList.add('off');
+      setTimeout(() => { el.textContent = txt; el.classList.remove('off'); }, delay + 220);
+    };
+    const pick = (a) => a[Math.floor(Math.random() * a.length)];
+
+    let reactTimer = [];
+    function react(t, first) {
+      const s = $('#pSari'), d = $('#pDimas'), bs = $('#bSari'), bd = $('#bDimas');
+      reactTimer.forEach(clearTimeout);
+      const shout = t.voice?.samples?.[0] || t.tagline || t.name;
+      const happy = () => {
+        face(s, pick(['smileBig', 'smile'])); jump(s);
+        say(bs, pick([`Pakai ${t.name}, langsung seragam!`, `Wah, ${t.name} cocok banget!`, `Tinggal pakai ${t.name}.`]));
+        // Satu gelembung saja di layar: Sari selesai bicara, baru Dimas menjawab.
+        reactTimer.push(setTimeout(() => { bs.classList.add('off'); face(d, 'smileBig'); jump(d); say(bd, shout); }, 1900));
+      };
+      if (calm) { face(s, 'smile'); face(d, 'smile'); bs.textContent = `Pakai ${t.name}, langsung seragam!`; bd.classList.add('off'); return; }
+      if (first) {
+        // Mulai dari masalah: desain belum seragam, lalu tema dipasang.
+        face(s, 'concerned'); face(d, 'awe');
+        reactTimer.push(setTimeout(() => face(d, 'awe'), 2400));
+        reactTimer.push(setTimeout(happy, 3000));
+        return;
+      }
+      face(s, 'awe'); face(d, 'awe');
+      bs.classList.add('off'); bd.classList.add('off');
+      reactTimer.push(setTimeout(happy, 650));
+    }
+
+    /* Kedip acak untuk semua karakter yang terlihat */
+    if (!calm) setInterval(() => {
+      const all = [...document.querySelectorAll('.peep img')].filter((i) => i.dataset.face !== 'eyesClosed');
+      const img = pick(all);
+      if (!img || !img.getBoundingClientRect().height) return;
+      img.src = src(img, 'eyesClosed');
+      setTimeout(() => { img.src = src(img, img.dataset.face); }, 160);
+    }, 1100);
+
+    /* Disentuh: senyum lebar dan lompat */
+    document.querySelectorAll('.stage .peep img, .crowd .peep img, .pc').forEach((el) => {
+      const img = el.tagName === 'IMG' ? el : el.querySelector('.peep img');
+      const host = el.tagName === 'IMG' ? el.parentElement : el;
+      host.addEventListener('mouseenter', () => { img.dataset.base = img.dataset.face; face(img, 'smileBig'); jump(img); });
+      host.addEventListener('mouseleave', () => { if (img.dataset.base) face(img, img.dataset.base); });
+      if (host === el.parentElement) host.addEventListener('click', () => { face(img, pick(['awe', 'eyesClosed', 'smileBig'])); jump(img); });
+    });
+
+    let heroSeen = true;
+    function schedule() {
+      clearTimeout(timer);
+      if (calm || !heroSeen || $('#chips').classList.contains('paused')) return;
+      timer = setTimeout(() => setTheme(cur + 1), DUR);
+    }
+
+    /* ---------- Isi zip: satu panel, tiap bagian memperlihatkan isi satu file ---------- */
+    function kitVars(el, t) {
+      const c = t.colors, sh = t.shape;
+      const v = {
+        '--k-bg': c.bg, '--k-ink': c.ink, '--k-surface': c.surface, '--k-primary': c.primary,
+        '--k-fd': `'${t.fonts.display}', serif`, '--k-fb': `'${t.fonts.body}', sans-serif`,
+        '--k-r': `${Math.min(sh.radius, 28)}px`, '--k-ol': `${Math.max(sh.outline, 1)}px`,
+        '--k-sh': `${sh.shadowX}px ${sh.shadowY}px ${sh.shadowBlur}px ${c.ink}${sh.shadowBlur ? '33' : ''}`,
+      };
+      for (const [k, x] of Object.entries(v)) el.style.setProperty(k, x);
+    }
+    const ROLES = [['primary', 'Utama'], ['secondary', 'Kedua'], ['accent', 'Aksen'], ['ink', 'Teks'], ['bg', 'Latar']];
+    function renderKit(animate = true) {
+      const t = themes[cur];
+      const kit = $('#kit');
+      if (!t || !kit) return;
+      const fill = () => {
+        const c = t.colors, sh = t.shape, v = t.voice || {};
+        kitVars(kit, t);
+        $('#kitZip').textContent = `${t.id || slugify(t.name)}-theme.zip`;
+        $('#gStrip').innerHTML = ROLES.map(([k, l]) => `<i title="${l} ${esc(c[k])}" style="background:${esc(c[k])}"></i>`).join('');
+        $('#gHex').textContent = `${c.primary.toUpperCase()} · ${c.secondary.toUpperCase()}`;
+        $('#gType').textContent = `sudut ${sh.radius}px · garis ${sh.outline}px`;
+        $('#gTone').textContent = v.tone ? `“${v.tone[0].toUpperCase()}${v.tone.slice(1)}.”` : t.tagline;
+        $('#gName').textContent = t.name;
+        $('#gFonts').textContent = `${t.fonts.display} + ${t.fonts.body}`;
+        mount(kit.querySelector('.ps'), slideHtml(t, { wide: true }), t);
+      };
+      // Ganti tema: isi masuk lagi ke zip, diganti, lalu keluar lagi
+      if (animate && !calm && kit.classList.contains('open')) {
+        kit.classList.remove('open');
+        setTimeout(() => { fill(); kit.classList.add('open'); }, 450);
+      } else { fill(); kit.classList.add('open'); }
+    }
+
+    /* ---------- Marquee ---------- */
+    function buildMarquee() {
+      const sw = (t) => `<span class="sw">${[t.colors.primary, t.colors.secondary, t.colors.accent].map((v) => `<i style="background:${esc(v)}"></i>`).join('')}</span>`;
+      const a = ['Warna', sw(themes[0]), 'Font judul', '<span class="hl">SKILL.md</span>', 'Sudut kartu', sw(themes[2] || themes[0]), 'Bayangan'];
+      const b = ['Gaya bahasa', sw(themes[1] || themes[0]), '<span class="lv">Brand Kit</span>', 'Tebal garis', sw(themes[3] || themes[0]), 'Pola latar', '<span class="hl">tokens.css</span>'];
+      const html = (list) => list.map((x) => (x.startsWith('<') ? x : `<span>${x}</span>`)).join('');
+      $('#mq1').innerHTML = html(a) + html(a);
+      $('#mq2').innerHTML = html(b) + html(b);
+      $('#mq1').querySelectorAll('span').forEach((s, k) => k >= a.length && s.setAttribute('aria-hidden', 'true'));
+      $('#mq2').querySelectorAll('span').forEach((s, k) => k >= b.length && s.setAttribute('aria-hidden', 'true'));
+    }
+
+    /* ---------- Cara kerja: langkah jalan sendiri saat terlihat, bisa diklik, berhenti saat di-hover ---------- */
+    {
+      const flow = $('#flow');
+      const stage = flow.querySelector('.fl-stage');
+      const btns = [...flow.querySelectorAll('.fl-step')];
+      const STEP = 4200;
+      let at = 0, t0 = 0, left = STEP, tm, seen = false, hover = false;
+      flow.style.setProperty('--step', `${STEP}ms`);
+      const go = (k) => {
+        at = (k + btns.length) % btns.length;
+        stage.dataset.s = String(at);
+        btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === at)));
+        flow.classList.remove('play'); void flow.offsetWidth;
+        left = STEP; run();
+      };
+      const run = () => {
+        clearTimeout(tm);
+        const on = seen && !hover && !calm;
+        flow.classList.toggle('play', !calm);
+        flow.classList.toggle('hold', !on);
+        if (!on) return;
+        t0 = performance.now();
+        tm = setTimeout(() => go(at + 1), left);
+      };
+      const hold = () => { if (!flow.classList.contains('hold')) left = Math.max(0, left - (performance.now() - t0)); };
+      btns.forEach((b, k) => b.addEventListener('click', () => go(k)));
+      flow.addEventListener('mouseenter', () => { hold(); hover = true; run(); });
+      flow.addEventListener('mouseleave', () => { hover = false; run(); });
+      new IntersectionObserver(([e]) => { if (!e.isIntersecting) hold(); seen = e.isIntersecting; run(); }, { threshold: 0.35 }).observe(stage);
+    }
+
+    /* Reveal saat scroll */
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    document.querySelectorAll('.rv').forEach((el) => io.observe(el));
+
+    async function main() {
+      let list = [];
+      let user = null;
+      try {
+        ({ user } = await mePromise);
+        list = await fetch(user ? '/api/themes' : '/api/samples').then((r) => (r.ok ? r.json() : []));
+        if (!Array.isArray(list)) list = list.themes || [];
+      } catch {}
+      const seed = list.find((t) => t.id === 'aisemut-neo-brutal');
+      themes = [...DEMO, seed].filter(Boolean).map((d) => ({ ...normalizeTheme(d), id: d.id }));
+      themes.forEach(loadFonts);
+
+      const chips = $('#chips');
+      chips.style.setProperty('--dur', `${DUR}ms`);
+      chips.innerHTML = themes.map((t) => `<button type="button" class="tchip" aria-pressed="false"><span class="dots"><i style="background:${esc(t.colors.primary)}"></i><i style="background:${esc(t.colors.secondary)}"></i><i style="background:${esc(t.colors.accent)}"></i></span>${esc(t.name)}<span class="prog"></span></button>`).join('');
+      chips.addEventListener('click', (e) => { const b = e.target.closest('.tchip'); if (b) setTheme([...chips.children].indexOf(b)); });
+      chips.addEventListener('mouseenter', () => { chips.classList.add('paused'); clearTimeout(timer); });
+      chips.addEventListener('mouseleave', () => { chips.classList.remove('paused'); schedule(); });
+      new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; heroSeen ? schedule() : clearTimeout(timer); }).observe($('.hero'));
+
+      buildMarquee();
+      setTheme(0, true);
+
+      // Galeri
+      const recent = list.slice(0, 8).map((d) => ({ ...normalizeTheme(d), id: d.id }));
+      if (recent.length < 2) { $('#recentWrap').remove(); return; }
+      if (user) $('#recentTitle').textContent = 'Tema terakhirmu.';
+      $('#recent').innerHTML = recent.map((t) => `<a href="/app?id=${encodeURIComponent(t.id)}"><div class="pv"></div><b>${esc(t.name)}</b></a>`).join('');
+      $('#recent').querySelectorAll('.pv').forEach((el, i) => mount(el, slideHtml(recent[i]), recent[i]));
+    }
+    // Navbar landing: pita lime ikut link yang di-hover atau bagian yang sedang dibaca, plus garis progres scroll.
+    {
+      const links = $('.nav-links');
+      const ind = document.createElement('span');
+      ind.className = 'nav-ind';
+      ind.setAttribute('aria-hidden', 'true');
+      links.prepend(ind);
+      const spy = [...links.querySelectorAll('a[href^="#"]')]
+        .map((a) => [a, document.querySelector(a.getAttribute('href'))])
+        .filter(([, sec]) => sec);
+      let active = null;
+      const moveTo = (a) => {
+        ind.style.opacity = a ? 1 : 0;
+        if (!a) return;
+        ind.style.setProperty('--x', `${a.offsetLeft}px`);
+        ind.style.setProperty('--w', `${a.offsetWidth}px`);
+      };
+      links.addEventListener('pointerover', (e) => {
+        const a = e.target.closest('a:not(.btn), .nav-out');
+        if (a) moveTo(a);
+      });
+      links.addEventListener('pointerleave', () => moveTo(active));
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - innerHeight;
+        links.style.setProperty('--p', max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0);
+        const y = innerHeight * 0.4;
+        const hit = spy.find(([, sec]) => {
+          const r = sec.getBoundingClientRect();
+          return r.top < y && r.bottom > y;
+        });
+        const cur = hit ? hit[0] : null;
+        if (cur === active) return;
+        spy.forEach(([a]) => a.toggleAttribute('data-on', a === cur));
+        active = cur;
+        if (!links.matches(':hover')) moveTo(active);
+      };
+      addEventListener('scroll', onScroll, { passive: true });
+      addEventListener('resize', () => moveTo(active));
+      onScroll();
+    }
+
+    main();
+    setTimeout(() => $('#ghosts')?.remove(), 1800);
+  </script>
+</body>
+</html>
