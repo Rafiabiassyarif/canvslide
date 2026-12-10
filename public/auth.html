@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Masuk — CanvSlide</title>
+  <title>CanvSlide</title>
   <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -264,7 +264,7 @@
       $('#submit').textContent = t.btn;
       $('#gTxt').textContent = m === 'register' ? 'Daftar dengan Google' : 'Masuk dengan Google';
       $('#switch').innerHTML = allowRegister ? t.sw : '';
-      document.title = `${t.doc} — CanvSlide`;
+      document.title = 'CanvSlide';
       $('#tabLogin').setAttribute('aria-selected', String(m === 'login'));
       $('#tabRegister')?.setAttribute('aria-selected', String(m === 'register'));
       $('.seg').classList.toggle('reg', m === 'register');
